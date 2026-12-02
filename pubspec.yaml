@@ -124,6 +124,7 @@ flutter:
     - assets/icons/supported_selectable_icons/logos/financial_institutions/
     - assets/sql/
     - assets/sql/migrations/
+    - assets/whats_new/
 
   # Supported app fonts. For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages

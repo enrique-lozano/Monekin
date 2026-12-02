@@ -45,6 +45,9 @@ app.*.map.json
 /android/app/release
 
 # Project specific
+# Release notes baked in by scripts/build_all.bat
+/assets/whats_new/*
+!/assets/whats_new/.gitkeep
 **/generated/
 android/app/.cxx/
 

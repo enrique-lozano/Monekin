@@ -1693,5 +1693,12 @@
       "donate.err": "Oops! It seems there was an error receiving your payment",
       "report": "Report bugs, leave suggestions..."
     }
+  },
+  "WHATS_NEW": {
+    "title": "What's new in v{{version}} ✨",
+    "and_more": "…and more",
+    "full_notes": "Full release notes",
+    "got_it": "Got it",
+    "about_entry": "What's new"
   }
 }
