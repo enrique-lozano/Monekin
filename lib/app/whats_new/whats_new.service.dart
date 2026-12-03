@@ -55,7 +55,7 @@ class WhatsNewService {
 
   /// Saves the running version as seen. Returns `true` if it is the first run of
   /// a new minor version, so the notes should be shown.
-  Future<bool> _handleVersionChange() async {
+  Future<bool> _updateLastVersionSeen() async {
     final currentVersion = (await PackageInfo.fromPlatform()).version;
     final lastSeen = appStateData[AppDataKey.lastVersionSeen];
 
@@ -69,7 +69,9 @@ class WhatsNewService {
 
   /// Shows the sheet only once, the first time that a new minor version runs.
   Future<void> showIfNeeded() async {
-    if (!_useSampleNotes && !await _handleVersionChange()) return;
+    final isNewMinorVersion = await _updateLastVersionSeen();
+
+    if (!isNewMinorVersion && !_useSampleNotes) return;
 
     final notes = await loadNotes();
     final context = rootNavigatorKey.currentContext;
