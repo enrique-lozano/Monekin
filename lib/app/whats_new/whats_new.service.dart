@@ -69,9 +69,9 @@ class WhatsNewService {
 
   /// Shows the sheet only once, the first time that a new minor version runs.
   Future<void> showIfNeeded() async {
-    final isNewMinorVersion = await _updateLastVersionSeen();
+    final isFirstRunOfMinor = await _updateLastVersionSeen();
 
-    if (!isNewMinorVersion && !_useSampleNotes) return;
+    if (!isFirstRunOfMinor && !_useSampleNotes) return;
 
     final notes = await loadNotes();
     final context = rootNavigatorKey.currentContext;
