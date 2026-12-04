@@ -1,4 +1,6 @@
-import 'package:flutter/services.dart';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:monekin/app/whats_new/whats_new_notes.dart';
 import 'package:monekin/app/whats_new/whats_new_sheet.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
@@ -9,7 +11,8 @@ class WhatsNewService {
   WhatsNewService._();
   static final WhatsNewService instance = WhatsNewService._();
 
-  static const _notesAsset = 'assets/whats_new/notes.md';
+  static const _releasesApiUrl =
+      'https://api.github.com/repos/enrique-lozano/Monekin/releases/tags';
 
   /// Run the app with `--dart-define=WHATS_NEW_PREVIEW=true` to see the sheet
   /// on every start with sample notes, whatever the version of the app is
@@ -23,25 +26,28 @@ class WhatsNewService {
 - Buy and sell securities from the transaction form _(PR #3, by @user)_.
 ''';
 
-  /// The notes baked into this build, if they belong to the running version
+  /// The highlights of the running version, taken from its GitHub release.
+  /// `null` if there are none or they can't be fetched (e.g. no connection).
   Future<WhatsNewNotes?> loadNotes() async {
     final currentVersion = (await PackageInfo.fromPlatform()).version;
 
-    String raw;
-
     if (_useSampleNotes) {
-      raw = 'version: $currentVersion\n$_sampleNotesBody';
-    } else {
-      try {
-        raw = await rootBundle.loadString(_notesAsset);
-      } catch (_) {
-        return null;
-      }
+      return WhatsNewNotes.parse(_sampleNotesBody, version: currentVersion);
     }
 
-    final notes = WhatsNewNotes.parse(raw);
+    try {
+      final response = await http
+          .get(Uri.parse('$_releasesApiUrl/v$currentVersion'))
+          .timeout(const Duration(seconds: 10));
 
-    return notes?.version == currentVersion ? notes : null;
+      if (response.statusCode != 200) return null;
+
+      final body = jsonDecode(response.body)['body'] as String? ?? '';
+
+      return WhatsNewNotes.parse(body, version: currentVersion);
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Saves the running version as seen, so fresh installs don't see the

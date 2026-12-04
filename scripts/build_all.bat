@@ -27,18 +27,6 @@ if not errorlevel 1 (
     mkdir "%RELEASES%"
 )
 
-:: ─── Release notes for the "What's new" sheet ────────────────────────────────
-:: Baked into the app from the notes of the GitHub release (draft or published).
-:: Without notes (no gh, no release...) the app simply shows no sheet.
-set NOTES=%REPO_ROOT%\assets\whats_new\notes.md
-if exist "%NOTES%" del "%NOTES%"
-where gh >nul 2>nul
-if errorlevel 1 ( echo GitHub CLI ^(gh^) not found, building without release notes. & goto :build )
-( echo version: %VERSION%) > "%NOTES%"
-gh api "repos/{owner}/{repo}/releases" --jq ".[] | select(.tag_name==\"%TAG%\") | .body" >> "%NOTES%"
-if errorlevel 1 ( del "%NOTES%" & echo Could not fetch the release notes, building without them. )
-
-:build
 :: ─── 1. Android APK ───────────────────────────────────────────────────────────
 echo [1/3] Building Android APK...
 call flutter build apk --release

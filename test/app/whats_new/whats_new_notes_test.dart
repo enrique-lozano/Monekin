@@ -4,7 +4,6 @@ import 'package:monekin/app/whats_new/whats_new_notes.dart';
 void main() {
   group('WhatsNewNotes.parse', () {
     const body = '''
-version: 10.4.0
 ## ✨ New features
 
 - Add pull-to-refresh to the dashboard _(PR #584, by @enrique-lozano)_.
@@ -16,7 +15,7 @@ version: 10.4.0
 ''';
 
     test('keeps only the cleaned bullets of the new features section', () {
-      final notes = WhatsNewNotes.parse(body)!;
+      final notes = WhatsNewNotes.parse(body, version: '10.4.0')!;
 
       expect(notes.version, '10.4.0');
       expect(notes.highlights, [
@@ -26,21 +25,20 @@ version: 10.4.0
     });
 
     test('supports windows line endings', () {
-      final notes = WhatsNewNotes.parse(body.replaceAll('\n', '\r\n'))!;
+      final notes = WhatsNewNotes.parse(
+        body.replaceAll('\n', '\r\n'),
+        version: '10.4.0',
+      )!;
 
       expect(notes.highlights, hasLength(2));
     });
 
-    test('returns null without version or without new features', () {
+    test('returns null without new features', () {
       expect(
-        WhatsNewNotes.parse('## ✨ New features\n\n- A _(PR #1, by @a)_.'),
+        WhatsNewNotes.parse('## 🐛 Bug Fixes\n\n- A', version: '10.4.0'),
         isNull,
       );
-      expect(WhatsNewNotes.parse('version: 10.4.0\n'), isNull);
-      expect(
-        WhatsNewNotes.parse('version: 10.4.0\n## 🐛 Bug Fixes\n\n- A'),
-        isNull,
-      );
+      expect(WhatsNewNotes.parse('', version: '10.4.0'), isNull);
     });
   });
 

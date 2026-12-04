@@ -1,5 +1,4 @@
-/// The highlights of a release, baked into the app by `scripts/build_all.bat`
-/// from the notes of the GitHub release.
+/// The highlights of a release, taken from the notes of its GitHub release.
 class WhatsNewNotes {
   const WhatsNewNotes({required this.version, required this.highlights});
 
@@ -8,18 +7,12 @@ class WhatsNewNotes {
 
   final List<String> highlights;
 
-  /// Parses the content of `assets/whats_new/notes.md`: a `version: X.Y.Z`
-  /// first line followed by the body of the GitHub release, from which only
-  /// the bullets of the "New features" section are kept.
+  /// Parses the body of a GitHub release, keeping only the bullets of its
+  /// "New features" section.
   ///
-  /// Returns `null` if the file has no version or no highlights.
-  static WhatsNewNotes? parse(String raw) {
-    final lines = raw.split(RegExp(r'\r?\n')).map((l) => l.trim()).toList();
-
-    final versionLine = lines.firstWhere((l) => l.isNotEmpty, orElse: () => '');
-    final version = RegExp(r'^version:\s*(\S+)$').firstMatch(versionLine)?[1];
-
-    if (version == null) return null;
+  /// Returns `null` if there are no highlights.
+  static WhatsNewNotes? parse(String body, {required String version}) {
+    final lines = body.split(RegExp(r'\r?\n')).map((l) => l.trim());
 
     final highlights = <String>[];
     var inFeaturesSection = false;
