@@ -1693,5 +1693,9 @@
       "donate.err": "Oops! It seems there was an error receiving your payment",
       "report": "Report bugs, leave suggestions..."
     }
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Reminders",
+    "channel_descr": "Reminders about pending transactions, budgets and inactivity"
   }
 }

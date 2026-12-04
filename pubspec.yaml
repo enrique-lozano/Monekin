@@ -77,6 +77,9 @@ dependencies:
   material_ui: ^1.9.0
   cupertino_ui: ^1.1.5
   local_auth: ^3.0.2
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:
