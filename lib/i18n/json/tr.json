@@ -1648,5 +1648,12 @@
       "donate.err": "Ups! Ödemenizi alırken bir hata oluştu gibi görünüyor",
       "report": "Hataları bildirin, önerilerde bulunun..."
     }
+  },
+  "WHATS_NEW": {
+    "title": "v{{version}} sürümündeki yenilikler ✨",
+    "and_more": "…ve daha fazlası",
+    "full_notes": "Tam sürüm notları",
+    "got_it": "Anladım",
+    "about_entry": "Yenilikler"
   }
 }

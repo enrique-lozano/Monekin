@@ -1648,5 +1648,12 @@
       "donate.err": "Hoppá! Úgy tűnik, hiba történt a fizetés fogadásakor",
       "report": "Hibák jelentése, javaslatok..."
     }
+  },
+  "WHATS_NEW": {
+    "title": "Újdonságok a v{{version}} verzióban ✨",
+    "and_more": "…és még sok más",
+    "full_notes": "Teljes kiadási jegyzetek",
+    "got_it": "Értem",
+    "about_entry": "Újdonságok"
   }
 }
