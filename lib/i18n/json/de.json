@@ -1655,5 +1655,12 @@
       "donate.err": "Hoppla! Es scheint ein Fehler beim Empfang Deiner Zahlung aufgetreten zu sein",
       "report": "Melde Fehler, hinterlasse Vorschläge ..."
     }
+  },
+  "WHATS_NEW": {
+    "title": "Neu in v{{version}} ✨",
+    "and_more": "…und mehr",
+    "full_notes": "Vollständige Versionshinweise",
+    "got_it": "Verstanden",
+    "about_entry": "Neuigkeiten"
   }
 }

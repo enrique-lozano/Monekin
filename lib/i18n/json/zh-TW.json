@@ -1679,5 +1679,12 @@
       "donate.err": "糟糕！接收您的付款時出現錯誤",
       "report": "報告錯誤、留下建議…"
     }
+  },
+  "WHATS_NEW": {
+    "title": "v{{version}} 新功能 ✨",
+    "and_more": "……以及更多",
+    "full_notes": "完整發佈說明",
+    "got_it": "知道了",
+    "about_entry": "新功能"
   }
 }

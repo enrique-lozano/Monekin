@@ -10,6 +10,9 @@ enum AppDataKey {
   lastDashboardDatePeriod,
   dashboardBalanceScope,
   firstTransactionGuideDismissed,
+
+  /// Last app version whose "What's new" has been handled (shown or skipped)
+  lastVersionSeen,
 }
 
 final Map<AppDataKey, String?> appStateData = {};

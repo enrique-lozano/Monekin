@@ -1653,5 +1653,12 @@
       "donate.err": "Oups ! Il semble qu'il y ait eu une erreur lors de la réception de votre paiement",
       "report": "Signaler des bugs, laisser des suggestions..."
     }
+  },
+  "WHATS_NEW": {
+    "title": "Nouveautés de la v{{version}} ✨",
+    "and_more": "…et plus encore",
+    "full_notes": "Notes de version complètes",
+    "got_it": "Compris",
+    "about_entry": "Nouveautés"
   }
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_switcher.dart';
 import 'package:monekin/app/settings/pages/backup/import_csv/import_csv.page.dart';
 import 'package:monekin/app/settings/widgets/display_app_icon.dart';
+import 'package:monekin/app/whats_new/whats_new.service.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
 import 'package:monekin/core/database/utils/demo_app_seeders.dart';
 import 'package:monekin/core/presentation/app_colors.dart';
@@ -40,6 +41,9 @@ class _OnboardingStartPageState extends State<OnboardingStartPage> {
   }
 
   Future<void> _goToDashboard() async {
+    // New users have nothing to catch up on
+    await WhatsNewService.instance.markCurrentVersionAsSeen();
+
     await AppDataService.instance.setItem(
       AppDataKey.introSeen,
       '1',
