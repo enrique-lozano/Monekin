@@ -241,7 +241,7 @@ Match the existing (mixed but consistent) conventions:
 
 ### Data & privacy
 
-- **Offline-first**: all data lives in a local SQLite DB on-device. No cloud, no telemetry, no ads. Never introduce network calls that phone home.
+- **Offline-first**: all data lives in a local SQLite DB on-device. No cloud, no telemetry, no ads. Never introduce network calls that phone home. Optional, non-essential features (e.g. exchange rates, "What's new") may fetch public data online, as long as the app works fully offline without them and no user data is sent.
 - Backups are **local files** the user controls (`core/database/backup/`).
 - Never log sensitive financial data.
 
