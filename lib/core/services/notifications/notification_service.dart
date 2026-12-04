@@ -1,8 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
-import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 /// Shows and schedules local notifications. Everything is computed and
@@ -25,15 +23,11 @@ class NotificationService {
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.windows);
 
-  /// Initializes the plugin and the time zone database. Safe to call many times.
+  /// Initializes the plugin. Safe to call many times.
   Future<void> init() => _initFuture ??= _init();
 
   Future<void> _init() async {
     if (!isSupported) return;
-
-    tz_data.initializeTimeZones();
-    final timezone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(timezone.identifier));
 
     await _plugin.initialize(
       settings: const InitializationSettings(
@@ -100,6 +94,8 @@ class NotificationService {
       id: id,
       title: title,
       body: body,
+      // Only the instant matters for one-off notifications, so the default
+      // (UTC) local location is enough and no time zone lookup is needed
       scheduledDate: tz.TZDateTime.from(date, tz.local),
       notificationDetails: _details,
       // Reminders don't need to be exact, so we avoid the exact alarm permission

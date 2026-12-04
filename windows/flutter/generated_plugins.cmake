@@ -5,7 +5,6 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   bitsdojo_window_windows
   dynamic_color
-  flutter_timezone
   local_auth_windows
   permission_handler_windows
   share_plus
