@@ -79,9 +79,10 @@ class WhatsNewSheet extends StatelessWidget {
       footer: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Expanded(
-              child: OutlinedButton.icon(
+            Flexible(
+              child: TextButton.icon(
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
                 label: Text(t.whats_new.full_notes),
                 onPressed: () => openExternalURL(
@@ -91,11 +92,9 @@ class WhatsNewSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Expanded(
-              child: FilledButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(t.whats_new.got_it),
-              ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(t.whats_new.got_it),
             ),
           ],
         ),
