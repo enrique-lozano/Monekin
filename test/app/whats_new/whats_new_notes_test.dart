@@ -56,8 +56,4 @@ void main() {
       expect(isNewMinorVersion('10.4.0', '10.3.0'), isFalse);
     });
   });
-
-  test('majorMinorOf', () {
-    expect(majorMinorOf('10.4.2'), '10.4');
-  });
 }

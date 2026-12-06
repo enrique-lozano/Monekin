@@ -20,7 +20,8 @@ void main() {
   testWidgets('shows the title and the highlights', (tester) async {
     await tester.pumpWidget(build(['First', 'Second']));
 
-    expect(find.text("What's new in v10.4 ✨"), findsOneWidget);
+    expect(find.text('New update'), findsOneWidget);
+    expect(find.text('Version 10.4.0'), findsOneWidget);
     expect(find.text('First'), findsOneWidget);
     expect(find.text('Second'), findsOneWidget);
     expect(find.text('…and more'), findsNothing);

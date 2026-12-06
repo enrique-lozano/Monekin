@@ -1649,7 +1649,8 @@
     }
   },
   "WHATS_NEW": {
-    "title": "v{{version}} 新功能 ✨",
+    "title": "新的更新",
+    "version": "版本 {{version}}",
     "and_more": "……以及更多",
     "full_notes": "完整发布说明",
     "got_it": "知道了",

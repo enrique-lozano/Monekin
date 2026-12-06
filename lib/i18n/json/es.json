@@ -1675,7 +1675,8 @@
     }
   },
   "WHATS_NEW": {
-    "title": "Novedades de la v{{version}} ✨",
+    "title": "Nueva actualización",
+    "version": "Versión {{version}}",
     "and_more": "…y más",
     "full_notes": "Notas de la versión completas",
     "got_it": "Entendido",

@@ -59,13 +59,6 @@ bool isNewMinorVersion(String? lastSeen, String current) {
   return curr.$1 > last.$1 || (curr.$1 == last.$1 && curr.$2 > last.$2);
 }
 
-/// `major.minor` of a version, to be displayed to the user (e.g. `10.4`)
-String majorMinorOf(String version) {
-  final parsed = _majorMinor(version);
-
-  return parsed == null ? version : '${parsed.$1}.${parsed.$2}';
-}
-
 (int, int)? _majorMinor(String version) {
   final match = RegExp(r'^(\d+)\.(\d+)').firstMatch(version);
 

@@ -1650,7 +1650,8 @@
     }
   },
   "WHATS_NEW": {
-    "title": "Újdonságok a v{{version}} verzióban ✨",
+    "title": "Új frissítés",
+    "version": "{{version}} verzió",
     "and_more": "…és még sok más",
     "full_notes": "Teljes kiadási jegyzetek",
     "got_it": "Értem",

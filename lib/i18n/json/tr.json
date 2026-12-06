@@ -1650,7 +1650,8 @@
     }
   },
   "WHATS_NEW": {
-    "title": "v{{version}} sürümündeki yenilikler ✨",
+    "title": "Yeni güncelleme",
+    "version": "Sürüm {{version}}",
     "and_more": "…ve daha fazlası",
     "full_notes": "Tam sürüm notları",
     "got_it": "Anladım",
