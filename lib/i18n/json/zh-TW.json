@@ -1686,6 +1686,10 @@
     "and_more": "……以及更多",
     "full_notes": "完整發佈說明",
     "got_it": "知道了",
+    "page_subtitle": "Monekin 每個版本的變化。",
+    "load_error": "無法載入發佈說明",
+    "view_on_github": "在 GitHub 上查看",
+    "all_releases": "在 GitHub 上查看所有版本",
     "about_entry": "新功能"
   }
 }

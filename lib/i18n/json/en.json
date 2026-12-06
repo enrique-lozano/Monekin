@@ -1700,6 +1700,10 @@
     "and_more": "…and more",
     "full_notes": "Full release notes",
     "got_it": "Got it",
+    "page_subtitle": "What has changed in each version of Monekin.",
+    "load_error": "Couldn't load the release notes",
+    "view_on_github": "View on GitHub",
+    "all_releases": "See all releases on GitHub",
     "about_entry": "What's new"
   }
 }

@@ -1,17 +1,28 @@
 /// The highlights of a release, taken from the notes of its GitHub release.
 class WhatsNewNotes {
-  const WhatsNewNotes({required this.version, required this.highlights});
+  const WhatsNewNotes({
+    required this.version,
+    required this.highlights,
+    this.date,
+  });
 
   /// Version these notes belong to (e.g. `10.4.0`)
   final String version;
 
   final List<String> highlights;
 
+  /// Publication date of the release
+  final DateTime? date;
+
   /// Parses the body of a GitHub release, keeping only the bullets of its
   /// "New features" section.
   ///
   /// Returns `null` if there are no highlights.
-  static WhatsNewNotes? parse(String body, {required String version}) {
+  static WhatsNewNotes? parse(
+    String body, {
+    required String version,
+    DateTime? date,
+  }) {
     final lines = body.split(RegExp(r'\r?\n')).map((l) => l.trim());
 
     final highlights = <String>[];
@@ -32,7 +43,7 @@ class WhatsNewNotes {
 
     if (highlights.isEmpty) return null;
 
-    return WhatsNewNotes(version: version, highlights: highlights);
+    return WhatsNewNotes(version: version, highlights: highlights, date: date);
   }
 
   /// Removes the `_(PR #123, by @user)_.` suffix added by Release Drafter and

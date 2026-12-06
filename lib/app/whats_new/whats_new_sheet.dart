@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:monekin/app/whats_new/whats_new_highlights.dart';
 import 'package:monekin/app/whats_new/whats_new_notes.dart';
 import 'package:monekin/core/presentation/widgets/modal_container.dart';
 import 'package:monekin/core/utils/app_utils.dart';
@@ -79,39 +80,14 @@ class WhatsNewSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            for (final highlight in highlights)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 8,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: colors.primary.withValues(alpha: 0.12),
-                        shape: BoxShape.circle,
-                      ),
-                      padding: const EdgeInsets.all(6),
-                      child: Icon(
-                        Icons.auto_awesome_rounded,
-                        size: 12,
-                        color: colors.primary,
-                      ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 2.0),
-                        child: Text(highlight),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            if (hasMore)
+            WhatsNewHighlights(highlights: highlights),
+            if (hasMore) ...[
+              const SizedBox(height: 8),
               Text(
                 t.whats_new.and_more,
                 style: TextStyle(color: colors.onSurfaceVariant),
               ),
+            ],
           ],
         ),
       ),

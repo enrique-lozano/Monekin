@@ -1660,6 +1660,10 @@
     "and_more": "…et plus encore",
     "full_notes": "Notes de version complètes",
     "got_it": "Compris",
+    "page_subtitle": "Ce qui a changé dans chaque version de Monekin.",
+    "load_error": "Impossible de charger les notes de version",
+    "view_on_github": "Voir sur GitHub",
+    "all_releases": "Voir toutes les versions sur GitHub",
     "about_entry": "Nouveautés"
   }
 }

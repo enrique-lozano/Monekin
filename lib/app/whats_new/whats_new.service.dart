@@ -12,7 +12,7 @@ class WhatsNewService {
   static final WhatsNewService instance = WhatsNewService._();
 
   static const _releasesApiUrl =
-      'https://api.github.com/repos/enrique-lozano/Monekin/releases/tags';
+      'https://api.github.com/repos/enrique-lozano/Monekin/releases';
 
   /// Run the app with `--dart-define=WHATS_NEW_PREVIEW=true` to see the sheet
   /// on every start with sample notes, whatever the version of the app is
@@ -26,28 +26,48 @@ class WhatsNewService {
 - Buy and sell securities from the transaction form _(PR #3, by @user)_.
 ''';
 
-  /// The highlights of the running version, taken from its GitHub release.
-  /// `null` if there are none or they can't be fetched (e.g. no connection).
-  Future<WhatsNewNotes?> loadNotes() async {
-    final currentVersion = (await PackageInfo.fromPlatform()).version;
-
+  /// The latest releases of the app with their highlights, newest first.
+  /// Releases without new features are skipped. `null` if they can't be
+  /// fetched (e.g. no connection).
+  Future<List<WhatsNewNotes>?> fetchReleases() async {
     if (_useSampleNotes) {
-      return WhatsNewNotes.parse(_sampleNotesBody, version: currentVersion);
+      final currentVersion = (await PackageInfo.fromPlatform()).version;
+
+      return [
+        ?WhatsNewNotes.parse(
+          _sampleNotesBody,
+          version: currentVersion,
+          date: DateTime.now(),
+        ),
+      ];
     }
 
     try {
       final response = await http
-          .get(Uri.parse('$_releasesApiUrl/v$currentVersion'))
+          .get(Uri.parse('$_releasesApiUrl?per_page=20'))
           .timeout(const Duration(seconds: 10));
 
       if (response.statusCode != 200) return null;
 
-      final body = jsonDecode(response.body)['body'] as String? ?? '';
-
-      return WhatsNewNotes.parse(body, version: currentVersion);
+      return [
+        for (final release in jsonDecode(response.body) as List)
+          ?WhatsNewNotes.parse(
+            release['body'] as String? ?? '',
+            version: (release['tag_name'] as String).replaceFirst('v', ''),
+            date: DateTime.tryParse(release['published_at'] as String? ?? ''),
+          ),
+      ];
     } catch (_) {
       return null;
     }
+  }
+
+  /// The highlights of the running version, if its release has any
+  Future<WhatsNewNotes?> loadNotes() async {
+    final currentVersion = (await PackageInfo.fromPlatform()).version;
+    final releases = await fetchReleases();
+
+    return releases?.where((r) => r.version == currentVersion).firstOrNull;
   }
 
   /// Saves the running version as seen, so fresh installs don't see the

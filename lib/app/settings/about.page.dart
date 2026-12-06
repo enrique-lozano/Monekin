@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/settings/widgets/display_app_icon.dart';
-import 'package:monekin/app/whats_new/whats_new.service.dart';
-import 'package:monekin/app/whats_new/whats_new_notes.dart';
-import 'package:monekin/app/whats_new/whats_new_sheet.dart';
+import 'package:monekin/app/whats_new/whats_new.page.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
 import 'package:monekin/core/extensions/string.extension.dart';
 import 'package:monekin/core/presentation/app_colors.dart';
+import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/utils/open_external_url.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -22,9 +21,6 @@ class AboutPage extends StatefulWidget {
 }
 
 class _AboutPageState extends State<AboutPage> {
-  final Future<WhatsNewNotes?> _whatsNewNotes = WhatsNewService.instance
-      .loadNotes();
-
   Widget buildLinkItem(
     String title, {
     String? subtitle,
@@ -102,21 +98,12 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             createListSeparator(context, t.more.about_us.project.display),
-            FutureBuilder(
-              future: _whatsNewNotes,
-              builder: (context, snapshot) {
-                final notes = snapshot.data;
-
-                if (notes == null) return const SizedBox.shrink();
-
-                return ListTile(
-                  title: Text(
-                    t.whats_new.about_entry,
-                    style: const TextStyle(fontWeight: FontWeight.w500),
-                  ),
-                  onTap: () => showWhatsNewSheet(context, notes),
-                );
-              },
+            ListTile(
+              title: Text(
+                t.whats_new.about_entry,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
+              onTap: () => RouteUtils.pushRoute(const WhatsNewPage()),
             ),
             buildLinkItem(
               t.more.about_us.project.contributors,
