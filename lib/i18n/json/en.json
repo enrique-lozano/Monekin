@@ -1704,5 +1704,9 @@
     "load_error": "Couldn't load the release notes",
     "view_on_github": "View on GitHub",
     "about_entry": "What's new"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Reminders",
+    "channel_descr": "Reminders about pending transactions, budgets and inactivity"
   }
 }
