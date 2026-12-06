@@ -47,8 +47,17 @@ class WhatsNewSheet extends StatelessWidget {
 
     return ModalContainer(
       title: t.whats_new.title,
+      titleBuilder: (title) {
+        return Row(
+          spacing: 12,
+          children: [
+            Icon(Icons.book_rounded, color: colors.primary),
+            Expanded(child: Text(title)),
+          ],
+        );
+      },
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.only(left: 16, right: 16, bottom: 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -64,40 +73,35 @@ class WhatsNewSheet extends StatelessWidget {
                 ),
                 child: Text(
                   t.whats_new.version(version: notes.version),
-                  style: Theme.of(context).textTheme.labelLarge!
+                  style: Theme.of(context).textTheme.labelMedium!
                       .copyWith(color: colors.onPrimaryContainer),
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
             for (final highlight in highlights)
               Padding(
-                padding: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
                   children: [
-                    DecoratedBox(
+                    Container(
                       decoration: BoxDecoration(
                         color: colors.primary.withValues(alpha: 0.12),
                         shape: BoxShape.circle,
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(6),
-                        child: Icon(
-                          Icons.auto_awesome_rounded,
-                          size: 14,
-                          color: colors.primary,
-                        ),
+                      padding: const EdgeInsets.all(6),
+                      child: Icon(
+                        Icons.auto_awesome_rounded,
+                        size: 12,
+                        color: colors.primary,
                       ),
                     ),
-                    const SizedBox(width: 12),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Text(
-                          highlight,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
+                        padding: const EdgeInsets.only(top: 2.0),
+                        child: Text(highlight),
                       ),
                     ),
                   ],
