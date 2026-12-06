@@ -94,9 +94,9 @@ class NotificationService {
       id: id,
       title: title,
       body: body,
-      // Only the instant matters for one-off notifications, so the default
-      // (UTC) local location is enough and no time zone lookup is needed
-      scheduledDate: tz.TZDateTime.from(date, tz.local),
+      // Only the instant matters for one-off notifications, so UTC is enough
+      // and no time zone lookup is needed
+      scheduledDate: tz.TZDateTime.from(date, tz.UTC),
       notificationDetails: _details,
       // Reminders don't need to be exact, so we avoid the exact alarm permission
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
