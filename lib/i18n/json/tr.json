@@ -1655,10 +1655,9 @@
     "and_more": "…ve daha fazlası",
     "full_notes": "Tam sürüm notları",
     "got_it": "Anladım",
-    "page_subtitle": "Monekin'in her sürümünde nelerin değiştiği.",
+    "page_subtitle": "Monekin'in her sürümünde nelerin değiştiği. Yalnızca hata düzeltmeleri veya küçük iyileştirmeler içeren sürümler burada listelenmeyebilir. Tüm ayrıntılar için <a href='https://github.com/enrique-lozano/Monekin/releases'>GitHub'daki tam sürüm notlarına</a> bakın.",
     "load_error": "Sürüm notları yüklenemedi",
     "view_on_github": "GitHub'da görüntüle",
-    "all_releases": "Tüm sürümleri GitHub'da gör",
     "about_entry": "Yenilikler"
   }
 }

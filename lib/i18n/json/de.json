@@ -1662,10 +1662,9 @@
     "and_more": "…und mehr",
     "full_notes": "Vollständige Versionshinweise",
     "got_it": "Verstanden",
-    "page_subtitle": "Was sich in jeder Version von Monekin geändert hat.",
+    "page_subtitle": "Was sich in jeder Version von Monekin geändert hat. Versionen mit nur Fehlerbehebungen oder kleinen Verbesserungen werden hier möglicherweise nicht aufgeführt. Alle Details findest du in den <a href='https://github.com/enrique-lozano/Monekin/releases'>vollständigen Versionshinweisen auf GitHub</a>.",
     "load_error": "Die Versionshinweise konnten nicht geladen werden",
     "view_on_github": "Auf GitHub ansehen",
-    "all_releases": "Alle Versionen auf GitHub ansehen",
     "about_entry": "Neuigkeiten"
   }
 }

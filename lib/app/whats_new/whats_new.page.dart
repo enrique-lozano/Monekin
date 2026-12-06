@@ -5,6 +5,8 @@ import 'package:monekin/app/whats_new/whats_new.service.dart';
 import 'package:monekin/app/whats_new/whats_new_highlights.dart';
 import 'package:monekin/app/whats_new/whats_new_notes.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
+import 'package:monekin/core/presentation/app_colors.dart';
+import 'package:monekin/core/presentation/widgets/html_text.dart';
 import 'package:monekin/core/presentation/widgets/no_results.dart';
 import 'package:monekin/core/utils/open_external_url.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
@@ -53,21 +55,15 @@ class _WhatsNewPageState extends State<WhatsNewPage> {
           return ListView(
             padding: const EdgeInsets.all(16).withSafeBottom(context),
             children: [
-              Text(
-                t.whats_new.page_subtitle,
-                style: TextStyle(
+              HTMLText(
+                htmlString: t.whats_new.page_subtitle,
+                defaultTextStyle: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
+                tags: {'a': TextStyle(color: AppColors.of(context).link)},
               ),
               const SizedBox(height: 16),
               for (final release in releases) _ReleaseCard(release: release),
-              Align(
-                child: TextButton.icon(
-                  icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                  label: Text(t.whats_new.all_releases),
-                  onPressed: () => openExternalURL(context, _releasesUrl),
-                ),
-              ),
             ],
           );
         },

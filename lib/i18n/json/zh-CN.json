@@ -1654,10 +1654,9 @@
     "and_more": "……以及更多",
     "full_notes": "完整发布说明",
     "got_it": "知道了",
-    "page_subtitle": "Monekin 每个版本的变化。",
+    "page_subtitle": "Monekin 每个版本的变化。仅包含错误修复或小改进的版本可能不会在此列出。请查看 <a href='https://github.com/enrique-lozano/Monekin/releases'>GitHub 上的完整发布说明</a> 了解所有详情。",
     "load_error": "无法加载发布说明",
     "view_on_github": "在 GitHub 上查看",
-    "all_releases": "在 GitHub 上查看所有版本",
     "about_entry": "新功能"
   }
 }
