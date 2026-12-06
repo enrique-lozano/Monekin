@@ -6,8 +6,11 @@ import 'package:monekin/core/extensions/color.extensions.dart';
 import 'package:monekin/core/presentation/app_colors.dart';
 import 'package:monekin/core/presentation/helpers/snackbar.dart';
 import 'package:monekin/core/presentation/widgets/loading_overlay.dart';
+import 'package:monekin/core/services/notifications/notification_service.dart';
 import 'package:monekin/core/utils/logger.dart';
 import 'package:monekin/main.dart';
+
+const _debugNotificationId = 0;
 
 class DebugPage extends StatelessWidget {
   const DebugPage({super.key});
@@ -229,6 +232,31 @@ class DebugPage extends StatelessWidget {
             const Text('Text styles:', style: sectionStyle),
             const SizedBox(height: 12),
             const _ThemeTextStylesPreview(),
+            const SizedBox(height: 24),
+            const Text('Notifications:', style: sectionStyle),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton(
+                  onPressed: () => NotificationService.instance.showNow(
+                    id: _debugNotificationId,
+                    title: 'Test notification',
+                    body: 'Triggered from the debug page',
+                  ),
+                  child: const Text('Trigger notification now'),
+                ),
+                OutlinedButton(
+                  onPressed: () => NotificationService.instance.schedule(
+                    id: _debugNotificationId,
+                    title: 'Test notification',
+                    body: 'Scheduled one minute earlier from the debug page',
+                    date: DateTime.now().add(const Duration(minutes: 1)),
+                  ),
+                  child: const Text('Trigger notification in 1min'),
+                ),
+              ],
+            ),
             const SizedBox(height: 24),
             TextButton(
               onPressed: () {
