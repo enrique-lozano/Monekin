@@ -1546,6 +1546,10 @@
       "RECURRING": {
         "title": "循环交易",
         "descr": "循环交易到期时收到提醒"
+      },
+      "INACTIVITY": {
+        "title": "未活动",
+        "descr": "如果几天没有记录任何交易，将收到提醒"
       }
     },
     "TRANSACTIONS": {
@@ -1678,6 +1682,8 @@
     "recurring_body": {
       "one": "有 1 笔循环交易等待您确认",
       "other": "有 {{n}} 笔循环交易等待您确认"
-    }
+    },
+    "inactivity_title": "该记录交易了",
+    "inactivity_body": "您已有 {{days}} 天没有添加交易"
   }
 }

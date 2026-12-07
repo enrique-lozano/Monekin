@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:monekin/core/database/services/transaction/transaction_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/transaction/transaction.dart';
 import 'package:monekin/core/presentation/widgets/transaction_filter/transaction_filter_set.dart';
 import 'package:monekin/core/services/notifications/notification_service.dart';
+import 'package:monekin/core/services/notifications/reminders_time.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -26,14 +26,6 @@ class RecurringRemindersService {
   bool _started = false;
 
   bool get isEnabled => appStateSettings[SettingKey.recurringReminders] == '1';
-
-  TimeOfDay get time {
-    final parts = (appStateSettings[SettingKey.remindersTime] ?? '09:00').split(
-      ':',
-    );
-
-    return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
-  }
 
   Stream<List<MoneyTransaction>> get _pendingRecurring =>
       TransactionService.instance.getTransactionsBySettlement(
@@ -66,6 +58,7 @@ class RecurringRemindersService {
     pending ??= await _pendingRecurring.first;
 
     final now = DateTime.now();
+    final time = remindersTime;
     final todayUtc = DateTime.utc(now.year, now.month, now.day);
 
     final transactionsPerDay = <int, int>{};

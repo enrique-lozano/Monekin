@@ -1592,6 +1592,10 @@
       "RECURRING": {
         "title": "Recurring transactions",
         "descr": "Get a reminder when a recurring transaction is due"
+      },
+      "INACTIVITY": {
+        "title": "Inactivity",
+        "descr": "Get a reminder if you haven't logged any transactions in a few days"
       }
     },
     "TRANSACTIONS": {
@@ -1724,6 +1728,8 @@
     "recurring_body": {
       "one": "A recurring transaction is waiting for your confirmation",
       "other": "{{n}} recurring transactions are waiting for your confirmation"
-    }
+    },
+    "inactivity_title": "Time to log your transactions",
+    "inactivity_body": "You haven't added any transactions in {{days}} days"
   }
 }

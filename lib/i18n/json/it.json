@@ -1554,6 +1554,10 @@
       "RECURRING": {
         "title": "Transazioni ricorrenti",
         "descr": "Ricevi un promemoria quando una transazione ricorrente è in scadenza"
+      },
+      "INACTIVITY": {
+        "title": "Inattività",
+        "descr": "Ricevi un promemoria se non registri transazioni da qualche giorno"
       }
     },
     "TRANSACTIONS": {
@@ -1686,6 +1690,8 @@
     "recurring_body": {
       "one": "Una transazione ricorrente è in attesa della tua conferma",
       "other": "{{n}} transazioni ricorrenti sono in attesa della tua conferma"
-    }
+    },
+    "inactivity_title": "È ora di registrare le tue transazioni",
+    "inactivity_body": "Non aggiungi transazioni da {{days}} giorni"
   }
 }

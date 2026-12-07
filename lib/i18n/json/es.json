@@ -1572,6 +1572,10 @@
       "RECURRING": {
         "title": "Movimientos recurrentes",
         "descr": "Recibe un recordatorio cuando venza un movimiento recurrente"
+      },
+      "INACTIVITY": {
+        "title": "Inactividad",
+        "descr": "Recibe un recordatorio si llevas varios días sin registrar movimientos"
       }
     },
     "TRANSACTIONS": {
@@ -1704,6 +1708,8 @@
     "recurring_body": {
       "one": "Un movimiento recurrente está esperando tu confirmación",
       "other": "{{n}} movimientos recurrentes están esperando tu confirmación"
-    }
+    },
+    "inactivity_title": "Es hora de registrar tus movimientos",
+    "inactivity_body": "Llevas {{days}} días sin añadir movimientos"
   }
 }

@@ -1554,6 +1554,10 @@
       "RECURRING": {
         "title": "Wiederkehrende Transaktionen",
         "descr": "Erhalte eine Erinnerung, wenn eine wiederkehrende Transaktion fällig ist"
+      },
+      "INACTIVITY": {
+        "title": "Inaktivität",
+        "descr": "Erhalte eine Erinnerung, wenn du einige Tage lang keine Transaktionen erfasst hast"
       }
     },
     "TRANSACTIONS": {
@@ -1686,6 +1690,8 @@
     "recurring_body": {
       "one": "Eine wiederkehrende Transaktion wartet auf deine Bestätigung",
       "other": "{{n}} wiederkehrende Transaktionen warten auf deine Bestätigung"
-    }
+    },
+    "inactivity_title": "Zeit, deine Transaktionen zu erfassen",
+    "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt"
   }
 }

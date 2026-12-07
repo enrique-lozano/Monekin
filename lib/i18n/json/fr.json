@@ -1552,6 +1552,10 @@
       "RECURRING": {
         "title": "Transactions récurrentes",
         "descr": "Recevez un rappel lorsqu'une transaction récurrente arrive à échéance"
+      },
+      "INACTIVITY": {
+        "title": "Inactivité",
+        "descr": "Recevez un rappel si vous n'avez enregistré aucune transaction depuis quelques jours"
       }
     },
     "TRANSACTIONS": {
@@ -1684,6 +1688,8 @@
     "recurring_body": {
       "one": "Une transaction récurrente attend votre confirmation",
       "other": "{{n}} transactions récurrentes attendent votre confirmation"
-    }
+    },
+    "inactivity_title": "C'est le moment d'enregistrer vos transactions",
+    "inactivity_body": "Vous n'avez ajouté aucune transaction depuis {{days}} jours"
   }
 }

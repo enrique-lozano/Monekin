@@ -1578,6 +1578,10 @@
       "RECURRING": {
         "title": "經常交易",
         "descr": "經常交易到期時收到提醒"
+      },
+      "INACTIVITY": {
+        "title": "未活動",
+        "descr": "如果幾天沒有記錄任何交易，將收到提醒"
       }
     },
     "TRANSACTIONS": {
@@ -1710,6 +1714,8 @@
     "recurring_body": {
       "one": "有 1 筆經常交易等待您確認",
       "other": "有 {{n}} 筆經常交易等待您確認"
-    }
+    },
+    "inactivity_title": "該記錄交易了",
+    "inactivity_body": "您已有 {{days}} 天沒有新增交易"
   }
 }

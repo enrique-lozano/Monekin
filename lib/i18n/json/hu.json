@@ -1547,6 +1547,10 @@
       "RECURRING": {
         "title": "Ismétlődő tranzakciók",
         "descr": "Kapj emlékeztetőt, amikor egy ismétlődő tranzakció esedékes"
+      },
+      "INACTIVITY": {
+        "title": "Inaktivitás",
+        "descr": "Kapj emlékeztetőt, ha néhány napja nem rögzítettél tranzakciót"
       }
     },
     "TRANSACTIONS": {
@@ -1679,6 +1683,8 @@
     "recurring_body": {
       "one": "Egy ismétlődő tranzakció a jóváhagyásodra vár",
       "other": "{{n}} ismétlődő tranzakció a jóváhagyásodra vár"
-    }
+    },
+    "inactivity_title": "Ideje rögzíteni a tranzakcióidat",
+    "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót"
   }
 }

@@ -62,6 +62,10 @@ enum SettingKey {
   /// Could be '1' (true) or '0' (false)
   recurringReminders,
 
+  /// Whether to remind the user to log their transactions after some days
+  /// without adding any. Could be '1' (true) or '0' (false)
+  inactivityReminder,
+
   /// Time of the day (`HH:mm`) at which the reminders are shown. Defaults to 09:00
   remindersTime,
 }

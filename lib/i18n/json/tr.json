@@ -1547,6 +1547,10 @@
       "RECURRING": {
         "title": "Tekrarlayan işlemler",
         "descr": "Tekrarlayan bir işlemin zamanı geldiğinde hatırlatıcı alın"
+      },
+      "INACTIVITY": {
+        "title": "Hareketsizlik",
+        "descr": "Birkaç gündür hiçbir işlem kaydetmediyseniz hatırlatıcı alın"
       }
     },
     "TRANSACTIONS": {
@@ -1679,6 +1683,8 @@
     "recurring_body": {
       "one": "Tekrarlayan bir işlem onayınızı bekliyor",
       "other": "{{n}} tekrarlayan işlem onayınızı bekliyor"
-    }
+    },
+    "inactivity_title": "İşlemlerinizi kaydetme zamanı",
+    "inactivity_body": "{{days}} gündür işlem eklemediniz"
   }
 }
