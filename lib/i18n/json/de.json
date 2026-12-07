@@ -1544,6 +1544,18 @@
       "private_mode_activated": "Privatmodus aktiviert",
       "private_mode_deactivated": "Privatmodus deaktiviert"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Benachrichtigungen",
+      "menu_descr": "Erinnerungen für ausstehende Transaktionen",
+      "permission_denied": "Benachrichtigungen sind deaktiviert",
+      "permission_denied_descr": "Tippe, um sie in den Systemeinstellungen zu erlauben und die Erinnerungen zu erhalten",
+      "reminders": "Erinnerungen",
+      "time": "Uhrzeit der Erinnerung",
+      "RECURRING": {
+        "title": "Wiederkehrende Transaktionen",
+        "descr": "Erhalte eine Erinnerung, wenn eine wiederkehrende Transaktion fällig ist"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Transaktionen",
       "menu_descr": "Konfigurieren Sie das Verhalten Ihrer Transaktionen",
@@ -1666,5 +1678,14 @@
     "load_error": "Die Versionshinweise konnten nicht geladen werden",
     "view_on_github": "Auf GitHub ansehen",
     "about_entry": "Neuigkeiten"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Erinnerungen",
+    "channel_descr": "Erinnerungen zu ausstehenden Transaktionen, Budgets und Inaktivität",
+    "recurring_title": "Wiederkehrende Transaktionen",
+    "recurring_body": {
+      "one": "Eine wiederkehrende Transaktion wartet auf deine Bestätigung",
+      "other": "{{n}} wiederkehrende Transaktionen warten auf deine Bestätigung"
+    }
   }
 }

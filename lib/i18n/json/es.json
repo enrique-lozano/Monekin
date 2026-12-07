@@ -1562,6 +1562,18 @@
       "private_mode_activated": "Modo privado activado",
       "private_mode_deactivated": "Modo privado desactivado"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Notificaciones",
+      "menu_descr": "Recordatorios de movimientos pendientes",
+      "permission_denied": "Las notificaciones están desactivadas",
+      "permission_denied_descr": "Toca para permitirlas en los ajustes del sistema y recibir los recordatorios",
+      "reminders": "Recordatorios",
+      "time": "Hora del recordatorio",
+      "RECURRING": {
+        "title": "Movimientos recurrentes",
+        "descr": "Recibe un recordatorio cuando venza un movimiento recurrente"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Transacciones",
       "menu_descr": "Configura el comportamiento y la apariencia de todo lo relacionado con tus transacciones",
@@ -1684,5 +1696,14 @@
     "load_error": "No se pudieron cargar las notas de la versión",
     "view_on_github": "Ver en GitHub",
     "about_entry": "Novedades"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Recordatorios",
+    "channel_descr": "Recordatorios sobre movimientos pendientes, presupuestos e inactividad",
+    "recurring_title": "Movimientos recurrentes",
+    "recurring_body": {
+      "one": "Un movimiento recurrente está esperando tu confirmación",
+      "other": "{{n}} movimientos recurrentes están esperando tu confirmación"
+    }
   }
 }

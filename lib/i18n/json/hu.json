@@ -1537,6 +1537,18 @@
       "private_mode_activated": "Privát mód aktiválva",
       "private_mode_deactivated": "Privát mód letiltva"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Értesítések",
+      "menu_descr": "Emlékeztetők a függőben lévő tranzakciókhoz",
+      "permission_denied": "Az értesítések le vannak tiltva",
+      "permission_denied_descr": "Koppints, hogy engedélyezd őket a rendszerbeállításokban, és megkapd az emlékeztetőket",
+      "reminders": "Emlékeztetők",
+      "time": "Emlékeztető időpontja",
+      "RECURRING": {
+        "title": "Ismétlődő tranzakciók",
+        "descr": "Kapj emlékeztetőt, amikor egy ismétlődő tranzakció esedékes"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Tranzakciók",
       "menu_descr": "Konfigurálja tranzakciói viselkedését",
@@ -1659,5 +1671,14 @@
     "load_error": "A kiadási jegyzetek nem tölthetők be",
     "view_on_github": "Megtekintés a GitHubon",
     "about_entry": "Újdonságok"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Emlékeztetők",
+    "channel_descr": "Emlékeztetők a függőben lévő tranzakciókról, költségvetésekről és inaktivitásról",
+    "recurring_title": "Ismétlődő tranzakciók",
+    "recurring_body": {
+      "one": "Egy ismétlődő tranzakció a jóváhagyásodra vár",
+      "other": "{{n}} ismétlődő tranzakció a jóváhagyásodra vár"
+    }
   }
 }

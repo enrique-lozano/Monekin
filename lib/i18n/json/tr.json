@@ -1537,6 +1537,18 @@
       "private_mode_activated": "Özel mod etkinleştirildi",
       "private_mode_deactivated": "Özel mod devre dışı bırakıldı"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Bildirimler",
+      "menu_descr": "Bekleyen işlemler için hatırlatıcılar",
+      "permission_denied": "Bildirimler kapalı",
+      "permission_denied_descr": "Sistem ayarlarında izin vermek ve hatırlatıcıları almak için dokunun",
+      "reminders": "Hatırlatıcılar",
+      "time": "Hatırlatıcı saati",
+      "RECURRING": {
+        "title": "Tekrarlayan işlemler",
+        "descr": "Tekrarlayan bir işlemin zamanı geldiğinde hatırlatıcı alın"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "İşlemler",
       "menu_descr": "İşlemlerinizin davranışını yapılandırın",
@@ -1659,5 +1671,14 @@
     "load_error": "Sürüm notları yüklenemedi",
     "view_on_github": "GitHub'da görüntüle",
     "about_entry": "Yenilikler"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Hatırlatıcılar",
+    "channel_descr": "Bekleyen işlemler, bütçeler ve hareketsizlik hakkında hatırlatıcılar",
+    "recurring_title": "Tekrarlayan işlemler",
+    "recurring_body": {
+      "one": "Tekrarlayan bir işlem onayınızı bekliyor",
+      "other": "{{n}} tekrarlayan işlem onayınızı bekliyor"
+    }
   }
 }

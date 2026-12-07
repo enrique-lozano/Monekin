@@ -1544,6 +1544,18 @@
       "private_mode_activated": "Modalità privata attivata",
       "private_mode_deactivated": "Modalità privata disattivata"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Notifiche",
+      "menu_descr": "Promemoria per le transazioni in sospeso",
+      "permission_denied": "Le notifiche sono disattivate",
+      "permission_denied_descr": "Tocca per consentirle nelle impostazioni di sistema e ricevere i promemoria",
+      "reminders": "Promemoria",
+      "time": "Ora del promemoria",
+      "RECURRING": {
+        "title": "Transazioni ricorrenti",
+        "descr": "Ricevi un promemoria quando una transazione ricorrente è in scadenza"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Transazioni",
       "menu_descr": "Configura il comportamento delle tue transazioni",
@@ -1666,5 +1678,14 @@
     "load_error": "Impossibile caricare le note di rilascio",
     "view_on_github": "Vedi su GitHub",
     "about_entry": "Novità"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Promemoria",
+    "channel_descr": "Promemoria su transazioni in sospeso, budget e inattività",
+    "recurring_title": "Transazioni ricorrenti",
+    "recurring_body": {
+      "one": "Una transazione ricorrente è in attesa della tua conferma",
+      "other": "{{n}} transazioni ricorrenti sono in attesa della tua conferma"
+    }
   }
 }
