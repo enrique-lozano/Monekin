@@ -28,7 +28,7 @@ const Map<SettingKey, String?> initialUserSettings = {
   SettingKey.showAllDecimals: '1',
   SettingKey.transactionTileShowTags: '1',
   SettingKey.transactionTileShowTime: '1',
-  SettingKey.recurringReminders: '1',
+  SettingKey.pendingReminders: '1',
   SettingKey.inactivityReminder: '1',
 };
 

@@ -23,7 +23,7 @@ import 'package:monekin/core/routes/handle_will_pop_scope.dart';
 import 'package:monekin/core/routes/root_navigator_observer.dart';
 import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/services/notifications/inactivity_reminder_service.dart';
-import 'package:monekin/core/services/notifications/recurring_reminders_service.dart';
+import 'package:monekin/core/services/notifications/pending_reminders_service.dart';
 import 'package:monekin/core/utils/app_utils.dart';
 import 'package:monekin/core/utils/keyboard_intents.dart';
 import 'package:monekin/core/utils/logger.dart';
@@ -43,7 +43,7 @@ void main() async {
 
   AppLockService.instance.lockIfEnabled();
 
-  RecurringRemindersService.instance.start();
+  PendingRemindersService.instance.start();
   InactivityReminderService.instance.start();
 
   // Set plural resolver for Turkish

@@ -1551,9 +1551,9 @@
       "permission_denied_descr": "Tippe, um sie in den Systemeinstellungen zu erlauben und die Erinnerungen zu erhalten",
       "reminders": "Erinnerungen",
       "time": "Uhrzeit der Erinnerung",
-      "RECURRING": {
-        "title": "Wiederkehrende Transaktionen",
-        "descr": "Erhalte eine Erinnerung, wenn eine wiederkehrende Transaktion fällig ist"
+      "PENDING": {
+        "title": "Ausstehende Transaktionen",
+        "descr": "Erhalte eine Erinnerung, wenn eine Transaktion fällig ist"
       },
       "INACTIVITY": {
         "title": "Inaktivität",
@@ -1686,10 +1686,10 @@
   "NOTIFICATIONS": {
     "channel_name": "Erinnerungen",
     "channel_descr": "Erinnerungen zu ausstehenden Transaktionen, Budgets und Inaktivität",
-    "recurring_title": "Wiederkehrende Transaktionen",
-    "recurring_body": {
-      "one": "Eine wiederkehrende Transaktion wartet auf deine Bestätigung",
-      "other": "{{n}} wiederkehrende Transaktionen warten auf deine Bestätigung"
+    "pending_title": "Ausstehende Transaktionen",
+    "pending_body": {
+      "one": "Eine Transaktion ist heute fällig und wartet auf deine Bestätigung",
+      "other": "{{n}} Transaktionen sind heute fällig und warten auf deine Bestätigung"
     },
     "inactivity_title": "Zeit, deine Transaktionen zu erfassen",
     "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt"

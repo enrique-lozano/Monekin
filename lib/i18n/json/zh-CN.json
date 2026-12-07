@@ -1543,9 +1543,9 @@
       "permission_denied_descr": "点按以在系统设置中允许通知并接收提醒",
       "reminders": "提醒",
       "time": "提醒时间",
-      "RECURRING": {
-        "title": "循环交易",
-        "descr": "循环交易到期时收到提醒"
+      "PENDING": {
+        "title": "待处理交易",
+        "descr": "交易到期时收到提醒"
       },
       "INACTIVITY": {
         "title": "未活动",
@@ -1678,10 +1678,10 @@
   "NOTIFICATIONS": {
     "channel_name": "提醒",
     "channel_descr": "关于待处理交易、预算和未活动的提醒",
-    "recurring_title": "循环交易",
-    "recurring_body": {
-      "one": "有 1 笔循环交易等待您确认",
-      "other": "有 {{n}} 笔循环交易等待您确认"
+    "pending_title": "待处理交易",
+    "pending_body": {
+      "one": "有 1 笔交易今天到期，等待您确认",
+      "other": "有 {{n}} 笔交易今天到期，等待您确认"
     },
     "inactivity_title": "该记录交易了",
     "inactivity_body": "您已有 {{days}} 天没有添加交易"

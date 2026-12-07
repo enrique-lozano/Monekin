@@ -1544,9 +1544,9 @@
       "permission_denied_descr": "Sistem ayarlarında izin vermek ve hatırlatıcıları almak için dokunun",
       "reminders": "Hatırlatıcılar",
       "time": "Hatırlatıcı saati",
-      "RECURRING": {
-        "title": "Tekrarlayan işlemler",
-        "descr": "Tekrarlayan bir işlemin zamanı geldiğinde hatırlatıcı alın"
+      "PENDING": {
+        "title": "Bekleyen işlemler",
+        "descr": "Bir işlemin zamanı geldiğinde hatırlatıcı alın"
       },
       "INACTIVITY": {
         "title": "Hareketsizlik",
@@ -1679,10 +1679,10 @@
   "NOTIFICATIONS": {
     "channel_name": "Hatırlatıcılar",
     "channel_descr": "Bekleyen işlemler, bütçeler ve hareketsizlik hakkında hatırlatıcılar",
-    "recurring_title": "Tekrarlayan işlemler",
-    "recurring_body": {
-      "one": "Tekrarlayan bir işlem onayınızı bekliyor",
-      "other": "{{n}} tekrarlayan işlem onayınızı bekliyor"
+    "pending_title": "Bekleyen işlemler",
+    "pending_body": {
+      "one": "Bir işlemin vadesi bugün ve onayınızı bekliyor",
+      "other": "{{n}} işlemin vadesi bugün ve onayınızı bekliyor"
     },
     "inactivity_title": "İşlemlerinizi kaydetme zamanı",
     "inactivity_body": "{{days}} gündür işlem eklemediniz"

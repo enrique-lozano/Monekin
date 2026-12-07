@@ -1544,9 +1544,9 @@
       "permission_denied_descr": "Koppints, hogy engedélyezd őket a rendszerbeállításokban, és megkapd az emlékeztetőket",
       "reminders": "Emlékeztetők",
       "time": "Emlékeztető időpontja",
-      "RECURRING": {
-        "title": "Ismétlődő tranzakciók",
-        "descr": "Kapj emlékeztetőt, amikor egy ismétlődő tranzakció esedékes"
+      "PENDING": {
+        "title": "Függőben lévő tranzakciók",
+        "descr": "Kapj emlékeztetőt, amikor egy tranzakció esedékes"
       },
       "INACTIVITY": {
         "title": "Inaktivitás",
@@ -1679,10 +1679,10 @@
   "NOTIFICATIONS": {
     "channel_name": "Emlékeztetők",
     "channel_descr": "Emlékeztetők a függőben lévő tranzakciókról, költségvetésekről és inaktivitásról",
-    "recurring_title": "Ismétlődő tranzakciók",
-    "recurring_body": {
-      "one": "Egy ismétlődő tranzakció a jóváhagyásodra vár",
-      "other": "{{n}} ismétlődő tranzakció a jóváhagyásodra vár"
+    "pending_title": "Függőben lévő tranzakciók",
+    "pending_body": {
+      "one": "Egy tranzakció ma esedékes, és a jóváhagyásodra vár",
+      "other": "{{n}} tranzakció ma esedékes, és a jóváhagyásodra vár"
     },
     "inactivity_title": "Ideje rögzíteni a tranzakcióidat",
     "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót"

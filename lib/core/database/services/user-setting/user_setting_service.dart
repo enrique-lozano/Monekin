@@ -58,9 +58,10 @@ enum SettingKey {
   /// Whether to show the time of the transaction in the transaction list tiles
   transactionTileShowTime,
 
-  /// Whether to remind the user of the recurring transactions that are due.
+  /// Whether to remind the user of the pending transactions (recurring, future
+  /// or marked as pending) on the day they are due.
   /// Could be '1' (true) or '0' (false)
-  recurringReminders,
+  pendingReminders,
 
   /// Whether to remind the user to log their transactions after some days
   /// without adding any. Could be '1' (true) or '0' (false)

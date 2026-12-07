@@ -1589,9 +1589,9 @@
       "permission_denied_descr": "Tap to allow them in the system settings and receive the reminders",
       "reminders": "Reminders",
       "time": "Reminder time",
-      "RECURRING": {
-        "title": "Recurring transactions",
-        "descr": "Get a reminder when a recurring transaction is due"
+      "PENDING": {
+        "title": "Pending transactions",
+        "descr": "Get a reminder when a transaction is due"
       },
       "INACTIVITY": {
         "title": "Inactivity",
@@ -1724,10 +1724,10 @@
   "NOTIFICATIONS": {
     "channel_name": "Reminders",
     "channel_descr": "Reminders about pending transactions, budgets and inactivity",
-    "recurring_title": "Recurring transactions",
-    "recurring_body": {
-      "one": "A recurring transaction is waiting for your confirmation",
-      "other": "{{n}} recurring transactions are waiting for your confirmation"
+    "pending_title": "Pending transactions",
+    "pending_body": {
+      "one": "A transaction is due today and waiting for your confirmation",
+      "other": "{{n}} transactions are due today and waiting for your confirmation"
     },
     "inactivity_title": "Time to log your transactions",
     "inactivity_body": "You haven't added any transactions in {{days}} days"

@@ -1569,9 +1569,9 @@
       "permission_denied_descr": "Toca para permitirlas en los ajustes del sistema y recibir los recordatorios",
       "reminders": "Recordatorios",
       "time": "Hora del recordatorio",
-      "RECURRING": {
-        "title": "Movimientos recurrentes",
-        "descr": "Recibe un recordatorio cuando venza un movimiento recurrente"
+      "PENDING": {
+        "title": "Movimientos pendientes",
+        "descr": "Recibe un recordatorio cuando venza un movimiento"
       },
       "INACTIVITY": {
         "title": "Inactividad",
@@ -1704,10 +1704,10 @@
   "NOTIFICATIONS": {
     "channel_name": "Recordatorios",
     "channel_descr": "Recordatorios sobre movimientos pendientes, presupuestos e inactividad",
-    "recurring_title": "Movimientos recurrentes",
-    "recurring_body": {
-      "one": "Un movimiento recurrente está esperando tu confirmación",
-      "other": "{{n}} movimientos recurrentes están esperando tu confirmación"
+    "pending_title": "Movimientos pendientes",
+    "pending_body": {
+      "one": "Un movimiento vence hoy y espera tu confirmación",
+      "other": "{{n}} movimientos vencen hoy y esperan tu confirmación"
     },
     "inactivity_title": "Es hora de registrar tus movimientos",
     "inactivity_body": "Llevas {{days}} días sin añadir movimientos"

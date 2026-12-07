@@ -1,23 +1,22 @@
 import 'package:monekin/core/database/services/transaction/transaction_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/transaction/transaction.dart';
-import 'package:monekin/core/presentation/widgets/transaction_filter/transaction_filter_set.dart';
 import 'package:monekin/core/services/notifications/notification_service.dart';
 import 'package:monekin/core/services/notifications/reminders_time.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:rxdart/rxdart.dart';
 
-/// Reminds the user of the recurring transactions that are due, with one
-/// notification per day (grouping all the transactions of that day) at the time
-/// chosen in the settings.
+/// Reminds the user of the transactions that are due and still to be settled
+/// (recurring, future or marked as pending), with one notification per day
+/// (grouping all the transactions of that day) at the time chosen in the
+/// settings.
 ///
-/// A recurring transaction always stores its next payment as its date, so the
-/// notifications are scheduled ahead and replaced every time the pending
-/// recurring transactions change.
-class RecurringRemindersService {
-  RecurringRemindersService._();
-  static final RecurringRemindersService instance =
-      RecurringRemindersService._();
+/// The date of these transactions is the day they are due (the next payment, in
+/// the recurring ones), so the notifications are scheduled ahead and replaced
+/// every time they change. The ones that are already overdue are not reminded.
+class PendingRemindersService {
+  PendingRemindersService._();
+  static final PendingRemindersService instance = PendingRemindersService._();
 
   /// The notification of the day `n` from today has the id `_firstId + n`
   static const _firstId = 1000;
@@ -25,13 +24,10 @@ class RecurringRemindersService {
 
   bool _started = false;
 
-  bool get isEnabled => appStateSettings[SettingKey.recurringReminders] == '1';
+  bool get isEnabled => appStateSettings[SettingKey.pendingReminders] == '1';
 
-  Stream<List<MoneyTransaction>> get _pendingRecurring =>
-      TransactionService.instance.getTransactionsBySettlement(
-        settled: false,
-        filters: const TransactionFilterSet(isRecurrent: true),
-      );
+  Stream<List<MoneyTransaction>> get _pendingTransactions =>
+      TransactionService.instance.getTransactionsBySettlement(settled: false);
 
   /// Keeps the reminders up to date for the rest of the app lifetime
   void start() {
@@ -39,11 +35,11 @@ class RecurringRemindersService {
 
     _started = true;
 
-    _pendingRecurring.debounceTime(const Duration(seconds: 1)).listen(sync);
+    _pendingTransactions.debounceTime(const Duration(seconds: 1)).listen(sync);
   }
 
   /// Replaces the scheduled reminders with the ones that correspond to the
-  /// pending recurring transactions and the current settings
+  /// pending transactions and the current settings
   Future<void> sync([List<MoneyTransaction>? pending]) async {
     final notifications = NotificationService.instance;
 
@@ -55,7 +51,7 @@ class RecurringRemindersService {
 
     if (!isEnabled || !await notifications.areNotificationsEnabled()) return;
 
-    pending ??= await _pendingRecurring.first;
+    pending ??= await _pendingTransactions.first;
 
     final now = DateTime.now();
     final time = remindersTime;
@@ -91,8 +87,8 @@ class RecurringRemindersService {
 
       await notifications.schedule(
         id: _firstId + daysFromToday,
-        title: t.notifications.recurring_title,
-        body: t.notifications.recurring_body(n: count),
+        title: t.notifications.pending_title,
+        body: t.notifications.pending_body(n: count),
         date: reminderDate,
       );
     }

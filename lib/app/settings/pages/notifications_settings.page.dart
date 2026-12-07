@@ -8,7 +8,7 @@ import 'package:monekin/core/database/services/user-setting/user_setting_service
 import 'package:monekin/core/extensions/padding.extension.dart';
 import 'package:monekin/core/services/notifications/inactivity_reminder_service.dart';
 import 'package:monekin/core/services/notifications/notification_service.dart';
-import 'package:monekin/core/services/notifications/recurring_reminders_service.dart';
+import 'package:monekin/core/services/notifications/pending_reminders_service.dart';
 import 'package:monekin/core/services/notifications/reminders_time.dart';
 import 'package:monekin/core/services/notifications/sync_reminders.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
@@ -131,11 +131,11 @@ class _NotificationsSettingsPageState extends State<NotificationsSettingsPage> {
                 ),
               createListSeparator(context, t.settings.notifications.reminders),
               _buildReminderSwitch(
-                title: t.settings.notifications.recurring.title,
-                subtitle: t.settings.notifications.recurring.descr,
+                title: t.settings.notifications.pending.title,
+                subtitle: t.settings.notifications.pending.descr,
                 icon: Icons.event_repeat_rounded,
-                settingKey: SettingKey.recurringReminders,
-                isEnabled: RecurringRemindersService.instance.isEnabled,
+                settingKey: SettingKey.pendingReminders,
+                isEnabled: PendingRemindersService.instance.isEnabled,
               ),
               _buildReminderSwitch(
                 title: t.settings.notifications.inactivity.title,

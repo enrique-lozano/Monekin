@@ -1551,9 +1551,9 @@
       "permission_denied_descr": "Tocca per consentirle nelle impostazioni di sistema e ricevere i promemoria",
       "reminders": "Promemoria",
       "time": "Ora del promemoria",
-      "RECURRING": {
-        "title": "Transazioni ricorrenti",
-        "descr": "Ricevi un promemoria quando una transazione ricorrente è in scadenza"
+      "PENDING": {
+        "title": "Transazioni in sospeso",
+        "descr": "Ricevi un promemoria quando una transazione è in scadenza"
       },
       "INACTIVITY": {
         "title": "Inattività",
@@ -1686,10 +1686,10 @@
   "NOTIFICATIONS": {
     "channel_name": "Promemoria",
     "channel_descr": "Promemoria su transazioni in sospeso, budget e inattività",
-    "recurring_title": "Transazioni ricorrenti",
-    "recurring_body": {
-      "one": "Una transazione ricorrente è in attesa della tua conferma",
-      "other": "{{n}} transazioni ricorrenti sono in attesa della tua conferma"
+    "pending_title": "Transazioni in sospeso",
+    "pending_body": {
+      "one": "Una transazione scade oggi ed è in attesa della tua conferma",
+      "other": "{{n}} transazioni scadono oggi e sono in attesa della tua conferma"
     },
     "inactivity_title": "È ora di registrare le tue transazioni",
     "inactivity_body": "Non aggiungi transazioni da {{days}} giorni"
