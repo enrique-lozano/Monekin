@@ -10,6 +10,7 @@ import 'package:monekin/core/services/notifications/inactivity_reminder_service.
 import 'package:monekin/core/services/notifications/notification_service.dart';
 import 'package:monekin/core/services/notifications/recurring_reminders_service.dart';
 import 'package:monekin/core/services/notifications/reminders_time.dart';
+import 'package:monekin/core/services/notifications/sync_reminders.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -46,7 +47,12 @@ class _NotificationsSettingsPageState extends State<NotificationsSettingsPage> {
     final granted = await NotificationService.instance
         .areNotificationsEnabled();
 
+    final wasGranted = _permissionGranted;
+
     if (mounted) setState(() => _permissionGranted = granted);
+
+    // The reminders could not be scheduled while the notifications were disabled
+    if (granted && !wasGranted) await syncAllReminders();
   }
 
   Widget _buildReminderSwitch({
@@ -55,7 +61,6 @@ class _NotificationsSettingsPageState extends State<NotificationsSettingsPage> {
     required IconData icon,
     required SettingKey settingKey,
     required bool isEnabled,
-    required Future<void> Function() sync,
   }) {
     return MonekinTileSwitch(
       title: title,
@@ -75,7 +80,7 @@ class _NotificationsSettingsPageState extends State<NotificationsSettingsPage> {
           value ? '1' : '0',
         );
 
-        await sync();
+        await syncAllReminders();
       },
     );
   }
@@ -94,8 +99,7 @@ class _NotificationsSettingsPageState extends State<NotificationsSettingsPage> {
       '${pickedTime.minute.toString().padLeft(2, '0')}',
     );
 
-    await RecurringRemindersService.instance.sync();
-    await InactivityReminderService.instance.sync();
+    await syncAllReminders();
 
     if (mounted) setState(() {});
   }
@@ -132,7 +136,6 @@ class _NotificationsSettingsPageState extends State<NotificationsSettingsPage> {
                 icon: Icons.event_repeat_rounded,
                 settingKey: SettingKey.recurringReminders,
                 isEnabled: RecurringRemindersService.instance.isEnabled,
-                sync: RecurringRemindersService.instance.sync,
               ),
               _buildReminderSwitch(
                 title: t.settings.notifications.inactivity.title,
@@ -140,7 +143,6 @@ class _NotificationsSettingsPageState extends State<NotificationsSettingsPage> {
                 icon: Icons.edit_calendar_rounded,
                 settingKey: SettingKey.inactivityReminder,
                 isEnabled: InactivityReminderService.instance.isEnabled,
-                sync: InactivityReminderService.instance.sync,
               ),
               ListTile(
                 leading: const Icon(Icons.access_time),
