@@ -1582,6 +1582,18 @@
       "private_mode_activated": "Private mode activated",
       "private_mode_deactivated": "Private mode disabled"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Notifications",
+      "menu_descr": "Reminders for pending transactions",
+      "permission_denied": "Notifications are disabled",
+      "permission_denied_descr": "Tap to allow them in the system settings and receive the reminders",
+      "reminders": "Reminders",
+      "time": "Reminder time",
+      "RECURRING": {
+        "title": "Recurring transactions",
+        "descr": "Get a reminder when a recurring transaction is due"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Transactions",
       "menu_descr": "Configure the behavior and appearance of all transaction-related features",
@@ -1707,6 +1719,11 @@
   },
   "NOTIFICATIONS": {
     "channel_name": "Reminders",
-    "channel_descr": "Reminders about pending transactions, budgets and inactivity"
+    "channel_descr": "Reminders about pending transactions, budgets and inactivity",
+    "recurring_title": "Recurring transactions",
+    "recurring_body": {
+      "one": "A recurring transaction is waiting for your confirmation",
+      "other": "{{n}} recurring transactions are waiting for your confirmation"
+    }
   }
 }

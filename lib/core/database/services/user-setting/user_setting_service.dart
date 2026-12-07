@@ -57,6 +57,13 @@ enum SettingKey {
 
   /// Whether to show the time of the transaction in the transaction list tiles
   transactionTileShowTime,
+
+  /// Whether to remind the user of the recurring transactions that are due.
+  /// Could be '1' (true) or '0' (false)
+  recurringReminders,
+
+  /// Time of the day (`HH:mm`) at which the reminders are shown. Defaults to 09:00
+  remindersTime,
 }
 
 final Map<SettingKey, String?> appStateSettings = {};

@@ -41,6 +41,20 @@ class NotificationService {
     );
   }
 
+  /// Whether notifications are currently allowed, without asking the user
+  Future<bool> areNotificationsEnabled() async {
+    if (!isSupported) return false;
+
+    await init();
+
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+
+    return await android?.areNotificationsEnabled() ?? true;
+  }
+
   /// Asks the user for the permission to show notifications (Android 13+).
   /// Returns whether notifications are allowed.
   Future<bool> requestPermission() async {
