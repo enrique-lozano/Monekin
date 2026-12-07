@@ -1679,5 +1679,16 @@
       "donate.err": "糟糕！接收您的付款時出現錯誤",
       "report": "報告錯誤、留下建議…"
     }
+  },
+  "WHATS_NEW": {
+    "title": "新的更新",
+    "version": "版本 {{version}}",
+    "and_more": "……以及更多",
+    "full_notes": "完整發佈說明",
+    "got_it": "知道了",
+    "page_subtitle": "Monekin 每個版本的變化。僅包含錯誤修復或小改進的版本可能不會在此列出。請查看 <a href='https://github.com/enrique-lozano/Monekin/releases'>GitHub 上的完整發佈說明</a> 了解所有詳情。",
+    "load_error": "無法載入發佈說明",
+    "view_on_github": "在 GitHub 上查看",
+    "about_entry": "新功能"
   }
 }

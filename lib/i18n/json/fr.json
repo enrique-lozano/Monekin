@@ -1653,5 +1653,16 @@
       "donate.err": "Oups ! Il semble qu'il y ait eu une erreur lors de la réception de votre paiement",
       "report": "Signaler des bugs, laisser des suggestions..."
     }
+  },
+  "WHATS_NEW": {
+    "title": "Nouvelle mise à jour",
+    "version": "Version {{version}}",
+    "and_more": "…et plus encore",
+    "full_notes": "Notes de version complètes",
+    "got_it": "Compris",
+    "page_subtitle": "Ce qui a changé dans chaque version de Monekin. Les versions ne contenant que des corrections de bugs ou de petites améliorations peuvent ne pas être listées ici. Consultez les <a href='https://github.com/enrique-lozano/Monekin/releases'>notes de version complètes sur GitHub</a> pour tous les détails.",
+    "load_error": "Impossible de charger les notes de version",
+    "view_on_github": "Voir sur GitHub",
+    "about_entry": "Nouveautés"
   }
 }

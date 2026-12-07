@@ -1694,6 +1694,17 @@
       "report": "Report bugs, leave suggestions..."
     }
   },
+  "WHATS_NEW": {
+    "title": "New update",
+    "version": "Version {{version}}",
+    "and_more": "…and more",
+    "full_notes": "Full release notes",
+    "got_it": "Got it",
+    "page_subtitle": "What has changed in each version of Monekin. Releases with only bug fixes or minor improvements may not be listed here. See the <a href='https://github.com/enrique-lozano/Monekin/releases'>full release notes on GitHub</a> for every detail.",
+    "load_error": "Couldn't load the release notes",
+    "view_on_github": "View on GitHub",
+    "about_entry": "What's new"
+  },
   "NOTIFICATIONS": {
     "channel_name": "Reminders",
     "channel_descr": "Reminders about pending transactions, budgets and inactivity"

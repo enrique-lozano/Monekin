@@ -1648,5 +1648,16 @@
       "donate.err": "Hoppá! Úgy tűnik, hiba történt a fizetés fogadásakor",
       "report": "Hibák jelentése, javaslatok..."
     }
+  },
+  "WHATS_NEW": {
+    "title": "Új frissítés",
+    "version": "{{version}} verzió",
+    "and_more": "…és még sok más",
+    "full_notes": "Teljes kiadási jegyzetek",
+    "got_it": "Értem",
+    "page_subtitle": "Mi változott a Monekin egyes verzióiban. Azok a kiadások, amelyek csak hibajavításokat vagy kisebb fejlesztéseket tartalmaznak, lehet, hogy nem szerepelnek itt. Minden részletért olvasd el a <a href='https://github.com/enrique-lozano/Monekin/releases'>teljes kiadási jegyzeteket a GitHubon</a>.",
+    "load_error": "A kiadási jegyzetek nem tölthetők be",
+    "view_on_github": "Megtekintés a GitHubon",
+    "about_entry": "Újdonságok"
   }
 }
