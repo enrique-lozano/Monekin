@@ -1536,6 +1536,22 @@
       "private_mode_activated": "隐私模式已启用",
       "private_mode_deactivated": "隐私模式已禁用"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "通知",
+      "menu_descr": "待处理交易的提醒",
+      "permission_denied": "通知已关闭",
+      "permission_denied_descr": "点按以在系统设置中允许通知并接收提醒",
+      "reminders": "提醒",
+      "time": "提醒时间",
+      "PENDING": {
+        "title": "待处理交易",
+        "descr": "交易到期时收到提醒"
+      },
+      "INACTIVITY": {
+        "title": "未活动",
+        "descr": "如果几天没有记录任何交易，将收到提醒"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "交易",
       "menu_descr": "配置交易的行为",
@@ -1658,5 +1674,16 @@
     "load_error": "无法加载发布说明",
     "view_on_github": "在 GitHub 上查看",
     "about_entry": "新功能"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "提醒",
+    "channel_descr": "关于待处理交易、预算和未活动的提醒",
+    "pending_title": "待处理交易",
+    "pending_body": {
+      "one": "有 1 笔交易今天到期，等待您确认",
+      "other": "有 {{n}} 笔交易今天到期，等待您确认"
+    },
+    "inactivity_title": "该记录交易了",
+    "inactivity_body": "您已有 {{days}} 天没有添加交易"
   }
 }

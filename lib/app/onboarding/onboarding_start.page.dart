@@ -11,6 +11,8 @@ import 'package:monekin/core/presentation/app_colors.dart';
 import 'package:monekin/core/presentation/helpers/snackbar.dart';
 import 'package:monekin/core/presentation/widgets/loading_overlay.dart';
 import 'package:monekin/core/routes/route_utils.dart';
+import 'package:monekin/core/services/notifications/notification_service.dart';
+import 'package:monekin/core/services/notifications/sync_reminders.dart';
 import 'package:monekin/core/utils/logger.dart';
 import 'package:monekin/core/utils/unique_app_widgets_keys.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
@@ -41,6 +43,11 @@ class _OnboardingStartPageState extends State<OnboardingStartPage> {
   }
 
   Future<void> _goToDashboard() async {
+    // The reminders are on by default, so this is where we ask for the
+    // permission to show them
+    await NotificationService.instance.requestPermission();
+    await syncAllReminders();
+
     // New users have nothing to catch up on
     await WhatsNewService.instance.markRunningVersionAsSeen();
 

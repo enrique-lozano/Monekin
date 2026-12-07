@@ -1562,6 +1562,22 @@
       "private_mode_activated": "Modo privado activado",
       "private_mode_deactivated": "Modo privado desactivado"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Notificaciones",
+      "menu_descr": "Recordatorios de movimientos pendientes",
+      "permission_denied": "Las notificaciones están desactivadas",
+      "permission_denied_descr": "Toca para permitirlas en los ajustes del sistema y recibir los recordatorios",
+      "reminders": "Recordatorios",
+      "time": "Hora del recordatorio",
+      "PENDING": {
+        "title": "Movimientos pendientes",
+        "descr": "Recibe un recordatorio cuando venza un movimiento"
+      },
+      "INACTIVITY": {
+        "title": "Inactividad",
+        "descr": "Recibe un recordatorio si llevas varios días sin registrar movimientos"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Transacciones",
       "menu_descr": "Configura el comportamiento y la apariencia de todo lo relacionado con tus transacciones",
@@ -1684,5 +1700,16 @@
     "load_error": "No se pudieron cargar las notas de la versión",
     "view_on_github": "Ver en GitHub",
     "about_entry": "Novedades"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Recordatorios",
+    "channel_descr": "Recordatorios sobre movimientos pendientes, presupuestos e inactividad",
+    "pending_title": "Movimientos pendientes",
+    "pending_body": {
+      "one": "Un movimiento vence hoy y espera tu confirmación",
+      "other": "{{n}} movimientos vencen hoy y esperan tu confirmación"
+    },
+    "inactivity_title": "Es hora de registrar tus movimientos",
+    "inactivity_body": "Llevas {{days}} días sin añadir movimientos"
   }
 }

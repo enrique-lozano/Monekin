@@ -1537,6 +1537,22 @@
       "private_mode_activated": "Privát mód aktiválva",
       "private_mode_deactivated": "Privát mód letiltva"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Értesítések",
+      "menu_descr": "Emlékeztetők a függőben lévő tranzakciókhoz",
+      "permission_denied": "Az értesítések le vannak tiltva",
+      "permission_denied_descr": "Koppints, hogy engedélyezd őket a rendszerbeállításokban, és megkapd az emlékeztetőket",
+      "reminders": "Emlékeztetők",
+      "time": "Emlékeztető időpontja",
+      "PENDING": {
+        "title": "Függőben lévő tranzakciók",
+        "descr": "Kapj emlékeztetőt, amikor egy tranzakció esedékes"
+      },
+      "INACTIVITY": {
+        "title": "Inaktivitás",
+        "descr": "Kapj emlékeztetőt, ha néhány napja nem rögzítettél tranzakciót"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Tranzakciók",
       "menu_descr": "Konfigurálja tranzakciói viselkedését",
@@ -1659,5 +1675,16 @@
     "load_error": "A kiadási jegyzetek nem tölthetők be",
     "view_on_github": "Megtekintés a GitHubon",
     "about_entry": "Újdonságok"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Emlékeztetők",
+    "channel_descr": "Emlékeztetők a függőben lévő tranzakciókról, költségvetésekről és inaktivitásról",
+    "pending_title": "Függőben lévő tranzakciók",
+    "pending_body": {
+      "one": "Egy tranzakció ma esedékes, és a jóváhagyásodra vár",
+      "other": "{{n}} tranzakció ma esedékes, és a jóváhagyásodra vár"
+    },
+    "inactivity_title": "Ideje rögzíteni a tranzakcióidat",
+    "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót"
   }
 }

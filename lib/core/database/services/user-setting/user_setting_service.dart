@@ -57,6 +57,18 @@ enum SettingKey {
 
   /// Whether to show the time of the transaction in the transaction list tiles
   transactionTileShowTime,
+
+  /// Whether to remind the user of the pending transactions (recurring, future
+  /// or marked as pending) on the day they are due.
+  /// Could be '1' (true) or '0' (false)
+  pendingReminders,
+
+  /// Whether to remind the user to log their transactions after some days
+  /// without adding any. Could be '1' (true) or '0' (false)
+  inactivityReminder,
+
+  /// Time of the day (`HH:mm`) at which the reminders are shown. Defaults to 09:00
+  remindersTime,
 }
 
 final Map<SettingKey, String?> appStateSettings = {};

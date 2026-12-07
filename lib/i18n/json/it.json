@@ -1544,6 +1544,22 @@
       "private_mode_activated": "Modalità privata attivata",
       "private_mode_deactivated": "Modalità privata disattivata"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Notifiche",
+      "menu_descr": "Promemoria per le transazioni in sospeso",
+      "permission_denied": "Le notifiche sono disattivate",
+      "permission_denied_descr": "Tocca per consentirle nelle impostazioni di sistema e ricevere i promemoria",
+      "reminders": "Promemoria",
+      "time": "Ora del promemoria",
+      "PENDING": {
+        "title": "Transazioni in sospeso",
+        "descr": "Ricevi un promemoria quando una transazione è in scadenza"
+      },
+      "INACTIVITY": {
+        "title": "Inattività",
+        "descr": "Ricevi un promemoria se non registri transazioni da qualche giorno"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Transazioni",
       "menu_descr": "Configura il comportamento delle tue transazioni",
@@ -1666,5 +1682,16 @@
     "load_error": "Impossibile caricare le note di rilascio",
     "view_on_github": "Vedi su GitHub",
     "about_entry": "Novità"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Promemoria",
+    "channel_descr": "Promemoria su transazioni in sospeso, budget e inattività",
+    "pending_title": "Transazioni in sospeso",
+    "pending_body": {
+      "one": "Una transazione scade oggi ed è in attesa della tua conferma",
+      "other": "{{n}} transazioni scadono oggi e sono in attesa della tua conferma"
+    },
+    "inactivity_title": "È ora di registrare le tue transazioni",
+    "inactivity_body": "Non aggiungi transazioni da {{days}} giorni"
   }
 }
