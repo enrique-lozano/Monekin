@@ -34,7 +34,7 @@ class PageSwitcherState extends State<PageSwitcher> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(WhatsNewService.instance.showIfNeeded());
+      unawaited(WhatsNewService.instance.showSheetIfNewMinorVersion());
     });
   }
 

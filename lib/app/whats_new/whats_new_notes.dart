@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// The highlights of a release, taken from the notes of its GitHub release.
 class WhatsNewNotes {
   const WhatsNewNotes({
@@ -14,11 +16,28 @@ class WhatsNewNotes {
   /// Publication date of the release
   final DateTime? date;
 
-  /// Parses the body of a GitHub release, keeping only the bullets of its
-  /// "New features" section.
+  /// Notes of every release of the response of the GitHub releases API, in the
+  /// same order. Pre-releases and releases without new features are skipped.
+  static List<WhatsNewNotes> fromReleasesJson(String json) {
+    return [
+      for (final release in jsonDecode(json) as List)
+        if (release['prerelease'] != true)
+          ?fromReleaseBody(
+            release['body'] as String? ?? '',
+            version: (release['tag_name'] as String).replaceFirst(
+              RegExp(r'^v'),
+              '',
+            ),
+            date: DateTime.tryParse(release['published_at'] as String? ?? ''),
+          ),
+    ];
+  }
+
+  /// Notes of a release body, keeping only the bullets of its "New features"
+  /// section.
   ///
-  /// Returns `null` if there are no highlights.
-  static WhatsNewNotes? parse(
+  /// Returns `null` if the release has no new features to highlight.
+  static WhatsNewNotes? fromReleaseBody(
     String body, {
     required String version,
     DateTime? date,

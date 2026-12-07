@@ -42,7 +42,7 @@ class _OnboardingStartPageState extends State<OnboardingStartPage> {
 
   Future<void> _goToDashboard() async {
     // New users have nothing to catch up on
-    await WhatsNewService.instance.markCurrentVersionAsSeen();
+    await WhatsNewService.instance.markRunningVersionAsSeen();
 
     await AppDataService.instance.setItem(
       AppDataKey.introSeen,
