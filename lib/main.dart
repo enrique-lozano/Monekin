@@ -22,6 +22,7 @@ import 'package:monekin/core/routes/content_modal_observer.dart';
 import 'package:monekin/core/routes/handle_will_pop_scope.dart';
 import 'package:monekin/core/routes/root_navigator_observer.dart';
 import 'package:monekin/core/routes/route_utils.dart';
+import 'package:monekin/core/services/home_widgets/home_widget_service.dart';
 import 'package:monekin/core/services/notifications/inactivity_reminder_service.dart';
 import 'package:monekin/core/services/notifications/pending_reminders_service.dart';
 import 'package:monekin/core/utils/app_utils.dart';
@@ -42,6 +43,8 @@ void main() async {
   );
 
   AppLockService.instance.lockIfEnabled();
+
+  HomeWidgetService.instance.init();
 
   PendingRemindersService.instance.start();
   InactivityReminderService.instance.start();

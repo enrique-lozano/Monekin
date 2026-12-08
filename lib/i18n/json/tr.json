@@ -1686,5 +1686,11 @@
     },
     "inactivity_title": "İşlemlerinizi kaydetme zamanı",
     "inactivity_body": "{{days}} gündür işlem eklemediniz"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Yeni işlem",
+    "open_app": "Monekin'i aç",
+    "choose_budget": "Bir bütçe seç",
+    "no_budgets": "Önce Monekin'de bir bütçe oluştur"
   }
 }

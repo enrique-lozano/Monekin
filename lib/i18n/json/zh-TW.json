@@ -1717,5 +1717,11 @@
     },
     "inactivity_title": "該記錄交易了",
     "inactivity_body": "您已有 {{days}} 天沒有新增交易"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "新交易",
+    "open_app": "開啟 Monekin",
+    "choose_budget": "選擇預算",
+    "no_budgets": "請先在 Monekin 中建立預算"
   }
 }

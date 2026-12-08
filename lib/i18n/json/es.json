@@ -1711,5 +1711,11 @@
     },
     "inactivity_title": "Es hora de registrar tus movimientos",
     "inactivity_body": "Llevas {{days}} días sin añadir movimientos"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Nueva transacción",
+    "open_app": "Abrir Monekin",
+    "choose_budget": "Elige un presupuesto",
+    "no_budgets": "Primero crea un presupuesto en Monekin"
   }
 }

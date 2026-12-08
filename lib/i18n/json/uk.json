@@ -1702,5 +1702,11 @@
     },
     "inactivity_title": "Час додати транзакції",
     "inactivity_body": "Ви не додавали транзакцій уже {{days}} дн."
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Нова транзакція",
+    "open_app": "Відкрити Monekin",
+    "choose_budget": "Оберіть бюджет",
+    "no_budgets": "Спочатку створіть бюджет у Monekin"
   }
 }
