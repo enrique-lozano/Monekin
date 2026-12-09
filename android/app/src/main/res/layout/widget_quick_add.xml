@@ -12,42 +12,24 @@
         android:scaleType="fitXY"
         android:src="@drawable/widget_background" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="12dp">
+    <FrameLayout
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center">
 
-        <FrameLayout
-            android:layout_width="48dp"
-            android:layout_height="48dp">
+        <ImageView
+            android:id="@+id/widget_circle"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_add_circle" />
 
-            <ImageView
-                android:id="@+id/widget_circle"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@null"
-                android:src="@drawable/widget_add_circle" />
-
-            <ImageView
-                android:id="@+id/widget_plus"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@null"
-                android:padding="12dp"
-                android:src="@drawable/ic_widget_add" />
-        </FrameLayout>
-
-        <TextView
-            android:id="@+id/widget_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/widget_on_background"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+        <ImageView
+            android:id="@+id/widget_plus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:padding="10dp"
+            android:src="@drawable/ic_widget_add" />
+    </FrameLayout>
 </FrameLayout>

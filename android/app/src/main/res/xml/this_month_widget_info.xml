@@ -2,6 +2,7 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:configure="com.monekin.app.ThisMonthConfigActivity"
     android:description="@string/widget_this_month_description"
+    android:previewLayout="@layout/widget_this_month"
     android:initialLayout="@layout/widget_this_month"
     android:minWidth="180dp"
     android:minHeight="110dp"

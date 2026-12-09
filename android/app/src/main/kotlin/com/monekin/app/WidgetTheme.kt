@@ -24,10 +24,11 @@ class WidgetTheme(
     fun apply(views: RemoteViews) {
         views.setInt(R.id.widget_bg, "setColorFilter", background)
 
-        listOf(R.id.widget_label, R.id.widget_spent).forEach {
+        listOf(R.id.widget_title, R.id.widget_spent).forEach {
             views.setTextColor(it, foreground)
         }
-        listOf(R.id.widget_title, R.id.widget_limit, R.id.widget_period).forEach {
+        views.setTextColor(R.id.widget_percent, accent)
+        listOf(R.id.widget_limit, R.id.widget_period).forEach {
             views.setTextColor(it, secondary)
         }
 

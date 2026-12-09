@@ -4,11 +4,13 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:monekin/app/budgets/budget_details_page.dart';
 import 'package:monekin/core/database/services/budget/budget_service.dart';
 import 'package:monekin/core/database/services/currency/currency_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/budget/budget.dart';
+import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/services/home_widgets/budget_widget_data.dart';
 import 'package:monekin/core/services/home_widgets/widget_theme_data.dart';
 import 'package:monekin/core/utils/logger.dart';
@@ -78,25 +80,38 @@ class HomeWidgetService {
         .listen(null, onError: (Object e) => Logger.printDebug('Widgets: $e'));
   }
 
-  /// Calls [onQuickAdd] when the user taps the "Quick add" widget, including
-  /// the tap that launched the app
-  void listenToQuickAdd(VoidCallback onQuickAdd) {
+  /// Handles the taps on the widgets, including the one that launched the app.
+  /// [onQuickAdd] is called when the "Quick add" widget is tapped
+  void listenToActions({required VoidCallback onQuickAdd}) {
     if (!isSupported) return;
 
-    unawaited(_clicksSubscription?.cancel());
-    _clicksSubscription = HomeWidget.widgetClicked.listen((uri) {
-      if (uri.toString() == _quickAddUri) onQuickAdd();
-    });
+    Future<void> handle(Uri? uri) async {
+      if (uri == null) return;
 
+      if (uri.toString() == _quickAddUri) {
+        onQuickAdd();
+      } else if (uri.host == 'budget' && uri.pathSegments.isNotEmpty) {
+        final budget = await BudgetServive.instance
+            .getBudgetById(uri.pathSegments.first)
+            .first;
+
+        if (budget != null) {
+          unawaited(RouteUtils.pushRoute(BudgetDetailsPage(budget: budget)));
+        }
+      }
+    }
+
+    unawaited(_clicksSubscription?.cancel());
+    _clicksSubscription = HomeWidget.widgetClicked.listen(handle);
+
+    // The tap that launched the app is only handled once
     if (_initialLaunchHandled) return;
     _initialLaunchHandled = true;
 
-    HomeWidget.initiallyLaunchedFromHomeWidget().then((uri) {
-      if (uri.toString() == _quickAddUri) onQuickAdd();
-    }).ignore();
+    unawaited(HomeWidget.initiallyLaunchedFromHomeWidget().then(handle));
   }
 
-  void stopListeningToQuickAdd() {
+  void stopListeningToActions() {
     unawaited(_clicksSubscription?.cancel());
     _clicksSubscription = null;
   }

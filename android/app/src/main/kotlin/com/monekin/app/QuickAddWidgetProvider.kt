@@ -29,7 +29,7 @@ class QuickAddWidgetProvider : HomeWidgetProvider() {
 
         appWidgetIds.forEach { id ->
             val views = RemoteViews(context.packageName, R.layout.widget_quick_add).apply {
-                setTextViewText(R.id.widget_label, label)
+                setContentDescription(R.id.widget_root, label)
                 setOnClickPendingIntent(R.id.widget_root, pendingIntent)
                 theme?.apply(this)
             }

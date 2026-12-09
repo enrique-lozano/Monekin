@@ -23,12 +23,6 @@ class ThisMonthWidgetProvider : HomeWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences,
     ) {
-        val pendingIntent = HomeWidgetLaunchIntent.getActivity(
-            context,
-            MainActivity::class.java,
-            Uri.parse("monekin://open"),
-        )
-
         val theme = WidgetTheme.from(context, widgetData)
 
         appWidgetIds.forEach { id ->
@@ -37,7 +31,14 @@ class ThisMonthWidgetProvider : HomeWidgetProvider() {
             val name = budgetId?.let { widgetData.getString(prefix + "name", null) }
 
             val views = RemoteViews(context.packageName, R.layout.widget_this_month)
-            views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+            views.setOnClickPendingIntent(
+                R.id.widget_root,
+                HomeWidgetLaunchIntent.getActivity(
+                    context,
+                    MainActivity::class.java,
+                    Uri.parse("monekin://budget/${budgetId ?: ""}"),
+                ),
+            )
             theme?.apply(views)
 
             if (name == null) {
@@ -47,9 +48,8 @@ class ThisMonthWidgetProvider : HomeWidgetProvider() {
                     widgetData.getString("open_app_label", null)
                         ?: context.getString(R.string.widget_open_app),
                 )
-                views.setTextViewText(R.id.widget_spent, "")
-                views.setTextViewText(R.id.widget_limit, "")
-                views.setTextViewText(R.id.widget_period, "")
+                listOf(R.id.widget_spent, R.id.widget_limit, R.id.widget_period, R.id.widget_percent)
+                    .forEach { views.setTextViewText(it, "") }
                 views.setViewVisibility(R.id.widget_progress, View.GONE)
             } else {
                 views.setTextViewText(R.id.widget_title, name)
@@ -59,6 +59,7 @@ class ThisMonthWidgetProvider : HomeWidgetProvider() {
 
                 // The progress is not drawn in private mode, since it would reveal the amounts
                 val progress = widgetData.getInt(prefix + "progress", -1)
+                views.setTextViewText(R.id.widget_percent, if (progress < 0) "" else "$progress%")
                 if (progress < 0) {
                     views.setViewVisibility(R.id.widget_progress, View.GONE)
                 } else {

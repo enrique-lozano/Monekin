@@ -37,15 +37,17 @@ class PageSwitcherState extends State<PageSwitcher> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(WhatsNewService.instance.showSheetIfNewMinorVersion());
 
-      HomeWidgetService.instance.listenToQuickAdd(() {
-        if (mounted) onNewTransactionButtonPressed(context);
-      });
+      HomeWidgetService.instance.listenToActions(
+        onQuickAdd: () {
+          if (mounted) onNewTransactionButtonPressed(context);
+        },
+      );
     });
   }
 
   @override
   void dispose() {
-    HomeWidgetService.instance.stopListeningToQuickAdd();
+    HomeWidgetService.instance.stopListeningToActions();
     super.dispose();
   }
 
