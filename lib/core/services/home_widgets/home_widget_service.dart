@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:monekin/app/budgets/budget_details_page.dart';
 import 'package:monekin/core/database/services/budget/budget_service.dart';
@@ -10,10 +11,10 @@ import 'package:monekin/core/database/services/currency/currency_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/budget/budget.dart';
-import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/services/home_widgets/budget_widget_data.dart';
 import 'package:monekin/core/services/home_widgets/widget_theme_data.dart';
 import 'package:monekin/core/utils/logger.dart';
+import 'package:monekin/core/utils/unique_app_widgets_keys.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -105,7 +106,16 @@ class HomeWidgetService {
             .first;
 
         if (budget != null) {
-          unawaited(RouteUtils.pushRoute(BudgetDetailsPage(budget: budget)));
+          // No transition: the dashboard shouldn't flash before the budget
+          unawaited(
+            navigatorKey.currentState?.push(
+              PageRouteBuilder<void>(
+                transitionDuration: Duration.zero,
+                reverseTransitionDuration: Duration.zero,
+                pageBuilder: (_, _, _) => BudgetDetailsPage(budget: budget),
+              ),
+            ),
+          );
         }
       }
     }
@@ -138,30 +148,36 @@ class HomeWidgetService {
         return Stream.value((<BudgetWidgetData>[], isPrivate));
       }
 
-      return Rx.combineLatestList(budgets.map((b) => b.currentValue))
-          .map((spentValues) {
-            final result = <BudgetWidgetData>[];
+      // `currentValue` freezes "now" when subscribed, so transactions added
+      // afterwards would be ignored: use the end of the day instead
+      final now = DateTime.now();
+      final endOfToday = DateTime(now.year, now.month, now.day + 1);
 
-            for (var i = 0; i < budgets.length; i++) {
-              final Budget budget = budgets[i];
-              final range = budget.currentDateRange;
+      return Rx.combineLatestList(
+        budgets.map((b) => b.getValueOnDate(endOfToday)),
+      ).map((spentValues) {
+        final result = <BudgetWidgetData>[];
 
-              result.add(
-                BudgetWidgetData.from(
-                  id: budget.id,
-                  name: budget.name,
-                  spent: spentValues[i],
-                  limitAmount: budget.limitAmount,
-                  periodStart: range.start,
-                  periodEnd: range.end,
-                  currency: currency,
-                  isPrivateMode: isPrivate,
-                ),
-              );
-            }
+        for (var i = 0; i < budgets.length; i++) {
+          final Budget budget = budgets[i];
+          final range = budget.currentDateRange;
 
-            return (result, isPrivate);
-          });
+          result.add(
+            BudgetWidgetData.from(
+              id: budget.id,
+              name: budget.name,
+              spent: spentValues[i],
+              limitAmount: budget.limitAmount,
+              periodStart: range.start,
+              periodEnd: range.end,
+              currency: currency,
+              isPrivateMode: isPrivate,
+            ),
+          );
+        }
+
+        return (result, isPrivate);
+      });
     });
   }
 
