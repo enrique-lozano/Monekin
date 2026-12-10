@@ -43,6 +43,8 @@ class HomeWidgetService {
   StreamSubscription<void>? _themeSubscription;
   StreamSubscription<Uri?>? _clicksSubscription;
   bool _initialLaunchHandled = false;
+  DateTime? _lastActionAt;
+  static const _actionThrottle = Duration(milliseconds: 500);
 
   /// Starts publishing the data of the widgets. Does nothing outside of Android
   void init() {
@@ -87,6 +89,13 @@ class HomeWidgetService {
 
     Future<void> handle(Uri? uri) async {
       if (uri == null) return;
+
+      // A single tap can be delivered twice (e.g. by the launch intent and by
+      // the stream), which would open the same screen twice
+      final now = DateTime.now();
+      final last = _lastActionAt;
+      _lastActionAt = now;
+      if (last != null && now.difference(last) < _actionThrottle) return;
 
       if (uri.toString() == _quickAddUri) {
         onQuickAdd();
