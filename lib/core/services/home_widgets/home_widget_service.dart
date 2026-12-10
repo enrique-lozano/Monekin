@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:monekin/app/budgets/budget_details_page.dart';
 import 'package:monekin/core/database/services/budget/budget_service.dart';
@@ -11,10 +10,10 @@ import 'package:monekin/core/database/services/currency/currency_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/budget/budget.dart';
+import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/services/home_widgets/budget_widget_data.dart';
 import 'package:monekin/core/services/home_widgets/widget_theme_data.dart';
 import 'package:monekin/core/utils/logger.dart';
-import 'package:monekin/core/utils/unique_app_widgets_keys.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -106,16 +105,7 @@ class HomeWidgetService {
             .first;
 
         if (budget != null) {
-          // No transition: the dashboard shouldn't flash before the budget
-          unawaited(
-            navigatorKey.currentState?.push(
-              PageRouteBuilder<void>(
-                transitionDuration: Duration.zero,
-                reverseTransitionDuration: Duration.zero,
-                pageBuilder: (_, _, _) => BudgetDetailsPage(budget: budget),
-              ),
-            ),
-          );
+          unawaited(RouteUtils.pushRoute(BudgetDetailsPage(budget: budget)));
         }
       }
     }
