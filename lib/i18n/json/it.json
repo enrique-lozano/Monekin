@@ -1693,5 +1693,11 @@
     },
     "inactivity_title": "È ora di registrare le tue transazioni",
     "inactivity_body": "Non aggiungi transazioni da {{days}} giorni"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Nuova transazione",
+    "open_app": "Apri Monekin",
+    "choose_budget": "Scegli un budget",
+    "no_budgets": "Crea prima un budget in Monekin"
   }
 }

@@ -1686,5 +1686,11 @@
     },
     "inactivity_title": "Ideje rögzíteni a tranzakcióidat",
     "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Új tranzakció",
+    "open_app": "Monekin megnyitása",
+    "choose_budget": "Válassz költségvetést",
+    "no_budgets": "Először hozz létre egy költségvetést a Monekinben"
   }
 }

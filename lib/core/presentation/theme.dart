@@ -43,6 +43,28 @@ extension TextThemeExtension on TextTheme {
   }
 }
 
+/// Color scheme used when the dynamic colors are not applied: the one generated
+/// from the accent color of the user (or the brand color if it is `auto`)
+ColorScheme getFallbackColorScheme({
+  required String accentColor,
+  required bool isDark,
+  required bool amoledMode,
+}) {
+  final accentColorValue = accentColor == 'auto'
+      ? brandBlue
+      : ColorHex.get(accentColor);
+
+  return ColorScheme.fromSeed(
+    seedColor: accentColorValue,
+    brightness: isDark ? Brightness.dark : Brightness.light,
+    surface: isDark
+        ? (amoledMode
+              ? Colors.black
+              : accentColorValue.darkenPastel(amount: 0.92))
+        : accentColorValue.lightenPastel(amount: 0.91),
+  );
+}
+
 ThemeData getThemeData(
   BuildContext context, {
   required bool isDark,
@@ -91,19 +113,10 @@ ThemeData getThemeData(
   } else {
     // Otherwise, use fallback schemes:
 
-    final accentColorValue = accentColor == 'auto'
-        ? brandBlue
-        : ColorHex.get(accentColor);
-
-    /// Fallback scheme for a not-dynamic mode in dark or light mode:
-    ColorScheme fallbackScheme = ColorScheme.fromSeed(
-      seedColor: accentColorValue,
-      brightness: isDark ? Brightness.dark : Brightness.light,
-      surface: isDark
-          ? (amoledMode
-                ? Colors.black
-                : accentColorValue.darkenPastel(amount: 0.92))
-          : accentColorValue.lightenPastel(amount: 0.91),
+    final fallbackScheme = getFallbackColorScheme(
+      accentColor: accentColor,
+      isDark: isDark,
+      amoledMode: amoledMode,
     );
 
     lightColorScheme = fallbackScheme;
@@ -114,9 +127,8 @@ ThemeData getThemeData(
     isDark ? darkColorScheme : lightColorScheme,
   );
 
-  final fontFamily = AppFonts.fromDB(
-    appStateSettings[SettingKey.font],
-  )?.fontFamilyName;
+  final fontFamily = AppFonts.fromDB(appStateSettings[SettingKey.font])
+      ?.fontFamilyName;
 
   theme = ThemeData(
     colorScheme: isDark ? darkColorScheme : lightColorScheme,

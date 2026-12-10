@@ -1693,5 +1693,11 @@
     },
     "inactivity_title": "Zeit, deine Transaktionen zu erfassen",
     "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Neue Transaktion",
+    "open_app": "Monekin öffnen",
+    "choose_budget": "Budget auswählen",
+    "no_budgets": "Erstelle zuerst ein Budget in Monekin"
   }
 }

@@ -11,6 +11,7 @@ import 'package:monekin/app/whats_new/whats_new.service.dart';
 import 'package:monekin/core/presentation/animations/animate_fab.dart';
 import 'package:monekin/core/presentation/responsive/breakpoints.dart';
 import 'package:monekin/core/routes/destinations.dart';
+import 'package:monekin/core/services/home_widgets/home_widget_service.dart';
 import 'package:monekin/core/utils/app_utils.dart';
 import 'package:monekin/core/utils/unique_app_widgets_keys.dart';
 
@@ -35,7 +36,19 @@ class PageSwitcherState extends State<PageSwitcher> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(WhatsNewService.instance.showSheetIfNewMinorVersion());
+
+      HomeWidgetService.instance.listenToActions(
+        onQuickAdd: () {
+          if (mounted) onNewTransactionButtonPressed(context);
+        },
+      );
     });
+  }
+
+  @override
+  void dispose() {
+    HomeWidgetService.instance.stopListeningToActions();
+    super.dispose();
   }
 
   void changePage(AppMenuDestinationsID destination) {

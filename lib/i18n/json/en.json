@@ -1731,5 +1731,11 @@
     },
     "inactivity_title": "Time to log your transactions",
     "inactivity_body": "You haven't added any transactions in {{days}} days"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "New transaction",
+    "open_app": "Open Monekin",
+    "choose_budget": "Choose a budget",
+    "no_budgets": "Create a budget in Monekin first"
   }
 }
