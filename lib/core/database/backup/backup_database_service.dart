@@ -7,9 +7,11 @@ import 'package:intl/intl.dart';
 import 'package:monekin/core/database/app_db.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
 import 'package:monekin/core/database/services/taxonomy/taxonomy_service.dart';
+import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/account/account.dart';
 import 'package:monekin/core/models/transaction/transaction.dart';
 import 'package:monekin/core/utils/logger.dart';
+import 'package:monekin/main.dart';
 import 'package:path/path.dart' as path;
 
 class BackupDatabaseService {
@@ -203,6 +205,11 @@ class BackupDatabaseService {
 
       throw Exception('The database is invalid or could not be readed');
     }
+
+    // The cached settings and app data still belong to the replaced database
+    await UserSettingService.instance.initializeGlobalStateMap();
+    await AppDataService.instance.initializeGlobalStateMap();
+    appStateKey.currentState?.refreshAppState();
 
     return true;
   }
