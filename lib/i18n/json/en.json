@@ -217,6 +217,16 @@
       "account-action": "Create account",
       "dismiss": "Not now"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 change without a backup",
+        "other": "{{n}} changes without a backup"
+      },
+      "title-never": "You don't have any backup yet",
+      "descr": "Make a backup so you don't lose your data if something happens to your device.",
+      "action": "Make a backup",
+      "dismiss": "Dismiss"
+    },
     "filter-transactions": "Filter transactions",
     "hello-day": "Good morning,",
     "hello-night": "Good night,",
@@ -1380,6 +1390,26 @@
   "BACKUP": {
     "no_file_selected": "No file selected",
     "no_directory_selected": "No directory selected",
+    "AUTO": {
+      "title": "Local backups",
+      "descr": "Monekin saves a copy of your data in a folder of your choice. Old copies are deleted automatically.",
+      "enable": "Automatic backups",
+      "weekly": "Once a week, when you open or leave the app",
+      "settings": "Settings",
+      "folder": "Backup folder",
+      "no_folder": "No folder selected",
+      "keep": "Backups to keep",
+      "keep_descr": "The oldest ones are deleted",
+      "status": "Status",
+      "last_backup": "Last backup",
+      "never": "Never",
+      "last_failed": "The last backup failed: {{error}}",
+      "backup_now": "Back up now",
+      "success": "Backup saved successfully",
+      "active": "Active",
+      "inactive": "Not active",
+      "rename_warning": "Don't rename or edit the backup files (their names start with \"monekin_autobackup_\"). Files in this folder with that name may be deleted automatically."
+    },
     "EXPORT": {
       "title": "Export your data",
       "title.short": "Export",
@@ -1730,7 +1760,9 @@
       "other": "{{n}} transactions are due today and waiting for your confirmation"
     },
     "inactivity_title": "Time to log your transactions",
-    "inactivity_body": "You haven't added any transactions in {{days}} days"
+    "inactivity_body": "You haven't added any transactions in {{days}} days",
+    "auto_backup_failed_title": "Automatic backup failed",
+    "auto_backup_failed_body": "Open Monekin and check the backup folder"
   },
   "HOME_WIDGETS": {
     "quick_add": "New transaction",

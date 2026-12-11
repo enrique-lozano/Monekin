@@ -69,6 +69,17 @@ enum SettingKey {
 
   /// Time of the day (`HH:mm`) at which the reminders are shown. Defaults to 09:00
   remindersTime,
+
+  /// Whether the automatic local backups are enabled. Could be '1' (true) or '0' (false)
+  autoBackupEnabled,
+
+  /// Folder in which the automatic backups are saved: a SAF tree URI on
+  /// Android, a path on the rest of the platforms. `null` if not selected yet
+  autoBackupFolder,
+
+  /// Number of automatic backups to keep in the folder (the oldest ones are
+  /// deleted). Defaults to 5
+  autoBackupKeep,
 }
 
 final Map<SettingKey, String?> appStateSettings = {};

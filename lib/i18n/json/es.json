@@ -218,6 +218,16 @@
       "account-descr": "Las cuentas guardan tu dinero, como una cuenta bancaria o tu cartera. Necesitas una para añadir transacciones.",
       "account-action": "Crear cuenta"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 cambio sin copia de seguridad",
+        "other": "{{n}} cambios sin copia de seguridad"
+      },
+      "title-never": "Aún no tienes ninguna copia de seguridad",
+      "descr": "Haz una copia para no perder tus datos si le pasa algo a tu dispositivo.",
+      "action": "Hacer una copia",
+      "dismiss": "Descartar"
+    },
     "filter-transactions": "Filtrar transacciones",
     "hello-day": "Buenos días,",
     "hello-night": "Buenas noches,",
@@ -1367,6 +1377,26 @@
   "BACKUP": {
     "no_file_selected": "Ningún archivo seleccionado",
     "no_directory_selected": "Ningún directorio seleccionado",
+    "AUTO": {
+      "title": "Copias de seguridad locales",
+      "descr": "Monekin guarda una copia de tus datos en la carpeta que elijas. Las copias antiguas se eliminan automáticamente.",
+      "enable": "Copias automáticas",
+      "weekly": "Una vez a la semana, al abrir o salir de la app",
+      "settings": "Ajustes",
+      "folder": "Carpeta de copias",
+      "no_folder": "Ninguna carpeta seleccionada",
+      "keep": "Copias a conservar",
+      "keep_descr": "Las más antiguas se eliminan",
+      "status": "Estado",
+      "last_backup": "Última copia",
+      "never": "Nunca",
+      "last_failed": "La última copia falló: {{error}}",
+      "backup_now": "Hacer copia ahora",
+      "success": "Copia de seguridad guardada correctamente",
+      "active": "Activas",
+      "inactive": "No activas",
+      "rename_warning": "No cambies el nombre ni edites los archivos de copia (sus nombres empiezan por \"monekin_autobackup_\"). Los archivos de esta carpeta con ese nombre pueden borrarse automáticamente."
+    },
     "EXPORT": {
       "title": "Exportar datos",
       "title.short": "Exportar",
@@ -1710,7 +1740,9 @@
       "other": "{{n}} movimientos vencen hoy y esperan tu confirmación"
     },
     "inactivity_title": "Es hora de registrar tus movimientos",
-    "inactivity_body": "Llevas {{days}} días sin añadir movimientos"
+    "inactivity_body": "Llevas {{days}} días sin añadir movimientos",
+    "auto_backup_failed_title": "Falló la copia de seguridad automática",
+    "auto_backup_failed_body": "Abre Monekin y revisa la carpeta de copias"
   },
   "HOME_WIDGETS": {
     "quick_add": "Nueva transacción",

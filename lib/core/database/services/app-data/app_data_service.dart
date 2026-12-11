@@ -13,6 +13,19 @@ enum AppDataKey {
 
   /// Last app version whose "What's new" has been handled (shown or skipped)
   lastVersionSeen,
+
+  /// ISO 8601 date of the last successful automatic backup
+  autoBackupLastDate,
+
+  /// Error of the last automatic backup attempt, `null` if it succeeded
+  autoBackupLastError,
+
+  /// Number of transactions when the last `.db` backup was made. Used to know
+  /// how many changes the user has done without a backup
+  lastBackupTransactionCount,
+
+  /// ISO 8601 date until which the backup reminder of the dashboard is hidden
+  backupReminderSnoozedUntil,
 }
 
 final Map<AppDataKey, String?> appStateData = {};

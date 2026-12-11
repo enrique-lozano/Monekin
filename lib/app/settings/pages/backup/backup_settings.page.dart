@@ -5,10 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/onboarding/intro.page.dart';
+import 'package:monekin/app/settings/pages/backup/auto_backup.page.dart';
 import 'package:monekin/app/settings/pages/backup/export_page.dart';
 import 'package:monekin/app/settings/pages/backup/import_csv/import_csv.page.dart';
 import 'package:monekin/app/settings/pages/backup/restore_backup.dart';
 import 'package:monekin/core/database/app_db.dart';
+import 'package:monekin/core/database/backup/auto_backup_service.dart';
 import 'package:monekin/core/database/utils/app_reset.dart';
 import 'package:monekin/core/extensions/numbers.extensions.dart';
 import 'package:monekin/core/presentation/helpers/snackbar.dart';
@@ -149,6 +151,21 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
                 minVerticalPadding: 16,
                 onTap: () {
                   RouteUtils.showResponsiveForm(const ExportDataPage());
+                },
+              ),
+              ListTile(
+                title: Text(t.backup.auto.title),
+                subtitle: Text(
+                  AutoBackupService.instance.isEnabled
+                      ? t.backup.auto.active
+                      : t.backup.auto.inactive,
+                ),
+                minVerticalPadding: 16,
+                onTap: () {
+                  RouteUtils.showResponsiveForm(const AutoBackupPage())
+                      .then((_) {
+                        if (mounted) setState(() {});
+                      });
                 },
               ),
               createListSeparator(context, t.more.data.delete_all.title),

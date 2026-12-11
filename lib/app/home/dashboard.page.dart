@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:monekin/app/home/widgets/backup_reminder_card.dart';
 import 'package:monekin/app/home/widgets/dashboard_account_list.dart';
 import 'package:monekin/app/home/widgets/dashboard_balance_chart.dart';
 import 'package:monekin/app/home/widgets/dashboard_balance_scope.dart';
@@ -413,6 +414,7 @@ class DashboardPageState extends State<DashboardPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const FirstTransactionGuideCard(),
+              const BackupReminderCard(),
               if (isVeryWide)
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
