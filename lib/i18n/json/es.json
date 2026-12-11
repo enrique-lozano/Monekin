@@ -224,7 +224,7 @@
         "other": "{{n}} cambios sin copia de seguridad"
       },
       "title-never": "Aún no tienes ninguna copia de seguridad",
-      "descr": "Haz una copia para no perder tus datos si le pasa algo a tu dispositivo.",
+      "descr": "No pierdas tus datos si le pasa algo a tu dispositivo.",
       "action": "Hacer una copia",
       "dismiss": "Descartar"
     },
@@ -1379,7 +1379,7 @@
     "no_directory_selected": "Ningún directorio seleccionado",
     "AUTO": {
       "title": "Copias de seguridad automáticas",
-      "descr": "Monekin guarda una copia de tus datos en la carpeta que elijas. Las copias antiguas se eliminan automáticamente.",
+      "descr": "Guarda una copia de tus datos en la carpeta que elijas.",
       "enable": "Hacer copias automáticamente",
       "enable_descr": "Se comprueba al abrir o salir de la app",
       "frequency": "Frecuencia",
@@ -1395,10 +1395,10 @@
       "never": "Nunca",
       "last_failed": "La última copia falló: {{error}}",
       "backup_now": "Hacer copia ahora",
-      "success": "Copia de seguridad guardada correctamente",
+      "success": "Copia guardada",
       "active": "Activas",
       "inactive": "No activas",
-      "rename_warning": "No cambies el nombre ni edites los archivos de copia (sus nombres empiezan por \"monekin_autobackup_\"). Los archivos de esta carpeta con ese nombre pueden borrarse automáticamente."
+      "rename_warning": "Los archivos \"monekin_autobackup_…\" de esta carpeta los gestiona la app. No les cambies el nombre."
     },
     "EXPORT": {
       "title": "Exportar datos",

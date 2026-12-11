@@ -221,7 +221,7 @@
         "other": "{{n}} modifications sans sauvegarde"
       },
       "title-never": "Vous n'avez pas encore de sauvegarde",
-      "descr": "Faites une sauvegarde pour ne pas perdre vos données s'il arrive quelque chose à votre appareil.",
+      "descr": "Ne perdez pas vos données s'il arrive quelque chose à votre appareil.",
       "action": "Faire une sauvegarde",
       "dismiss": "Ignorer"
     },
@@ -1361,7 +1361,7 @@
     "no_directory_selected": "Aucun dossier sélectionné",
     "AUTO": {
       "title": "Sauvegardes automatiques",
-      "descr": "Monekin enregistre une copie de vos données dans le dossier de votre choix. Les anciennes copies sont supprimées automatiquement.",
+      "descr": "Enregistre une copie de vos données dans le dossier de votre choix.",
       "enable": "Sauvegarder automatiquement",
       "enable_descr": "Vérifiée à l'ouverture ou à la sortie de l'application",
       "frequency": "Fréquence",
@@ -1377,10 +1377,10 @@
       "never": "Jamais",
       "last_failed": "La dernière sauvegarde a échoué : {{error}}",
       "backup_now": "Sauvegarder maintenant",
-      "success": "Sauvegarde enregistrée avec succès",
+      "success": "Sauvegarde enregistrée",
       "active": "Actives",
       "inactive": "Inactives",
-      "rename_warning": "Ne renommez pas et ne modifiez pas les fichiers de sauvegarde (leur nom commence par \"monekin_autobackup_\"). Les fichiers de ce dossier portant ce nom peuvent être supprimés automatiquement."
+      "rename_warning": "Les fichiers \"monekin_autobackup_…\" de ce dossier sont gérés par l'application. Ne les renommez pas."
     },
     "EXPORT": {
       "title": "Exporter vos données",

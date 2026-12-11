@@ -220,7 +220,7 @@
         "other": "{{n}} módosítás mentés nélkül"
       },
       "title-never": "Még nincs mentésed",
-      "descr": "Készíts mentést, hogy ne veszítsd el az adataidat, ha valami történik az eszközöddel.",
+      "descr": "Ne veszítsd el az adataidat, ha valami történik az eszközöddel.",
       "action": "Mentés készítése",
       "dismiss": "Elvetés"
     },
@@ -1354,7 +1354,7 @@
     "no_directory_selected": "Nincs kiválasztott könyvtár",
     "AUTO": {
       "title": "Automatikus mentések",
-      "descr": "A Monekin egy általad választott mappába menti az adataid másolatát. A régi másolatok automatikusan törlődnek.",
+      "descr": "Az adataid másolatát az általad választott mappába menti.",
       "enable": "Automatikus mentés",
       "enable_descr": "Az alkalmazás megnyitásakor vagy elhagyásakor ellenőrzi",
       "frequency": "Gyakoriság",
@@ -1370,10 +1370,10 @@
       "never": "Soha",
       "last_failed": "Az utolsó mentés sikertelen volt: {{error}}",
       "backup_now": "Mentés most",
-      "success": "A mentés sikeresen elmentve",
+      "success": "Mentés kész",
       "active": "Aktív",
       "inactive": "Inaktív",
-      "rename_warning": "Ne nevezd át és ne szerkeszd a mentési fájlokat (a nevük „monekin_autobackup_” előtaggal kezdődik). Az ilyen nevű fájlok ebben a mappában automatikusan törölhetők."
+      "rename_warning": "A mappában lévő \"monekin_autobackup_…\" nevű fájlokat az alkalmazás kezeli. Ne nevezd át őket."
     },
     "EXPORT": {
       "title": "Adatok exportálása",

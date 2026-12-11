@@ -220,7 +220,7 @@
         "other": "Yedeksiz {{n}} değişiklik"
       },
       "title-never": "Henüz hiç yedeğiniz yok",
-      "descr": "Cihazınıza bir şey olursa verilerinizi kaybetmemek için yedek alın.",
+      "descr": "Cihazınıza bir şey olursa verilerinizi kaybetmeyin.",
       "action": "Yedek al",
       "dismiss": "Kapat"
     },
@@ -1354,7 +1354,7 @@
     "no_directory_selected": "Hiçbir dizin seçilmedi",
     "AUTO": {
       "title": "Otomatik yedekleme",
-      "descr": "Monekin, verilerinizin bir kopyasını seçtiğiniz klasöre kaydeder. Eski kopyalar otomatik olarak silinir.",
+      "descr": "Verilerinizin bir kopyasını seçtiğiniz klasöre kaydeder.",
       "enable": "Otomatik yedekle",
       "enable_descr": "Uygulamayı açtığınızda veya kapattığınızda kontrol edilir",
       "frequency": "Sıklık",
@@ -1370,10 +1370,10 @@
       "never": "Hiçbir zaman",
       "last_failed": "Son yedekleme başarısız oldu: {{error}}",
       "backup_now": "Şimdi yedekle",
-      "success": "Yedek başarıyla kaydedildi",
+      "success": "Yedek kaydedildi",
       "active": "Etkin",
       "inactive": "Etkin değil",
-      "rename_warning": "Yedek dosyalarını yeniden adlandırmayın veya düzenlemeyin (adları \"monekin_autobackup_\" ile başlar). Bu klasörde bu adı taşıyan dosyalar otomatik olarak silinebilir."
+      "rename_warning": "Bu klasördeki \"monekin_autobackup_…\" dosyaları uygulama tarafından yönetilir. Adlarını değiştirmeyin."
     },
     "EXPORT": {
       "title": "Verilerinizi dışa aktarın",

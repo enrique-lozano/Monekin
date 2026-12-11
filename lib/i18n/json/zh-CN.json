@@ -220,7 +220,7 @@
         "other": "有 {{n}} 项更改未备份"
       },
       "title-never": "您还没有任何备份",
-      "descr": "请创建备份，以免设备出现问题时丢失数据。",
+      "descr": "别因设备出问题而丢失数据。",
       "action": "创建备份",
       "dismiss": "忽略"
     },
@@ -1353,7 +1353,7 @@
     "no_directory_selected": "未选择目录",
     "AUTO": {
       "title": "自动备份",
-      "descr": "Monekin 会将您的数据副本保存到您选择的文件夹中。旧的副本会自动删除。",
+      "descr": "将您的数据副本保存到您选择的文件夹中。",
       "enable": "启用自动备份",
       "enable_descr": "在您打开或离开应用时检查",
       "frequency": "频率",
@@ -1369,10 +1369,10 @@
       "never": "从未",
       "last_failed": "上次备份失败：{{error}}",
       "backup_now": "立即备份",
-      "success": "备份已成功保存",
+      "success": "备份已保存",
       "active": "已启用",
       "inactive": "未启用",
-      "rename_warning": "请勿重命名或编辑备份文件（文件名以“monekin_autobackup_”开头）。此文件夹中使用该名称的文件可能会被自动删除。"
+      "rename_warning": "此文件夹中名为“monekin_autobackup_…”的文件由应用管理，请勿重命名。"
     },
     "EXPORT": {
       "title": "导出您的数据",

@@ -210,9 +210,9 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
                 ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: Text(
-                  t.backup.auto.rename_warning,
-                  style: Theme.of(context).textTheme.bodySmall,
+                child: InlineInfoCard(
+                  mode: InlineInfoCardMode.info,
+                  text: t.backup.auto.rename_warning,
                 ),
               ),
             ],

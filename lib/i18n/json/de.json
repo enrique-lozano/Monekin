@@ -221,7 +221,7 @@
         "other": "{{n}} Änderungen ohne Sicherung"
       },
       "title-never": "Du hast noch keine Sicherung",
-      "descr": "Erstelle eine Sicherung, damit du deine Daten nicht verlierst, falls deinem Gerät etwas passiert.",
+      "descr": "Verliere deine Daten nicht, falls deinem Gerät etwas passiert.",
       "action": "Sicherung erstellen",
       "dismiss": "Verwerfen"
     },
@@ -1361,7 +1361,7 @@
     "no_directory_selected": "Kein Verzeichnis ausgewählt",
     "AUTO": {
       "title": "Automatische Sicherungen",
-      "descr": "Monekin speichert eine Kopie deiner Daten in einem Ordner deiner Wahl. Alte Kopien werden automatisch gelöscht.",
+      "descr": "Speichert eine Kopie deiner Daten im Ordner deiner Wahl.",
       "enable": "Automatisch sichern",
       "enable_descr": "Wird beim Öffnen oder Verlassen der App geprüft",
       "frequency": "Häufigkeit",
@@ -1377,10 +1377,10 @@
       "never": "Nie",
       "last_failed": "Die letzte Sicherung ist fehlgeschlagen: {{error}}",
       "backup_now": "Jetzt sichern",
-      "success": "Sicherung erfolgreich gespeichert",
+      "success": "Sicherung gespeichert",
       "active": "Aktiv",
       "inactive": "Nicht aktiv",
-      "rename_warning": "Benenne die Sicherungsdateien (ihre Namen beginnen mit \"monekin_autobackup_\") nicht um und bearbeite sie nicht. Dateien in diesem Ordner mit diesem Namen können automatisch gelöscht werden."
+      "rename_warning": "Dateien namens \"monekin_autobackup_…\" in diesem Ordner werden von der App verwaltet. Benenne sie nicht um."
     },
     "EXPORT": {
       "title": "Daten exportieren",
