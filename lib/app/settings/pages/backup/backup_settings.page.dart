@@ -10,6 +10,7 @@ import 'package:monekin/app/settings/pages/backup/export_page.dart';
 import 'package:monekin/app/settings/pages/backup/import_csv/import_csv.page.dart';
 import 'package:monekin/app/settings/pages/backup/restore_backup.dart';
 import 'package:monekin/core/database/app_db.dart';
+import 'package:monekin/core/database/backup/auto_backup_logic.dart';
 import 'package:monekin/core/database/backup/auto_backup_service.dart';
 import 'package:monekin/core/database/utils/app_reset.dart';
 import 'package:monekin/core/extensions/numbers.extensions.dart';
@@ -89,6 +90,19 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
     }
   }
 
+  String get _autoBackupStatus {
+    final service = AutoBackupService.instance;
+
+    if (!service.isEnabled) return t.backup.auto.inactive;
+
+    final frequency = switch (service.frequency) {
+      AutoBackupFrequency.weekly => t.backup.auto.weekly,
+      AutoBackupFrequency.monthly => t.backup.auto.monthly,
+    };
+
+    return '${t.backup.auto.active} · $frequency';
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Translations.of(context);
@@ -104,6 +118,10 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
             children: [
               createListSeparator(context, t.backup.import.title),
               ListTile(
+                leading: Icon(
+                  Icons.settings_backup_restore_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
                 title: Text(t.backup.import.restore_backup),
                 subtitle: Text(t.backup.import.restore_backup_descr),
                 minVerticalPadding: 16,
@@ -137,6 +155,10 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
                 },
               ),
               ListTile(
+                leading: Icon(
+                  Icons.upload_file_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
                 title: Text(t.backup.import.manual_import.title),
                 subtitle: Text(t.backup.import.manual_import.descr),
                 minVerticalPadding: 16,
@@ -146,6 +168,10 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
               ),
               createListSeparator(context, t.backup.export.title_short),
               ListTile(
+                leading: Icon(
+                  Icons.file_download_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
                 title: Text(t.backup.export.title),
                 subtitle: Text(t.backup.export.description),
                 minVerticalPadding: 16,
@@ -154,12 +180,12 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
                 },
               ),
               ListTile(
-                title: Text(t.backup.auto.title),
-                subtitle: Text(
-                  AutoBackupService.instance.isEnabled
-                      ? t.backup.auto.active
-                      : t.backup.auto.inactive,
+                leading: Icon(
+                  Icons.autorenew_rounded,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
+                title: Text(t.backup.auto.title),
+                subtitle: Text(_autoBackupStatus),
                 minVerticalPadding: 16,
                 onTap: () {
                   RouteUtils.showResponsiveForm(const AutoBackupPage())
@@ -170,6 +196,10 @@ class _BackupSettingsPageState extends State<BackupSettingsPage> {
               ),
               createListSeparator(context, t.more.data.delete_all.title),
               ListTile(
+                leading: Icon(
+                  Icons.delete_forever_rounded,
+                  color: Theme.of(context).colorScheme.error,
+                ),
                 title: Text(t.more.data.delete_all.action),
                 subtitle: Text(t.more.data.delete_all.descr),
                 minVerticalPadding: 16,

@@ -1399,14 +1399,14 @@
       "title": "Adatok importálása",
       "title.short": "Importálás",
       "restore-backup": "Mentés visszaállítása",
-      "restore-backup-descr": "Importáljon egy korábban mentett adatbázist a Monekinből. Ez a művelet minden jelenlegi alkalmazásadatot lecseréli az új adatokra.",
+      "restore-backup-descr": "Lecseréli a jelenlegi adataidat",
       "restore-backup-warn.description": "Új adatbázis importálásakor az alkalmazásban jelenleg mentett összes adat elveszik. A folytatás előtt ajánlatos biztonsági másolatot készíteni. Ne töltsön fel ide olyan fájlt, amelynek eredetét nem ismeri, csak azokat a fájlokat töltse fel, amelyeket korábban letöltött a Monekin oldaláról.",
       "restore-backup-warn.title": "Az összes adat felülírása",
       "select-other-file": "Másik fájl kiválasztása",
       "tap-to-select-file": "Koppintson a fájl kiválasztásához",
       "MANUAL-IMPORT": {
         "title": "Importálás CSV-ből",
-        "descr": "Hozza át a tranzakcióit egy másik alkalmazásból vagy bármely .csv fájlból",
+        "descr": "Másik alkalmazásból vagy .csv fájlból",
         "defaultAccount": "Alapértelm. számla",
         "defaultCategory": "Alapértelm. kategória",
         "defaultTags": "Alapértelmezett címkék",
@@ -1660,7 +1660,7 @@
         "confirm-descr": "Biztosan folytatni szeretnéd? Minden adatod véglegesen törlődik, és nem állítható vissza.",
         "final-confirm-title": "Még egy utolsó lépés ⚠️⚠️",
         "success": "Az adataid törölve",
-        "descr": "Az alkalmazást új telepítés állapotába állítja vissza: törli a számláidat, tranzakcióidat, költségkereteidet, céljaidat, adósságaidat, kategóriáidat és a profilodat, és visszavisz a bemutatkozáshoz. Hasznos a mintaadatok eltávolításához.",
+        "descr": "Vissza a kezdeti állapotba",
         "final-confirm-descr": "A számláid, tranzakcióid, költségkereteid, céljaid, adósságaid, kategóriáid, pénznemeid és a profilod véglegesen törlődnek, az alkalmazás pedig visszaáll a kiindulási állapotba. Ez nem vonható vissza. Egyetértesz?",
         "reset-appearance": "A nyelv és a megjelenés visszaállítása is"
       }

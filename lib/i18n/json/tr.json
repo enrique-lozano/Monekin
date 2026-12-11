@@ -1399,14 +1399,14 @@
       "title": "Verilerinizi içe aktarın",
       "title.short": "İçe Aktar",
       "restore-backup": "Yedeklemeyi Geri Yükle",
-      "restore-backup-descr": "Monekin'den daha önce kaydedilmiş bir veritabanını içe aktarın. Bu eylem, mevcut uygulama verilerinin herhangi birini yeni verilerle değiştirecektir",
+      "restore-backup-descr": "Mevcut verilerinizin yerini alır",
       "restore-backup-warn.description": "Yeni bir veritabanı içe aktarırken, uygulamada şu anda kayıtlı olan tüm verileri kaybedeceksiniz. Devam etmeden önce bir yedekleme yapmanız önerilir. Buraya, kaynağını bilmediğiniz herhangi bir dosyayı yüklemeyin, yalnızca daha önce Monekin'den indirdiğiniz dosyaları yükleyin",
       "restore-backup-warn.title": "Tüm verilerin üzerine yaz",
       "select-other-file": "Başka dosya seç",
       "tap-to-select-file": "Bir dosya seçmek için dokunun",
       "MANUAL-IMPORT": {
         "title": "CSV dosyasından içe aktar",
-        "descr": "İşlemlerinizi başka bir uygulamadan veya herhangi bir .csv dosyasından getirin",
+        "descr": "Başka bir uygulamadan veya .csv'den",
         "defaultAccount": "Varsayılan hesap",
         "defaultCategory": "Varsayılan Kategori",
         "defaultTags": "Varsayılan Etiketler",
@@ -1660,7 +1660,7 @@
         "confirm-descr": "Devam etmek istediğinizden emin misiniz? Tüm verileriniz kalıcı olarak silinecek ve kurtarılamayacaktır.",
         "final-confirm-title": "Son bir adım ⚠️⚠️",
         "success": "Verileriniz silindi",
-        "descr": "Uygulamayı yeni kurulum durumuna sıfırlar: hesaplarınızı, işlemlerinizi, bütçelerinizi, hedeflerinizi, borçlarınızı, kategorilerinizi ve profilinizi siler ve sizi tanıtım ekranına geri götürür. Örnek verilerden kurtulmak için kullanışlıdır.",
+        "descr": "İlk duruma döner",
         "final-confirm-descr": "Hesaplarınız, işlemleriniz, bütçeleriniz, hedefleriniz, borçlarınız, kategorileriniz, para birimleriniz ve profiliniz kalıcı olarak silinecek ve uygulama ilk durumuna dönecektir. Bu işlem geri alınamaz. Kabul ediyor musunuz?",
         "reset-appearance": "Dili ve görünümü de sıfırla"
       }

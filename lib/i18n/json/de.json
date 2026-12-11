@@ -1406,14 +1406,14 @@
       "title": "Daten importieren",
       "title.short": "Import",
       "restore-backup": "Sicherung wiederherstellen",
-      "restore-backup-descr": "Importiere eine zuvor gespeicherte Datenbank von Monekin. Diese Aktion ersetzt alle aktuellen Anwendungsdaten durch die neuen Daten",
+      "restore-backup-descr": "Ersetzt deine aktuellen Daten",
       "restore-backup-warn.description": "Beim Importieren einer neuen Datenbank gehen alle derzeit in der App gespeicherten Daten verloren. Es wird empfohlen, eine Sicherungskopie zu erstellen, bevor Du fortfährst. Lade hier keine Dateien hoch, deren Herkunft Du nicht kennst. Lade nur Dateien hoch, die Du zuvor von Monekin heruntergeladen hast.",
       "restore-backup-warn.title": "Alle Daten überschreiben",
       "select-other-file": "Andere Datei auswählen",
       "tap-to-select-file": "Tippe, um eine Datei auszuwählen",
       "MANUAL-IMPORT": {
         "title": "Aus CSV importieren",
-        "descr": "Hole deine Transaktionen aus einer anderen App oder aus einer beliebigen .csv-Datei",
+        "descr": "Aus einer anderen App oder einer .csv",
         "defaultAccount": "Standardkonto",
         "defaultCategory": "Standardkategorie",
         "defaultTags": "Standardtags",
@@ -1667,7 +1667,7 @@
         "confirm-descr": "Möchtest du wirklich fortfahren? Alle deine Daten werden unwiderruflich gelöscht.",
         "final-confirm-title": "Ein letzter Schritt ⚠️⚠️",
         "success": "Deine Daten wurden gelöscht",
-        "descr": "Setzt die App auf den Zustand einer Neuinstallation zurück: Sie entfernt deine Konten, Transaktionen, Budgets, Ziele, Schulden, Kategorien und dein Profil und führt dich zurück zum Onboarding. Nützlich, um die Beispieldaten loszuwerden.",
+        "descr": "Zurück zum Ausgangszustand",
         "final-confirm-descr": "Deine Konten, Transaktionen, Budgets, Ziele, Schulden, Kategorien, Währungen und dein Profil werden dauerhaft gelöscht und die App kehrt in ihren Ausgangszustand zurück. Das kann nicht rückgängig gemacht werden. Bist du einverstanden?",
         "reset-appearance": "Sprache und Darstellung ebenfalls zurücksetzen"
       }

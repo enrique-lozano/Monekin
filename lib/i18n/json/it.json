@@ -1406,14 +1406,14 @@
       "title": "Importa i tuoi dati",
       "title.short": "Importa",
       "restore-backup": "Ripristina backup",
-      "restore-backup-descr": "Importa un database precedentemente salvato da Monekin. Questa azione sostituirà tutti i dati attuali dell'applicazione con i nuovi dati",
+      "restore-backup-descr": "Sostituisce i tuoi dati attuali",
       "restore-backup-warn.description": "Importando un nuovo database, perderai tutti i dati attualmente salvati nell'app. Si consiglia di effettuare un backup prima di continuare. Non caricare qui alcun file la cui origine non conosci, carica solo file che hai precedentemente scaricato da Monekin",
       "restore-backup-warn.title": "Sovrascrivi tutti i dati",
       "select-other-file": "Seleziona un altro file",
       "tap-to-select-file": "Tocca per selezionare un file",
       "MANUAL-IMPORT": {
         "title": "Importa da CSV",
-        "descr": "Porta le tue transazioni da un'altra app o da qualsiasi file .csv",
+        "descr": "Da un'altra app o un .csv",
         "defaultAccount": "Conto predefinito",
         "defaultCategory": "Categoria predefinita",
         "defaultTags": "Tag predefiniti",
@@ -1667,7 +1667,7 @@
         "confirm-descr": "Vuoi davvero continuare? Tutti i tuoi dati verranno eliminati definitivamente e non potranno essere recuperati.",
         "final-confirm-title": "Un ultimo passo ⚠️⚠️",
         "success": "I tuoi dati sono stati eliminati",
-        "descr": "Riporta l'app allo stato di una nuova installazione: rimuove i tuoi conti, transazioni, budget, obiettivi, debiti, categorie e il tuo profilo, e ti riporta all'introduzione. Utile per eliminare i dati di esempio.",
+        "descr": "Torna allo stato iniziale",
         "final-confirm-descr": "I tuoi conti, transazioni, budget, obiettivi, debiti, categorie, valute e il tuo profilo verranno eliminati definitivamente e l'app tornerà al suo stato iniziale. Non sarà possibile recuperarli. Sei d'accordo?",
         "reset-appearance": "Reimposta anche lingua e aspetto"
       }

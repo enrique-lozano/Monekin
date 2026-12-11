@@ -1405,14 +1405,14 @@
       "title": "Importer vos données",
       "title.short": "Importer",
       "restore-backup": "Restaurer une sauvegarde",
-      "restore-backup-descr": "Importez une base de données Monekin préalablement sauvegardée. Cette action remplacera toutes les données actuelles de l'application par les nouvelles données",
+      "restore-backup-descr": "Remplace vos données actuelles",
       "restore-backup-warn.description": "Lors de l'import d'une nouvelle base de données, vous perdrez toutes les données actuellement enregistrées dans l'application. Il est recommandé de réaliser une sauvegarde avant de continuer. N'importez ici aucun fichier dont vous ne connaissez pas l'origine ; importez uniquement des fichiers que vous avez préalablement téléchargés depuis Monekin",
       "restore-backup-warn.title": "Écraser toutes les données",
       "select-other-file": "Sélectionner un autre fichier",
       "tap-to-select-file": "Touchez pour sélectionner un fichier",
       "MANUAL-IMPORT": {
         "title": "Importer depuis un CSV",
-        "descr": "Importez vos transactions depuis une autre application ou n'importe quel fichier .csv",
+        "descr": "Depuis une autre app ou un .csv",
         "defaultAccount": "Compte par défaut",
         "defaultCategory": "Catégorie par défaut",
         "defaultTags": "Étiquettes par défaut",
@@ -1665,7 +1665,7 @@
         "confirm-descr": "Voulez-vous vraiment continuer ? Toutes vos données seront définitivement supprimées et ne pourront pas être récupérées.",
         "final-confirm-title": "Une dernière étape ⚠️⚠️",
         "success": "Vos données ont été supprimées",
-        "descr": "Remet l'application dans l'état d'une nouvelle installation : supprime vos comptes, transactions, budgets, objectifs, dettes, catégories et votre profil, puis vous ramène à l'introduction. Utile pour se débarrasser des données d'exemple.",
+        "descr": "Retour à l'état initial",
         "final-confirm-descr": "Vos comptes, transactions, budgets, objectifs, dettes, catégories, devises et votre profil seront définitivement supprimés et l'application reviendra à son état initial. Cette action est irréversible. Êtes-vous d'accord ?",
         "reset-appearance": "Réinitialiser aussi la langue et l'apparence"
       }

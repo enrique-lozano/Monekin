@@ -1431,14 +1431,14 @@
       "title": "匯入您的資料",
       "title.short": "匯入",
       "restore-backup": "恢復備份",
-      "restore-backup-descr": "從 Monekin 匯入先前儲存的資料庫。此操作將用新資料取代任何當前應用程式資料",
+      "restore-backup-descr": "取代您目前的資料",
       "restore-backup-warn.description": "導入新資料庫時，您將丟失應用程式中當前保存的所有資料。建議在繼續之前進行備份。請勿在此處上傳任何來源不明的文件，僅上傳您之前從其下載的文件 Monekin",
       "restore-backup-warn.title": "覆蓋所有數據",
       "select-other-file": "選擇其他文件",
       "tap-to-select-file": "點選選擇檔案",
       "MANUAL-IMPORT": {
         "title": "從 CSV 匯入",
-        "descr": "從其他應用程式或任意 .csv 檔案匯入您的交易",
+        "descr": "來自其他應用程式或 .csv 檔案",
         "defaultAccount": "預設帳戶",
         "defaultCategory": "預設類別",
         "defaultTags": "預設標籤",
@@ -1691,7 +1691,7 @@
         "confirm-descr": "確定要繼續嗎？所有資料都將永久刪除且無法復原。",
         "final-confirm-title": "最後一步 ⚠️⚠️",
         "success": "您的資料已刪除",
-        "descr": "將應用程式重設為全新安裝狀態：刪除您的帳戶、交易、預算、目標、債務、分類和個人資料，並帶您回到引導頁。適合用來清除範例資料。",
+        "descr": "恢復到初始狀態",
         "final-confirm-descr": "您的帳戶、交易、預算、目標、債務、分類、貨幣和個人資料將被永久刪除，應用程式將恢復到初始狀態，且無法復原。是否同意？",
         "reset-appearance": "同時重設語言和外觀"
       }
