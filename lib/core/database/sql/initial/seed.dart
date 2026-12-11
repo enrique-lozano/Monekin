@@ -31,6 +31,7 @@ const Map<SettingKey, String?> initialUserSettings = {
   SettingKey.pendingReminders: '1',
   SettingKey.inactivityReminder: '1',
   SettingKey.autoBackupEnabled: '0',
+  SettingKey.autoBackupFrequency: 'weekly',
   SettingKey.autoBackupKeep: '5',
 };
 

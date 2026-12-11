@@ -77,6 +77,10 @@ enum SettingKey {
   /// Android, a path on the rest of the platforms. `null` if not selected yet
   autoBackupFolder,
 
+  /// How often the automatic backups are made: 'weekly' or 'monthly' (see
+  /// `AutoBackupFrequency`). Defaults to weekly
+  autoBackupFrequency,
+
   /// Number of automatic backups to keep in the folder (the oldest ones are
   /// deleted). Defaults to 5
   autoBackupKeep,

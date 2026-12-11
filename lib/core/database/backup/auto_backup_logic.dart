@@ -1,3 +1,19 @@
+/// How often the automatic backups are made
+enum AutoBackupFrequency {
+  weekly(Duration(days: 7)),
+  monthly(Duration(days: 30));
+
+  const AutoBackupFrequency(this.interval);
+
+  final Duration interval;
+
+  /// The frequency saved in the settings, weekly if there is none
+  static AutoBackupFrequency fromSetting(String? value) => values.firstWhere(
+    (frequency) => frequency.name == value,
+    orElse: () => weekly,
+  );
+}
+
 /// Pure rules of the automatic backups and the backup reminder, kept apart
 /// from the file system so they can be unit tested.
 abstract final class AutoBackupLogic {
@@ -8,8 +24,6 @@ abstract final class AutoBackupLogic {
   static final fileNamePattern = RegExp(
     r'^monekin_autobackup_\d{8}_\d{6}\.db$',
   );
-
-  static const interval = Duration(days: 7);
 
   static const keepOptions = [3, 5, 10];
   static const defaultKeep = 5;
@@ -27,12 +41,16 @@ abstract final class AutoBackupLogic {
 
   /// Whether a new automatic backup is needed. A [lastBackup] in the future
   /// means the clock was moved back, so a new one is made anyway.
-  static bool isDue({required DateTime? lastBackup, required DateTime now}) {
+  static bool isDue({
+    required DateTime? lastBackup,
+    required DateTime now,
+    AutoBackupFrequency frequency = AutoBackupFrequency.weekly,
+  }) {
     if (lastBackup == null) return true;
 
     if (now.isBefore(lastBackup)) return true;
 
-    return now.difference(lastBackup) >= interval;
+    return now.difference(lastBackup) >= frequency.interval;
   }
 
   /// Names of the backups to delete to keep only the newest [keep] ones. Files

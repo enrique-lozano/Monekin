@@ -83,6 +83,12 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
     await _backupNow();
   }
 
+  Future<void> _changeFrequency(AutoBackupFrequency frequency) async {
+    await _settings.setItem(SettingKey.autoBackupFrequency, frequency.name);
+
+    if (mounted) setState(() {});
+  }
+
   Future<void> _changeKeep(int keep) async {
     await _settings.setItem(SettingKey.autoBackupKeep, keep.toString());
 
@@ -133,7 +139,7 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
               ),
               SwitchListTile(
                 title: Text(t.backup.auto.enable),
-                subtitle: Text(t.backup.auto.weekly),
+                subtitle: Text(t.backup.auto.enable_descr),
                 value: isEnabled,
                 onChanged: _isBackingUp ? null : _toggle,
               ),
@@ -150,6 +156,21 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
                             Text(snapshot.data ?? '...'),
                       ),
                 onTap: _isBackingUp ? null : _changeFolder,
+              ),
+              ListTile(
+                enabled: isEnabled,
+                leading: const Icon(Icons.update_rounded),
+                title: Text(t.backup.auto.frequency),
+                trailing: MonekinDropdownSelect<AutoBackupFrequency>(
+                  initial: _service.frequency,
+                  items: AutoBackupFrequency.values,
+                  enabled: isEnabled,
+                  getLabel: (frequency) => switch (frequency) {
+                    AutoBackupFrequency.weekly => t.backup.auto.weekly,
+                    AutoBackupFrequency.monthly => t.backup.auto.monthly,
+                  },
+                  onChanged: _changeFrequency,
+                ),
               ),
               ListTile(
                 enabled: isEnabled,

@@ -36,6 +36,10 @@ class AutoBackupService {
 
   String? get folder => appStateSettings[SettingKey.autoBackupFolder];
 
+  AutoBackupFrequency get frequency => AutoBackupFrequency.fromSetting(
+    appStateSettings[SettingKey.autoBackupFrequency],
+  );
+
   int get keep =>
       int.tryParse(appStateSettings[SettingKey.autoBackupKeep] ?? '') ??
       AutoBackupLogic.defaultKeep;
@@ -68,6 +72,7 @@ class AutoBackupService {
     if (!AutoBackupLogic.isDue(
       lastBackup: lastBackupDate,
       now: DateTime.now(),
+      frequency: frequency,
     )) {
       return;
     }

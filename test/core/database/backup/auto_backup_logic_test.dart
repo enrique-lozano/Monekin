@@ -28,6 +28,34 @@ void main() {
     });
   });
 
+  group('monthly frequency', () {
+    final now = DateTime(2026, 12, 10, 12);
+
+    bool isDue(Duration elapsed) => AutoBackupLogic.isDue(
+      lastBackup: now.subtract(elapsed),
+      now: now,
+      frequency: AutoBackupFrequency.monthly,
+    );
+
+    test('is not due before a month', () {
+      expect(isDue(const Duration(days: 29, hours: 23)), isFalse);
+      expect(isDue(const Duration(days: 8)), isFalse);
+    });
+
+    test('is due after a month', () {
+      expect(isDue(const Duration(days: 30)), isTrue);
+    });
+  });
+
+  test('the frequency of the settings defaults to weekly', () {
+    expect(AutoBackupFrequency.fromSetting(null), AutoBackupFrequency.weekly);
+    expect(AutoBackupFrequency.fromSetting('x'), AutoBackupFrequency.weekly);
+    expect(
+      AutoBackupFrequency.fromSetting('monthly'),
+      AutoBackupFrequency.monthly,
+    );
+  });
+
   group('backupsToDelete', () {
     final backups = [
       'monekin_autobackup_20261101_090000.db',
