@@ -216,6 +216,16 @@
       "account-descr": "帳戶用於存放您的資金，例如銀行帳戶或錢包。新增交易前需要先有一個帳戶。",
       "account-action": "建立帳戶"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "有 1 項變更未備份",
+        "other": "有 {{n}} 項變更未備份"
+      },
+      "title-never": "您還沒有任何備份",
+      "descr": "別因裝置出問題而遺失資料。",
+      "action": "建立備份",
+      "dismiss": "忽略"
+    },
     "title": "儀表板",
     "filter-transactions": "篩選交易",
     "hello-day": "早安，",
@@ -1375,6 +1385,29 @@
   "BACKUP": {
     "no_file_selected": "未選擇文件",
     "no_directory_selected": "未選擇目錄",
+    "AUTO": {
+      "title": "自動備份",
+      "descr": "將您的資料副本儲存到您選擇的資料夾中。",
+      "enable": "啟用自動備份",
+      "enable_descr": "在您開啟或離開應用程式時檢查",
+      "frequency": "頻率",
+      "weekly": "每週",
+      "monthly": "每月",
+      "settings": "設定",
+      "folder": "備份資料夾",
+      "no_folder": "未選擇資料夾",
+      "keep": "保留的備份數量",
+      "keep_descr": "最舊的備份將被刪除",
+      "status": "狀態",
+      "last_backup": "上次備份",
+      "never": "從未",
+      "last_failed": "上次備份失敗：{{error}}",
+      "backup_now": "立即備份",
+      "success": "備份已儲存",
+      "active": "已啟用",
+      "inactive": "未啟用",
+      "rename_warning": "此資料夾中名為「monekin_autobackup_…」的檔案由應用程式管理，請勿重新命名。"
+    },
     "EXPORT": {
       "title": "匯出您的資料",
       "title.short": "匯出",
@@ -1398,14 +1431,14 @@
       "title": "匯入您的資料",
       "title.short": "匯入",
       "restore-backup": "恢復備份",
-      "restore-backup-descr": "從 Monekin 匯入先前儲存的資料庫。此操作將用新資料取代任何當前應用程式資料",
+      "restore-backup-descr": "取代您目前的資料",
       "restore-backup-warn.description": "導入新資料庫時，您將丟失應用程式中當前保存的所有資料。建議在繼續之前進行備份。請勿在此處上傳任何來源不明的文件，僅上傳您之前從其下載的文件 Monekin",
       "restore-backup-warn.title": "覆蓋所有數據",
       "select-other-file": "選擇其他文件",
       "tap-to-select-file": "點選選擇檔案",
       "MANUAL-IMPORT": {
         "title": "從 CSV 匯入",
-        "descr": "從其他應用程式或任意 .csv 檔案匯入您的交易",
+        "descr": "來自其他應用程式或 .csv 檔案",
         "defaultAccount": "預設帳戶",
         "defaultCategory": "預設類別",
         "defaultTags": "預設標籤",
@@ -1658,7 +1691,7 @@
         "confirm-descr": "確定要繼續嗎？所有資料都將永久刪除且無法復原。",
         "final-confirm-title": "最後一步 ⚠️⚠️",
         "success": "您的資料已刪除",
-        "descr": "將應用程式重設為全新安裝狀態：刪除您的帳戶、交易、預算、目標、債務、分類和個人資料，並帶您回到引導頁。適合用來清除範例資料。",
+        "descr": "恢復到初始狀態",
         "final-confirm-descr": "您的帳戶、交易、預算、目標、債務、分類、貨幣和個人資料將被永久刪除，應用程式將恢復到初始狀態，且無法復原。是否同意？",
         "reset-appearance": "同時重設語言和外觀"
       }
@@ -1716,7 +1749,9 @@
       "other": "有 {{n}} 筆交易今天到期，等待您確認"
     },
     "inactivity_title": "該記錄交易了",
-    "inactivity_body": "您已有 {{days}} 天沒有新增交易"
+    "inactivity_body": "您已有 {{days}} 天沒有新增交易",
+    "auto_backup_failed_title": "自動備份失敗",
+    "auto_backup_failed_body": "開啟 Monekin 並檢查備份資料夾"
   },
   "HOME_WIDGETS": {
     "quick_add": "新交易",

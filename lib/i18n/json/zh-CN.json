@@ -214,6 +214,16 @@
       "account-descr": "账户用于存放您的资金，例如银行账户或钱包。添加交易前需要先有一个账户。",
       "account-action": "创建账户"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "有 1 项更改未备份",
+        "other": "有 {{n}} 项更改未备份"
+      },
+      "title-never": "您还没有任何备份",
+      "descr": "别因设备出问题而丢失数据。",
+      "action": "创建备份",
+      "dismiss": "忽略"
+    },
     "title": "面板",
     "filter-transactions": "筛选交易",
     "hello-day": "您好，",
@@ -1341,6 +1351,29 @@
   "BACKUP": {
     "no_file_selected": "未选择文件",
     "no_directory_selected": "未选择目录",
+    "AUTO": {
+      "title": "自动备份",
+      "descr": "将您的数据副本保存到您选择的文件夹中。",
+      "enable": "启用自动备份",
+      "enable_descr": "在您打开或离开应用时检查",
+      "frequency": "频率",
+      "weekly": "每周",
+      "monthly": "每月",
+      "settings": "设置",
+      "folder": "备份文件夹",
+      "no_folder": "未选择文件夹",
+      "keep": "保留的备份数量",
+      "keep_descr": "最旧的备份将被删除",
+      "status": "状态",
+      "last_backup": "上次备份",
+      "never": "从未",
+      "last_failed": "上次备份失败：{{error}}",
+      "backup_now": "立即备份",
+      "success": "备份已保存",
+      "active": "已启用",
+      "inactive": "未启用",
+      "rename_warning": "此文件夹中名为“monekin_autobackup_…”的文件由应用管理，请勿重命名。"
+    },
     "EXPORT": {
       "title": "导出您的数据",
       "title.short": "导出",
@@ -1365,14 +1398,14 @@
       "title": "导入您的数据",
       "title.short": "导入",
       "restore-backup": "恢复备份",
-      "restore-backup-descr": "导入一个从 Monekin 保存的数据库。此操作将用新数据覆盖当前应用数据",
+      "restore-backup-descr": "替换您当前的数据",
       "restore-backup-warn.description": "导入新数据库时，您将丟失应用中当前保存的所有数据。建议在继续之前进行备份。请勿在此上传任何来源不明的文件，仅上传您之前从 Monekin 下载的文件",
       "restore-backup-warn.title": "覆盖所有数据",
       "select-other-file": "选择其它文件",
       "tap-to-select-file": "点击选择文件",
       "MANUAL-IMPORT": {
         "title": "从 CSV 导入",
-        "descr": "从其他应用或任意 .csv 文件导入您的交易",
+        "descr": "来自其他应用或 .csv 文件",
         "defaultAccount": "默认账户",
         "defaultCategory": "默认类别",
         "defaultTags": "默认标签",
@@ -1626,7 +1659,7 @@
         "confirm-descr": "确定要继续吗？所有数据都将被永久删除且无法恢复。",
         "final-confirm-title": "最后一步 ⚠️⚠️",
         "success": "您的数据已删除",
-        "descr": "将应用重置为全新安装状态：删除您的账户、交易、预算、目标、债务、分类和个人资料，并带您返回引导页。适合用来清除示例数据。",
+        "descr": "恢复到初始状态",
         "final-confirm-descr": "您的账户、交易、预算、目标、债务、分类、货币和个人资料将被永久删除，应用将恢复到初始状态，且无法恢复。是否同意？",
         "reset-appearance": "同时重置语言和外观"
       }
@@ -1684,7 +1717,9 @@
       "other": "有 {{n}} 笔交易今天到期，等待您确认"
     },
     "inactivity_title": "该记录交易了",
-    "inactivity_body": "您已有 {{days}} 天没有添加交易"
+    "inactivity_body": "您已有 {{days}} 天没有添加交易",
+    "auto_backup_failed_title": "自动备份失败",
+    "auto_backup_failed_body": "打开 Monekin 并检查备份文件夹"
   },
   "HOME_WIDGETS": {
     "quick_add": "新交易",

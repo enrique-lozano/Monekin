@@ -10,6 +10,7 @@ import 'package:monekin/app/layout/page_switcher.dart';
 import 'package:monekin/app/layout/widgets/app_navigation_sidebar.dart';
 import 'package:monekin/app/layout/window_bar.dart';
 import 'package:monekin/app/onboarding/intro.page.dart';
+import 'package:monekin/core/database/backup/auto_backup_service.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
 import 'package:monekin/core/database/services/user-setting/app_lock_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
@@ -48,6 +49,8 @@ void main() async {
 
   PendingRemindersService.instance.start();
   InactivityReminderService.instance.start();
+
+  AutoBackupService.instance.start();
 
   // Set plural resolver for Turkish
   LocaleSettings.setPluralResolver(

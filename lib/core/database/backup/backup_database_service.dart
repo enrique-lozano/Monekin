@@ -5,8 +5,10 @@ import 'package:csv/csv.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:monekin/core/database/app_db.dart';
+import 'package:monekin/core/database/backup/auto_backup_service.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
 import 'package:monekin/core/database/services/taxonomy/taxonomy_service.dart';
+import 'package:monekin/core/database/services/transaction/transaction_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/account/account.dart';
 import 'package:monekin/core/models/transaction/transaction.dart';
@@ -46,6 +48,27 @@ class BackupDatabaseService {
 
   Future<Uint8List> getDbFileInBytes() async =>
       File(await db.databasePath).readAsBytes();
+
+  /// Saves when the last backup of the database was made and how many
+  /// transactions it had, to know later how many changes are not backed up.
+  /// Should be called every time a `.db` backup is completed.
+  Future<void> recordBackupDone({DateTime? date}) async {
+    final appData = AppDataService.instance;
+
+    final transactionCount = await TransactionService.instance
+        .countTransactions(convertToPreferredCurrency: false)
+        .first;
+
+    await appData.setItem(
+      AppDataKey.lastExportDate,
+      (date ?? DateTime.now()).toIso8601String(),
+    );
+    await appData.setItem(
+      AppDataKey.lastBackupTransactionCount,
+      transactionCount.toString(),
+    );
+    await appData.setItem(AppDataKey.backupReminderSnoozedUntil, null);
+  }
 
   String createCsvFromTransactions(
     List<MoneyTransaction> data, {
@@ -209,6 +232,7 @@ class BackupDatabaseService {
     // The cached settings and app data still belong to the replaced database
     await UserSettingService.instance.initializeGlobalStateMap();
     await AppDataService.instance.initializeGlobalStateMap();
+    await AutoBackupService.instance.resetAfterRestore();
     appStateKey.currentState?.refreshAppState();
 
     return true;

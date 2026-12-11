@@ -215,6 +215,16 @@
       "account-descr": "Konten enthalten dein Geld, z. B. ein Bankkonto oder deine Geldbörse. Du brauchst eines, um Transaktionen hinzuzufügen.",
       "account-action": "Konto erstellen"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 Änderung ohne Sicherung",
+        "other": "{{n}} Änderungen ohne Sicherung"
+      },
+      "title-never": "Du hast noch keine Sicherung",
+      "descr": "Verliere deine Daten nicht, falls deinem Gerät etwas passiert.",
+      "action": "Sicherung erstellen",
+      "dismiss": "Verwerfen"
+    },
     "filter-transactions": "Transaktionen filtern",
     "hello-day": "Guten Morgen,",
     "hello-night": "Gute Nacht,",
@@ -1349,6 +1359,29 @@
   "BACKUP": {
     "no_file_selected": "Keine Datei ausgewählt",
     "no_directory_selected": "Kein Verzeichnis ausgewählt",
+    "AUTO": {
+      "title": "Automatische Sicherungen",
+      "descr": "Speichert eine Kopie deiner Daten im Ordner deiner Wahl.",
+      "enable": "Automatisch sichern",
+      "enable_descr": "Wird beim Öffnen oder Verlassen der App geprüft",
+      "frequency": "Häufigkeit",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "settings": "Einstellungen",
+      "folder": "Sicherungsordner",
+      "no_folder": "Kein Ordner ausgewählt",
+      "keep": "Aufzubewahrende Sicherungen",
+      "keep_descr": "Die ältesten werden gelöscht",
+      "status": "Status",
+      "last_backup": "Letzte Sicherung",
+      "never": "Nie",
+      "last_failed": "Die letzte Sicherung ist fehlgeschlagen: {{error}}",
+      "backup_now": "Jetzt sichern",
+      "success": "Sicherung gespeichert",
+      "active": "Aktiv",
+      "inactive": "Nicht aktiv",
+      "rename_warning": "Dateien namens \"monekin_autobackup_…\" in diesem Ordner werden von der App verwaltet. Benenne sie nicht um."
+    },
     "EXPORT": {
       "title": "Daten exportieren",
       "title.short": "Export",
@@ -1373,14 +1406,14 @@
       "title": "Daten importieren",
       "title.short": "Import",
       "restore-backup": "Sicherung wiederherstellen",
-      "restore-backup-descr": "Importiere eine zuvor gespeicherte Datenbank von Monekin. Diese Aktion ersetzt alle aktuellen Anwendungsdaten durch die neuen Daten",
+      "restore-backup-descr": "Ersetzt deine aktuellen Daten",
       "restore-backup-warn.description": "Beim Importieren einer neuen Datenbank gehen alle derzeit in der App gespeicherten Daten verloren. Es wird empfohlen, eine Sicherungskopie zu erstellen, bevor Du fortfährst. Lade hier keine Dateien hoch, deren Herkunft Du nicht kennst. Lade nur Dateien hoch, die Du zuvor von Monekin heruntergeladen hast.",
       "restore-backup-warn.title": "Alle Daten überschreiben",
       "select-other-file": "Andere Datei auswählen",
       "tap-to-select-file": "Tippe, um eine Datei auszuwählen",
       "MANUAL-IMPORT": {
         "title": "Aus CSV importieren",
-        "descr": "Hole deine Transaktionen aus einer anderen App oder aus einer beliebigen .csv-Datei",
+        "descr": "Aus einer anderen App oder einer .csv",
         "defaultAccount": "Standardkonto",
         "defaultCategory": "Standardkategorie",
         "defaultTags": "Standardtags",
@@ -1634,7 +1667,7 @@
         "confirm-descr": "Möchtest du wirklich fortfahren? Alle deine Daten werden unwiderruflich gelöscht.",
         "final-confirm-title": "Ein letzter Schritt ⚠️⚠️",
         "success": "Deine Daten wurden gelöscht",
-        "descr": "Setzt die App auf den Zustand einer Neuinstallation zurück: Sie entfernt deine Konten, Transaktionen, Budgets, Ziele, Schulden, Kategorien und dein Profil und führt dich zurück zum Onboarding. Nützlich, um die Beispieldaten loszuwerden.",
+        "descr": "Zurück zum Ausgangszustand",
         "final-confirm-descr": "Deine Konten, Transaktionen, Budgets, Ziele, Schulden, Kategorien, Währungen und dein Profil werden dauerhaft gelöscht und die App kehrt in ihren Ausgangszustand zurück. Das kann nicht rückgängig gemacht werden. Bist du einverstanden?",
         "reset-appearance": "Sprache und Darstellung ebenfalls zurücksetzen"
       }
@@ -1692,7 +1725,9 @@
       "other": "{{n}} Transaktionen sind heute fällig und warten auf deine Bestätigung"
     },
     "inactivity_title": "Zeit, deine Transaktionen zu erfassen",
-    "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt"
+    "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt",
+    "auto_backup_failed_title": "Automatische Sicherung fehlgeschlagen",
+    "auto_backup_failed_body": "Öffne Monekin und prüfe den Sicherungsordner"
   },
   "HOME_WIDGETS": {
     "quick_add": "Neue Transaktion",

@@ -214,6 +214,16 @@
       "account-descr": "I conti contengono il tuo denaro, come un conto bancario o il tuo portafoglio. Te ne serve uno per aggiungere transazioni.",
       "account-action": "Crea conto"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 modifica senza backup",
+        "other": "{{n}} modifiche senza backup"
+      },
+      "title-never": "Non hai ancora nessun backup",
+      "descr": "Non perdere i tuoi dati se succede qualcosa al tuo dispositivo.",
+      "action": "Crea un backup",
+      "dismiss": "Ignora"
+    },
     "title": "Dashboard",
     "filter-transactions": "Filtra transazioni",
     "hello-day": "Buongiorno,",
@@ -1349,6 +1359,29 @@
   "BACKUP": {
     "no_file_selected": "Nessun file selezionato",
     "no_directory_selected": "Nessuna directory selezionata",
+    "AUTO": {
+      "title": "Backup automatici",
+      "descr": "Salva una copia dei tuoi dati nella cartella che scegli.",
+      "enable": "Esegui il backup automaticamente",
+      "enable_descr": "Controllato quando apri o chiudi l'app",
+      "frequency": "Frequenza",
+      "weekly": "Settimanale",
+      "monthly": "Mensile",
+      "settings": "Impostazioni",
+      "folder": "Cartella dei backup",
+      "no_folder": "Nessuna cartella selezionata",
+      "keep": "Backup da conservare",
+      "keep_descr": "I più vecchi vengono eliminati",
+      "status": "Stato",
+      "last_backup": "Ultimo backup",
+      "never": "Mai",
+      "last_failed": "L'ultimo backup non è riuscito: {{error}}",
+      "backup_now": "Esegui backup ora",
+      "success": "Backup salvato",
+      "active": "Attivi",
+      "inactive": "Non attivi",
+      "rename_warning": "I file \"monekin_autobackup_…\" in questa cartella sono gestiti dall'app. Non rinominarli."
+    },
     "EXPORT": {
       "title": "Esporta i tuoi dati",
       "title.short": "Esporta",
@@ -1373,14 +1406,14 @@
       "title": "Importa i tuoi dati",
       "title.short": "Importa",
       "restore-backup": "Ripristina backup",
-      "restore-backup-descr": "Importa un database precedentemente salvato da Monekin. Questa azione sostituirà tutti i dati attuali dell'applicazione con i nuovi dati",
+      "restore-backup-descr": "Sostituisce i tuoi dati attuali",
       "restore-backup-warn.description": "Importando un nuovo database, perderai tutti i dati attualmente salvati nell'app. Si consiglia di effettuare un backup prima di continuare. Non caricare qui alcun file la cui origine non conosci, carica solo file che hai precedentemente scaricato da Monekin",
       "restore-backup-warn.title": "Sovrascrivi tutti i dati",
       "select-other-file": "Seleziona un altro file",
       "tap-to-select-file": "Tocca per selezionare un file",
       "MANUAL-IMPORT": {
         "title": "Importa da CSV",
-        "descr": "Porta le tue transazioni da un'altra app o da qualsiasi file .csv",
+        "descr": "Da un'altra app o un .csv",
         "defaultAccount": "Conto predefinito",
         "defaultCategory": "Categoria predefinita",
         "defaultTags": "Tag predefiniti",
@@ -1634,7 +1667,7 @@
         "confirm-descr": "Vuoi davvero continuare? Tutti i tuoi dati verranno eliminati definitivamente e non potranno essere recuperati.",
         "final-confirm-title": "Un ultimo passo ⚠️⚠️",
         "success": "I tuoi dati sono stati eliminati",
-        "descr": "Riporta l'app allo stato di una nuova installazione: rimuove i tuoi conti, transazioni, budget, obiettivi, debiti, categorie e il tuo profilo, e ti riporta all'introduzione. Utile per eliminare i dati di esempio.",
+        "descr": "Torna allo stato iniziale",
         "final-confirm-descr": "I tuoi conti, transazioni, budget, obiettivi, debiti, categorie, valute e il tuo profilo verranno eliminati definitivamente e l'app tornerà al suo stato iniziale. Non sarà possibile recuperarli. Sei d'accordo?",
         "reset-appearance": "Reimposta anche lingua e aspetto"
       }
@@ -1692,7 +1725,9 @@
       "other": "{{n}} transazioni scadono oggi e sono in attesa della tua conferma"
     },
     "inactivity_title": "È ora di registrare le tue transazioni",
-    "inactivity_body": "Non aggiungi transazioni da {{days}} giorni"
+    "inactivity_body": "Non aggiungi transazioni da {{days}} giorni",
+    "auto_backup_failed_title": "Backup automatico non riuscito",
+    "auto_backup_failed_body": "Apri Monekin e controlla la cartella dei backup"
   },
   "HOME_WIDGETS": {
     "quick_add": "Nuova transazione",

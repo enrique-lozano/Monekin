@@ -214,6 +214,16 @@
       "account-descr": "A számlák tartalmazzák a pénzedet, például egy bankszámlát vagy a pénztárcádat. Tranzakciók hozzáadásához szükséged van egyre.",
       "account-action": "Számla létrehozása"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 módosítás mentés nélkül",
+        "other": "{{n}} módosítás mentés nélkül"
+      },
+      "title-never": "Még nincs mentésed",
+      "descr": "Ne veszítsd el az adataidat, ha valami történik az eszközöddel.",
+      "action": "Mentés készítése",
+      "dismiss": "Elvetés"
+    },
     "title": "Kezdőlap",
     "filter-transactions": "Tranzakciók szűrése",
     "hello-day": "Jó reggelt,",
@@ -1342,6 +1352,29 @@
   "BACKUP": {
     "no_file_selected": "Nincs kiválasztva fájl",
     "no_directory_selected": "Nincs kiválasztott könyvtár",
+    "AUTO": {
+      "title": "Automatikus mentések",
+      "descr": "Az adataid másolatát az általad választott mappába menti.",
+      "enable": "Automatikus mentés",
+      "enable_descr": "Az alkalmazás megnyitásakor vagy elhagyásakor ellenőrzi",
+      "frequency": "Gyakoriság",
+      "weekly": "Heti",
+      "monthly": "Havi",
+      "settings": "Beállítások",
+      "folder": "Mentések mappája",
+      "no_folder": "Nincs mappa kiválasztva",
+      "keep": "Megtartandó mentések",
+      "keep_descr": "A legrégebbiek törlődnek",
+      "status": "Állapot",
+      "last_backup": "Utolsó mentés",
+      "never": "Soha",
+      "last_failed": "Az utolsó mentés sikertelen volt: {{error}}",
+      "backup_now": "Mentés most",
+      "success": "Mentés kész",
+      "active": "Aktív",
+      "inactive": "Inaktív",
+      "rename_warning": "A mappában lévő \"monekin_autobackup_…\" nevű fájlokat az alkalmazás kezeli. Ne nevezd át őket."
+    },
     "EXPORT": {
       "title": "Adatok exportálása",
       "title.short": "Exportálás",
@@ -1366,14 +1399,14 @@
       "title": "Adatok importálása",
       "title.short": "Importálás",
       "restore-backup": "Mentés visszaállítása",
-      "restore-backup-descr": "Importáljon egy korábban mentett adatbázist a Monekinből. Ez a művelet minden jelenlegi alkalmazásadatot lecseréli az új adatokra.",
+      "restore-backup-descr": "Lecseréli a jelenlegi adataidat",
       "restore-backup-warn.description": "Új adatbázis importálásakor az alkalmazásban jelenleg mentett összes adat elveszik. A folytatás előtt ajánlatos biztonsági másolatot készíteni. Ne töltsön fel ide olyan fájlt, amelynek eredetét nem ismeri, csak azokat a fájlokat töltse fel, amelyeket korábban letöltött a Monekin oldaláról.",
       "restore-backup-warn.title": "Az összes adat felülírása",
       "select-other-file": "Másik fájl kiválasztása",
       "tap-to-select-file": "Koppintson a fájl kiválasztásához",
       "MANUAL-IMPORT": {
         "title": "Importálás CSV-ből",
-        "descr": "Hozza át a tranzakcióit egy másik alkalmazásból vagy bármely .csv fájlból",
+        "descr": "Másik alkalmazásból vagy .csv fájlból",
         "defaultAccount": "Alapértelm. számla",
         "defaultCategory": "Alapértelm. kategória",
         "defaultTags": "Alapértelmezett címkék",
@@ -1627,7 +1660,7 @@
         "confirm-descr": "Biztosan folytatni szeretnéd? Minden adatod véglegesen törlődik, és nem állítható vissza.",
         "final-confirm-title": "Még egy utolsó lépés ⚠️⚠️",
         "success": "Az adataid törölve",
-        "descr": "Az alkalmazást új telepítés állapotába állítja vissza: törli a számláidat, tranzakcióidat, költségkereteidet, céljaidat, adósságaidat, kategóriáidat és a profilodat, és visszavisz a bemutatkozáshoz. Hasznos a mintaadatok eltávolításához.",
+        "descr": "Vissza a kezdeti állapotba",
         "final-confirm-descr": "A számláid, tranzakcióid, költségkereteid, céljaid, adósságaid, kategóriáid, pénznemeid és a profilod véglegesen törlődnek, az alkalmazás pedig visszaáll a kiindulási állapotba. Ez nem vonható vissza. Egyetértesz?",
         "reset-appearance": "A nyelv és a megjelenés visszaállítása is"
       }
@@ -1685,7 +1718,9 @@
       "other": "{{n}} tranzakció ma esedékes, és a jóváhagyásodra vár"
     },
     "inactivity_title": "Ideje rögzíteni a tranzakcióidat",
-    "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót"
+    "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót",
+    "auto_backup_failed_title": "Az automatikus mentés sikertelen",
+    "auto_backup_failed_body": "Nyisd meg a Monekint, és ellenőrizd a mentések mappáját"
   },
   "HOME_WIDGETS": {
     "quick_add": "Új tranzakció",

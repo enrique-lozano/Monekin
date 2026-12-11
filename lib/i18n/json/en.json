@@ -217,6 +217,16 @@
       "account-action": "Create account",
       "dismiss": "Not now"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 change without a backup",
+        "other": "{{n}} changes without a backup"
+      },
+      "title-never": "You don't have any backup yet",
+      "descr": "Don't lose your data if something happens to your device.",
+      "action": "Make a backup",
+      "dismiss": "Dismiss"
+    },
     "filter-transactions": "Filter transactions",
     "hello-day": "Good morning,",
     "hello-night": "Good night,",
@@ -1380,6 +1390,29 @@
   "BACKUP": {
     "no_file_selected": "No file selected",
     "no_directory_selected": "No directory selected",
+    "AUTO": {
+      "title": "Automatic backups",
+      "descr": "Saves a copy of your data in the folder you choose.",
+      "enable": "Back up automatically",
+      "enable_descr": "Checked when you open or leave the app",
+      "frequency": "Frequency",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "settings": "Settings",
+      "folder": "Backup folder",
+      "no_folder": "No folder selected",
+      "keep": "Backups to keep",
+      "keep_descr": "The oldest ones are deleted",
+      "status": "Status",
+      "last_backup": "Last backup",
+      "never": "Never",
+      "last_failed": "The last backup failed: {{error}}",
+      "backup_now": "Back up now",
+      "success": "Backup saved",
+      "active": "Active",
+      "inactive": "Not active",
+      "rename_warning": "Files named \"monekin_autobackup_…\" in this folder are managed by the app. Don't rename them."
+    },
     "EXPORT": {
       "title": "Export your data",
       "title.short": "Export",
@@ -1403,14 +1436,14 @@
       "title": "Import your data",
       "title.short": "Import",
       "restore-backup": "Restore Backup",
-      "restore-backup-descr": "Import a previously saved database from Monekin. This action will replace any current application data with the new data",
+      "restore-backup-descr": "Replaces your current data",
       "restore-backup-warn.description": "When importing a new database, you will lose all data currently saved in the app. It is recommended to make a backup before continuing. Do not upload here any file whose origin you do not know, upload only files that you have previously downloaded from Monekin",
       "restore-backup-warn.title": "Overwrite all data",
       "select-other-file": "Select other file",
       "tap-to-select-file": "Tap to select a file",
       "MANUAL-IMPORT": {
         "title": "Import from CSV",
-        "descr": "Bring your transactions from another app or from any .csv file",
+        "descr": "From another app or a .csv",
         "defaultAccount": "Default account",
         "defaultCategory": "Default Category",
         "defaultTags": "Default Tags",
@@ -1668,7 +1701,7 @@
       "DELETE-ALL": {
         "title": "Delete data",
         "action": "Delete my data",
-        "descr": "Resets the app to a fresh install: removes your accounts, transactions, budgets, goals, debts, categories and profile, and takes you back to the onboarding. Useful to leave the sample data.",
+        "descr": "Back to the initial state",
         "confirm-title": "Stop right there padawan ⚠️⚠️",
         "confirm-descr": "Are you sure you want to continue? All your data will be permanently deleted and cannot be recovered.",
         "final-confirm-title": "One last step ⚠️⚠️",
@@ -1730,7 +1763,9 @@
       "other": "{{n}} transactions are due today and waiting for your confirmation"
     },
     "inactivity_title": "Time to log your transactions",
-    "inactivity_body": "You haven't added any transactions in {{days}} days"
+    "inactivity_body": "You haven't added any transactions in {{days}} days",
+    "auto_backup_failed_title": "Automatic backup failed",
+    "auto_backup_failed_body": "Open Monekin and check the backup folder"
   },
   "HOME_WIDGETS": {
     "quick_add": "New transaction",
