@@ -252,14 +252,11 @@ class AutoBackupService {
   }
 
   /// The folder and the permission of the backups belong to the device, so
-  /// after restoring a database they are not valid and must be selected again
+  /// after restoring a database they are not valid and must be selected again.
+  /// The state maps must already be reloaded from the restored database.
   Future<void> resetAfterRestore() async {
     final settings = UserSettingService.instance;
     final appData = AppDataService.instance;
-
-    // The state of memory is the one of before replacing the database
-    await settings.initializeGlobalStateMap();
-    await appData.initializeGlobalStateMap();
 
     await settings.setItem(SettingKey.autoBackupEnabled, '0');
     await settings.setItem(SettingKey.autoBackupFolder, null);
