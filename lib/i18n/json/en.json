@@ -1391,9 +1391,9 @@
     "no_file_selected": "No file selected",
     "no_directory_selected": "No directory selected",
     "AUTO": {
-      "title": "Local backups",
+      "title": "Automatic backups",
       "descr": "Monekin saves a copy of your data in a folder of your choice. Old copies are deleted automatically.",
-      "enable": "Automatic backups",
+      "enable": "Back up automatically",
       "enable_descr": "Checked when you open or leave the app",
       "frequency": "Frequency",
       "weekly": "Weekly",

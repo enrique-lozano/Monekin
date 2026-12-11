@@ -1378,9 +1378,9 @@
     "no_file_selected": "Ningún archivo seleccionado",
     "no_directory_selected": "Ningún directorio seleccionado",
     "AUTO": {
-      "title": "Copias de seguridad locales",
+      "title": "Copias de seguridad automáticas",
       "descr": "Monekin guarda una copia de tus datos en la carpeta que elijas. Las copias antiguas se eliminan automáticamente.",
-      "enable": "Copias automáticas",
+      "enable": "Hacer copias automáticamente",
       "enable_descr": "Se comprueba al abrir o salir de la app",
       "frequency": "Frecuencia",
       "weekly": "Semanal",

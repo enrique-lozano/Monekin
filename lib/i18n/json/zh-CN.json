@@ -1352,9 +1352,9 @@
     "no_file_selected": "未选择文件",
     "no_directory_selected": "未选择目录",
     "AUTO": {
-      "title": "本地备份",
+      "title": "自动备份",
       "descr": "Monekin 会将您的数据副本保存到您选择的文件夹中。旧的副本会自动删除。",
-      "enable": "自动备份",
+      "enable": "启用自动备份",
       "enable_descr": "在您打开或离开应用时检查",
       "frequency": "频率",
       "weekly": "每周",

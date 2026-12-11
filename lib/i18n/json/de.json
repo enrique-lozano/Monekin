@@ -1360,9 +1360,9 @@
     "no_file_selected": "Keine Datei ausgewählt",
     "no_directory_selected": "Kein Verzeichnis ausgewählt",
     "AUTO": {
-      "title": "Lokale Sicherungen",
+      "title": "Automatische Sicherungen",
       "descr": "Monekin speichert eine Kopie deiner Daten in einem Ordner deiner Wahl. Alte Kopien werden automatisch gelöscht.",
-      "enable": "Automatische Sicherungen",
+      "enable": "Automatisch sichern",
       "enable_descr": "Wird beim Öffnen oder Verlassen der App geprüft",
       "frequency": "Häufigkeit",
       "weekly": "Wöchentlich",

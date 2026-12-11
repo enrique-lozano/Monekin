@@ -1360,9 +1360,9 @@
     "no_file_selected": "Nessun file selezionato",
     "no_directory_selected": "Nessuna directory selezionata",
     "AUTO": {
-      "title": "Backup locali",
+      "title": "Backup automatici",
       "descr": "Monekin salva una copia dei tuoi dati in una cartella a tua scelta. Le copie vecchie vengono eliminate automaticamente.",
-      "enable": "Backup automatici",
+      "enable": "Esegui il backup automaticamente",
       "enable_descr": "Controllato quando apri o chiudi l'app",
       "frequency": "Frequenza",
       "weekly": "Settimanale",

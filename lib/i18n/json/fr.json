@@ -1360,9 +1360,9 @@
     "no_file_selected": "Aucun fichier sélectionné",
     "no_directory_selected": "Aucun dossier sélectionné",
     "AUTO": {
-      "title": "Sauvegardes locales",
+      "title": "Sauvegardes automatiques",
       "descr": "Monekin enregistre une copie de vos données dans le dossier de votre choix. Les anciennes copies sont supprimées automatiquement.",
-      "enable": "Sauvegardes automatiques",
+      "enable": "Sauvegarder automatiquement",
       "enable_descr": "Vérifiée à l'ouverture ou à la sortie de l'application",
       "frequency": "Fréquence",
       "weekly": "Hebdomadaire",

@@ -1353,9 +1353,9 @@
     "no_file_selected": "Hiçbir dosya seçilmedi",
     "no_directory_selected": "Hiçbir dizin seçilmedi",
     "AUTO": {
-      "title": "Yerel yedeklemeler",
+      "title": "Otomatik yedekleme",
       "descr": "Monekin, verilerinizin bir kopyasını seçtiğiniz klasöre kaydeder. Eski kopyalar otomatik olarak silinir.",
-      "enable": "Otomatik yedekleme",
+      "enable": "Otomatik yedekle",
       "enable_descr": "Uygulamayı açtığınızda veya kapattığınızda kontrol edilir",
       "frequency": "Sıklık",
       "weekly": "Haftalık",

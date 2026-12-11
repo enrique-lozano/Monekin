@@ -1353,9 +1353,9 @@
     "no_file_selected": "Nincs kiválasztva fájl",
     "no_directory_selected": "Nincs kiválasztott könyvtár",
     "AUTO": {
-      "title": "Helyi mentések",
+      "title": "Automatikus mentések",
       "descr": "A Monekin egy általad választott mappába menti az adataid másolatát. A régi másolatok automatikusan törlődnek.",
-      "enable": "Automatikus mentések",
+      "enable": "Automatikus mentés",
       "enable_descr": "Az alkalmazás megnyitásakor vagy elhagyásakor ellenőrzi",
       "frequency": "Gyakoriság",
       "weekly": "Heti",
