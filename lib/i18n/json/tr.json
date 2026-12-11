@@ -214,6 +214,16 @@
       "account-descr": "Hesaplar, banka hesabı veya cüzdanınız gibi paranızı tutar. İşlem eklemek için bir hesaba ihtiyacınız var.",
       "account-action": "Hesap oluştur"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "Yedeksiz 1 değişiklik",
+        "other": "Yedeksiz {{n}} değişiklik"
+      },
+      "title-never": "Henüz hiç yedeğiniz yok",
+      "descr": "Cihazınıza bir şey olursa verilerinizi kaybetmemek için yedek alın.",
+      "action": "Yedek al",
+      "dismiss": "Kapat"
+    },
     "title": "Gösterge Paneli",
     "filter-transactions": "İşlemleri filtrele",
     "hello-day": "Günaydın,",
@@ -1342,6 +1352,29 @@
   "BACKUP": {
     "no_file_selected": "Hiçbir dosya seçilmedi",
     "no_directory_selected": "Hiçbir dizin seçilmedi",
+    "AUTO": {
+      "title": "Yerel yedeklemeler",
+      "descr": "Monekin, verilerinizin bir kopyasını seçtiğiniz klasöre kaydeder. Eski kopyalar otomatik olarak silinir.",
+      "enable": "Otomatik yedekleme",
+      "enable_descr": "Uygulamayı açtığınızda veya kapattığınızda kontrol edilir",
+      "frequency": "Sıklık",
+      "weekly": "Haftalık",
+      "monthly": "Aylık",
+      "settings": "Ayarlar",
+      "folder": "Yedekleme klasörü",
+      "no_folder": "Klasör seçilmedi",
+      "keep": "Saklanacak yedek sayısı",
+      "keep_descr": "En eskileri silinir",
+      "status": "Durum",
+      "last_backup": "Son yedekleme",
+      "never": "Hiçbir zaman",
+      "last_failed": "Son yedekleme başarısız oldu: {{error}}",
+      "backup_now": "Şimdi yedekle",
+      "success": "Yedek başarıyla kaydedildi",
+      "active": "Etkin",
+      "inactive": "Etkin değil",
+      "rename_warning": "Yedek dosyalarını yeniden adlandırmayın veya düzenlemeyin (adları \"monekin_autobackup_\" ile başlar). Bu klasörde bu adı taşıyan dosyalar otomatik olarak silinebilir."
+    },
     "EXPORT": {
       "title": "Verilerinizi dışa aktarın",
       "title.short": "Dışa Aktar",
@@ -1685,7 +1718,9 @@
       "other": "{{n}} işlemin vadesi bugün ve onayınızı bekliyor"
     },
     "inactivity_title": "İşlemlerinizi kaydetme zamanı",
-    "inactivity_body": "{{days}} gündür işlem eklemediniz"
+    "inactivity_body": "{{days}} gündür işlem eklemediniz",
+    "auto_backup_failed_title": "Otomatik yedekleme başarısız oldu",
+    "auto_backup_failed_body": "Monekin'i açın ve yedekleme klasörünü kontrol edin"
   },
   "HOME_WIDGETS": {
     "quick_add": "Yeni işlem",

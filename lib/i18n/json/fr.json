@@ -215,6 +215,16 @@
       "account-descr": "Les comptes contiennent votre argent, comme un compte bancaire ou votre portefeuille. Vous en avez besoin d'un pour ajouter des transactions.",
       "account-action": "Créer un compte"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 modification sans sauvegarde",
+        "other": "{{n}} modifications sans sauvegarde"
+      },
+      "title-never": "Vous n'avez pas encore de sauvegarde",
+      "descr": "Faites une sauvegarde pour ne pas perdre vos données s'il arrive quelque chose à votre appareil.",
+      "action": "Faire une sauvegarde",
+      "dismiss": "Ignorer"
+    },
     "filter-transactions": "Filtrer les transactions",
     "hello-day": "Bonjour,",
     "hello-night": "Bonsoir,",
@@ -1349,6 +1359,29 @@
   "BACKUP": {
     "no_file_selected": "Aucun fichier sélectionné",
     "no_directory_selected": "Aucun dossier sélectionné",
+    "AUTO": {
+      "title": "Sauvegardes locales",
+      "descr": "Monekin enregistre une copie de vos données dans le dossier de votre choix. Les anciennes copies sont supprimées automatiquement.",
+      "enable": "Sauvegardes automatiques",
+      "enable_descr": "Vérifiée à l'ouverture ou à la sortie de l'application",
+      "frequency": "Fréquence",
+      "weekly": "Hebdomadaire",
+      "monthly": "Mensuelle",
+      "settings": "Paramètres",
+      "folder": "Dossier de sauvegarde",
+      "no_folder": "Aucun dossier sélectionné",
+      "keep": "Sauvegardes à conserver",
+      "keep_descr": "Les plus anciennes sont supprimées",
+      "status": "État",
+      "last_backup": "Dernière sauvegarde",
+      "never": "Jamais",
+      "last_failed": "La dernière sauvegarde a échoué : {{error}}",
+      "backup_now": "Sauvegarder maintenant",
+      "success": "Sauvegarde enregistrée avec succès",
+      "active": "Actives",
+      "inactive": "Inactives",
+      "rename_warning": "Ne renommez pas et ne modifiez pas les fichiers de sauvegarde (leur nom commence par \"monekin_autobackup_\"). Les fichiers de ce dossier portant ce nom peuvent être supprimés automatiquement."
+    },
     "EXPORT": {
       "title": "Exporter vos données",
       "title.short": "Exporter",
@@ -1690,7 +1723,9 @@
       "other": "{{n}} transactions arrivent à échéance aujourd'hui et attendent votre confirmation"
     },
     "inactivity_title": "C'est le moment d'enregistrer vos transactions",
-    "inactivity_body": "Vous n'avez ajouté aucune transaction depuis {{days}} jours"
+    "inactivity_body": "Vous n'avez ajouté aucune transaction depuis {{days}} jours",
+    "auto_backup_failed_title": "Échec de la sauvegarde automatique",
+    "auto_backup_failed_body": "Ouvrez Monekin et vérifiez le dossier de sauvegarde"
   },
   "HOME_WIDGETS": {
     "quick_add": "Nouvelle transaction",

@@ -214,6 +214,16 @@
       "account-descr": "账户用于存放您的资金，例如银行账户或钱包。添加交易前需要先有一个账户。",
       "account-action": "创建账户"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "有 1 项更改未备份",
+        "other": "有 {{n}} 项更改未备份"
+      },
+      "title-never": "您还没有任何备份",
+      "descr": "请创建备份，以免设备出现问题时丢失数据。",
+      "action": "创建备份",
+      "dismiss": "忽略"
+    },
     "title": "面板",
     "filter-transactions": "筛选交易",
     "hello-day": "您好，",
@@ -1341,6 +1351,29 @@
   "BACKUP": {
     "no_file_selected": "未选择文件",
     "no_directory_selected": "未选择目录",
+    "AUTO": {
+      "title": "本地备份",
+      "descr": "Monekin 会将您的数据副本保存到您选择的文件夹中。旧的副本会自动删除。",
+      "enable": "自动备份",
+      "enable_descr": "在您打开或离开应用时检查",
+      "frequency": "频率",
+      "weekly": "每周",
+      "monthly": "每月",
+      "settings": "设置",
+      "folder": "备份文件夹",
+      "no_folder": "未选择文件夹",
+      "keep": "保留的备份数量",
+      "keep_descr": "最旧的备份将被删除",
+      "status": "状态",
+      "last_backup": "上次备份",
+      "never": "从未",
+      "last_failed": "上次备份失败：{{error}}",
+      "backup_now": "立即备份",
+      "success": "备份已成功保存",
+      "active": "已启用",
+      "inactive": "未启用",
+      "rename_warning": "请勿重命名或编辑备份文件（文件名以“monekin_autobackup_”开头）。此文件夹中使用该名称的文件可能会被自动删除。"
+    },
     "EXPORT": {
       "title": "导出您的数据",
       "title.short": "导出",
@@ -1684,7 +1717,9 @@
       "other": "有 {{n}} 笔交易今天到期，等待您确认"
     },
     "inactivity_title": "该记录交易了",
-    "inactivity_body": "您已有 {{days}} 天没有添加交易"
+    "inactivity_body": "您已有 {{days}} 天没有添加交易",
+    "auto_backup_failed_title": "自动备份失败",
+    "auto_backup_failed_body": "打开 Monekin 并检查备份文件夹"
   },
   "HOME_WIDGETS": {
     "quick_add": "新交易",

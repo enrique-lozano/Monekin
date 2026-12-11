@@ -214,6 +214,16 @@
       "account-descr": "A számlák tartalmazzák a pénzedet, például egy bankszámlát vagy a pénztárcádat. Tranzakciók hozzáadásához szükséged van egyre.",
       "account-action": "Számla létrehozása"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 módosítás mentés nélkül",
+        "other": "{{n}} módosítás mentés nélkül"
+      },
+      "title-never": "Még nincs mentésed",
+      "descr": "Készíts mentést, hogy ne veszítsd el az adataidat, ha valami történik az eszközöddel.",
+      "action": "Mentés készítése",
+      "dismiss": "Elvetés"
+    },
     "title": "Kezdőlap",
     "filter-transactions": "Tranzakciók szűrése",
     "hello-day": "Jó reggelt,",
@@ -1342,6 +1352,29 @@
   "BACKUP": {
     "no_file_selected": "Nincs kiválasztva fájl",
     "no_directory_selected": "Nincs kiválasztott könyvtár",
+    "AUTO": {
+      "title": "Helyi mentések",
+      "descr": "A Monekin egy általad választott mappába menti az adataid másolatát. A régi másolatok automatikusan törlődnek.",
+      "enable": "Automatikus mentések",
+      "enable_descr": "Az alkalmazás megnyitásakor vagy elhagyásakor ellenőrzi",
+      "frequency": "Gyakoriság",
+      "weekly": "Heti",
+      "monthly": "Havi",
+      "settings": "Beállítások",
+      "folder": "Mentések mappája",
+      "no_folder": "Nincs mappa kiválasztva",
+      "keep": "Megtartandó mentések",
+      "keep_descr": "A legrégebbiek törlődnek",
+      "status": "Állapot",
+      "last_backup": "Utolsó mentés",
+      "never": "Soha",
+      "last_failed": "Az utolsó mentés sikertelen volt: {{error}}",
+      "backup_now": "Mentés most",
+      "success": "A mentés sikeresen elmentve",
+      "active": "Aktív",
+      "inactive": "Inaktív",
+      "rename_warning": "Ne nevezd át és ne szerkeszd a mentési fájlokat (a nevük „monekin_autobackup_” előtaggal kezdődik). Az ilyen nevű fájlok ebben a mappában automatikusan törölhetők."
+    },
     "EXPORT": {
       "title": "Adatok exportálása",
       "title.short": "Exportálás",
@@ -1685,7 +1718,9 @@
       "other": "{{n}} tranzakció ma esedékes, és a jóváhagyásodra vár"
     },
     "inactivity_title": "Ideje rögzíteni a tranzakcióidat",
-    "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót"
+    "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót",
+    "auto_backup_failed_title": "Az automatikus mentés sikertelen",
+    "auto_backup_failed_body": "Nyisd meg a Monekint, és ellenőrizd a mentések mappáját"
   },
   "HOME_WIDGETS": {
     "quick_add": "Új tranzakció",

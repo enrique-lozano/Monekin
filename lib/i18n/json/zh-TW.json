@@ -216,6 +216,16 @@
       "account-descr": "帳戶用於存放您的資金，例如銀行帳戶或錢包。新增交易前需要先有一個帳戶。",
       "account-action": "建立帳戶"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "有 1 項變更未備份",
+        "other": "有 {{n}} 項變更未備份"
+      },
+      "title-never": "您還沒有任何備份",
+      "descr": "請建立備份，以免裝置發生問題時遺失資料。",
+      "action": "建立備份",
+      "dismiss": "忽略"
+    },
     "title": "儀表板",
     "filter-transactions": "篩選交易",
     "hello-day": "早安，",
@@ -1375,6 +1385,29 @@
   "BACKUP": {
     "no_file_selected": "未選擇文件",
     "no_directory_selected": "未選擇目錄",
+    "AUTO": {
+      "title": "本機備份",
+      "descr": "Monekin 會將您的資料副本儲存到您選擇的資料夾中。舊的副本會自動刪除。",
+      "enable": "自動備份",
+      "enable_descr": "在您開啟或離開應用程式時檢查",
+      "frequency": "頻率",
+      "weekly": "每週",
+      "monthly": "每月",
+      "settings": "設定",
+      "folder": "備份資料夾",
+      "no_folder": "未選擇資料夾",
+      "keep": "保留的備份數量",
+      "keep_descr": "最舊的備份將被刪除",
+      "status": "狀態",
+      "last_backup": "上次備份",
+      "never": "從未",
+      "last_failed": "上次備份失敗：{{error}}",
+      "backup_now": "立即備份",
+      "success": "備份已成功儲存",
+      "active": "已啟用",
+      "inactive": "未啟用",
+      "rename_warning": "請勿重新命名或編輯備份檔案（檔名以「monekin_autobackup_」開頭）。此資料夾中使用該名稱的檔案可能會被自動刪除。"
+    },
     "EXPORT": {
       "title": "匯出您的資料",
       "title.short": "匯出",
@@ -1716,7 +1749,9 @@
       "other": "有 {{n}} 筆交易今天到期，等待您確認"
     },
     "inactivity_title": "該記錄交易了",
-    "inactivity_body": "您已有 {{days}} 天沒有新增交易"
+    "inactivity_body": "您已有 {{days}} 天沒有新增交易",
+    "auto_backup_failed_title": "自動備份失敗",
+    "auto_backup_failed_body": "開啟 Monekin 並檢查備份資料夾"
   },
   "HOME_WIDGETS": {
     "quick_add": "新交易",

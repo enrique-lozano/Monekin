@@ -215,6 +215,16 @@
       "account-descr": "Konten enthalten dein Geld, z. B. ein Bankkonto oder deine Geldbörse. Du brauchst eines, um Transaktionen hinzuzufügen.",
       "account-action": "Konto erstellen"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 Änderung ohne Sicherung",
+        "other": "{{n}} Änderungen ohne Sicherung"
+      },
+      "title-never": "Du hast noch keine Sicherung",
+      "descr": "Erstelle eine Sicherung, damit du deine Daten nicht verlierst, falls deinem Gerät etwas passiert.",
+      "action": "Sicherung erstellen",
+      "dismiss": "Verwerfen"
+    },
     "filter-transactions": "Transaktionen filtern",
     "hello-day": "Guten Morgen,",
     "hello-night": "Gute Nacht,",
@@ -1349,6 +1359,29 @@
   "BACKUP": {
     "no_file_selected": "Keine Datei ausgewählt",
     "no_directory_selected": "Kein Verzeichnis ausgewählt",
+    "AUTO": {
+      "title": "Lokale Sicherungen",
+      "descr": "Monekin speichert eine Kopie deiner Daten in einem Ordner deiner Wahl. Alte Kopien werden automatisch gelöscht.",
+      "enable": "Automatische Sicherungen",
+      "enable_descr": "Wird beim Öffnen oder Verlassen der App geprüft",
+      "frequency": "Häufigkeit",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "settings": "Einstellungen",
+      "folder": "Sicherungsordner",
+      "no_folder": "Kein Ordner ausgewählt",
+      "keep": "Aufzubewahrende Sicherungen",
+      "keep_descr": "Die ältesten werden gelöscht",
+      "status": "Status",
+      "last_backup": "Letzte Sicherung",
+      "never": "Nie",
+      "last_failed": "Die letzte Sicherung ist fehlgeschlagen: {{error}}",
+      "backup_now": "Jetzt sichern",
+      "success": "Sicherung erfolgreich gespeichert",
+      "active": "Aktiv",
+      "inactive": "Nicht aktiv",
+      "rename_warning": "Benenne die Sicherungsdateien (ihre Namen beginnen mit \"monekin_autobackup_\") nicht um und bearbeite sie nicht. Dateien in diesem Ordner mit diesem Namen können automatisch gelöscht werden."
+    },
     "EXPORT": {
       "title": "Daten exportieren",
       "title.short": "Export",
@@ -1692,7 +1725,9 @@
       "other": "{{n}} Transaktionen sind heute fällig und warten auf deine Bestätigung"
     },
     "inactivity_title": "Zeit, deine Transaktionen zu erfassen",
-    "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt"
+    "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt",
+    "auto_backup_failed_title": "Automatische Sicherung fehlgeschlagen",
+    "auto_backup_failed_body": "Öffne Monekin und prüfe den Sicherungsordner"
   },
   "HOME_WIDGETS": {
     "quick_add": "Neue Transaktion",

@@ -214,6 +214,16 @@
       "account-descr": "I conti contengono il tuo denaro, come un conto bancario o il tuo portafoglio. Te ne serve uno per aggiungere transazioni.",
       "account-action": "Crea conto"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 modifica senza backup",
+        "other": "{{n}} modifiche senza backup"
+      },
+      "title-never": "Non hai ancora nessun backup",
+      "descr": "Fai un backup per non perdere i tuoi dati se succede qualcosa al tuo dispositivo.",
+      "action": "Crea un backup",
+      "dismiss": "Ignora"
+    },
     "title": "Dashboard",
     "filter-transactions": "Filtra transazioni",
     "hello-day": "Buongiorno,",
@@ -1349,6 +1359,29 @@
   "BACKUP": {
     "no_file_selected": "Nessun file selezionato",
     "no_directory_selected": "Nessuna directory selezionata",
+    "AUTO": {
+      "title": "Backup locali",
+      "descr": "Monekin salva una copia dei tuoi dati in una cartella a tua scelta. Le copie vecchie vengono eliminate automaticamente.",
+      "enable": "Backup automatici",
+      "enable_descr": "Controllato quando apri o chiudi l'app",
+      "frequency": "Frequenza",
+      "weekly": "Settimanale",
+      "monthly": "Mensile",
+      "settings": "Impostazioni",
+      "folder": "Cartella dei backup",
+      "no_folder": "Nessuna cartella selezionata",
+      "keep": "Backup da conservare",
+      "keep_descr": "I più vecchi vengono eliminati",
+      "status": "Stato",
+      "last_backup": "Ultimo backup",
+      "never": "Mai",
+      "last_failed": "L'ultimo backup non è riuscito: {{error}}",
+      "backup_now": "Esegui backup ora",
+      "success": "Backup salvato correttamente",
+      "active": "Attivi",
+      "inactive": "Non attivi",
+      "rename_warning": "Non rinominare né modificare i file di backup (i loro nomi iniziano con \"monekin_autobackup_\"). I file in questa cartella con quel nome possono essere eliminati automaticamente."
+    },
     "EXPORT": {
       "title": "Esporta i tuoi dati",
       "title.short": "Esporta",
@@ -1692,7 +1725,9 @@
       "other": "{{n}} transazioni scadono oggi e sono in attesa della tua conferma"
     },
     "inactivity_title": "È ora di registrare le tue transazioni",
-    "inactivity_body": "Non aggiungi transazioni da {{days}} giorni"
+    "inactivity_body": "Non aggiungi transazioni da {{days}} giorni",
+    "auto_backup_failed_title": "Backup automatico non riuscito",
+    "auto_backup_failed_body": "Apri Monekin e controlla la cartella dei backup"
   },
   "HOME_WIDGETS": {
     "quick_add": "Nuova transazione",
