@@ -85,11 +85,19 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk out/Monekin.apk
           cp build/app/outputs/bundle/release/app-release.aab out/Monekin.aab
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+      # archive: false uploads each file as-is, so it downloads without a .zip
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
         with:
-          name: android
-          path: out/
+          path: out/Monekin.apk
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/Monekin.aab
+          archive: false
           if-no-files-found: error
 
   windows:
@@ -141,11 +149,11 @@ jobs:
           "/O${{ github.workspace }}\out"
           windows\exe-builder.iss
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
         with:
-          name: windows
           path: out/Monekin.exe
+          archive: false
           if-no-files-found: error
 
   upload_to_draft_release:
@@ -156,7 +164,7 @@ jobs:
 
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: out
           merge-multiple: true
