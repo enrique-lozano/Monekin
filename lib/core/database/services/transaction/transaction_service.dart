@@ -176,6 +176,10 @@ class TransactionService {
   /// Matches the transactions that the user has not settled yet: the ones dated
   /// in the future, any recurrency rule (whose date is always its next payment)
   /// and anything explicitly marked as pending.
+  ///
+  /// Only the form forces future transactions to be pending. The date check
+  /// stays as a safety net for the ones that get another status (swipe actions,
+  /// bulk edit, CSV import).
   static Expression<bool> _isPendingToSettle(Transactions t, DateTime now) =>
       t.date.isBiggerThanValue(now) |
       t.intervalPeriod.isNotNull() |
