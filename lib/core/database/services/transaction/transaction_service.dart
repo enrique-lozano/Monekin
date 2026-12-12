@@ -23,15 +23,16 @@ class TransactionQueryStatResult {
   });
 }
 
-typedef TransactionQueryOrderBy = OrderBy Function(
-  Transactions transaction,
-  Accounts account,
-  Currencies accountCurrency,
-  Accounts receivingAccount,
-  Currencies receivingAccountCurrency,
-  Categories c,
-  Categories,
-);
+typedef TransactionQueryOrderBy =
+    OrderBy Function(
+      Transactions transaction,
+      Accounts account,
+      Currencies accountCurrency,
+      Accounts receivingAccount,
+      Currencies receivingAccountCurrency,
+      Categories c,
+      Categories,
+    );
 
 class TransactionService {
   final AppDB db;
@@ -397,15 +398,16 @@ class TransactionService {
   Stream<MoneyTransaction?> getTransactionById(String id) {
     return db
         .getTransactionsWithFullData(
-          predicate: (
-            transaction,
-            account,
-            accountCurrency,
-            receivingAccount,
-            receivingAccountCurrency,
-            c,
-            p6,
-          ) => transaction.id.equals(id),
+          predicate:
+              (
+                transaction,
+                account,
+                accountCurrency,
+                receivingAccount,
+                receivingAccountCurrency,
+                c,
+                p6,
+              ) => transaction.id.equals(id),
           limit: (t, a, accountCurrency, ra, receivingAccountCurrency, c, pc) =>
               Limit(1, 0),
         )
