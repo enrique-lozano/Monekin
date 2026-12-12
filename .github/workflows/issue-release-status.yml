@@ -1,0 +1,53 @@
+name: Issue release status
+
+on:
+  # `pull_request_target` so merged PRs from forks also get a token with write access.
+  # The PR code is never checked out.
+  pull_request_target:
+    types: [closed]
+    branches:
+      - develop
+  release:
+    types: [published]
+
+permissions:
+  issues: write
+
+env:
+  LABEL: 'status: pending release'
+
+jobs:
+  mark-pending-release:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.merged }}
+    steps:
+      - name: Close linked issues and mark them as pending release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BODY: ${{ github.event.pull_request.body }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          issues=$(printf '%s\n' "$BODY" | grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?):? +#[0-9]+' | grep -oE '[0-9]+$' | sort -u || true)
+          for n in $issues; do
+            state=$(gh api "repos/$GH_REPO/issues/$n" --jq 'select(.pull_request == null) | .state' 2>/dev/null || true)
+            [ "$state" = open ] || continue
+            gh issue edit "$n" --add-label "$LABEL"
+            gh issue close "$n" --reason completed --comment "Merged in #$PR. It will be available in the next release of the app."
+          done
+
+  announce-release:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'release' && !github.event.release.prerelease }}
+    steps:
+      - name: Notify the issues included in this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+          URL: ${{ github.event.release.html_url }}
+        run: |
+          for n in $(gh issue list --state closed --label "$LABEL" --limit 200 --json number --jq '.[].number'); do
+            gh issue comment "$n" --body "Released in [$TAG]($URL) 🎉"
+            gh issue edit "$n" --remove-label "$LABEL"
+          done
