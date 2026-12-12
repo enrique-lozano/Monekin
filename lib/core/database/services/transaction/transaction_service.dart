@@ -176,6 +176,10 @@ class TransactionService {
   /// Matches the transactions that the user has not settled yet: the ones dated
   /// in the future, any recurrency rule (whose date is always its next payment)
   /// and anything explicitly marked as pending.
+  ///
+  /// Only the form forces future transactions to be pending. The date check
+  /// stays as a safety net for the ones that get another status (swipe actions,
+  /// bulk edit, CSV import).
   static Expression<bool> _isPendingToSettle(Transactions t, DateTime now) =>
       t.date.isBiggerThanValue(now) |
       t.intervalPeriod.isNotNull() |
@@ -194,27 +198,35 @@ class TransactionService {
     TransactionQueryOrderBy? orderBy,
     int? limit,
   }) {
-    final now = DateTime.now();
+    // The current time is part of the query, so it is refreshed each time the
+    // transactions change. Otherwise, a transaction created after the stream
+    // started would be dated in its "future" and wrongly shown as unsettled.
+    return db
+        .tableUpdates(TableUpdateQuery.onTable(db.transactions))
+        .startWith(const <TableUpdate>{})
+        .switchMap((_) {
+          final now = DateTime.now();
 
-    return getTransactionsFromPredicate(
-      predicate: (filters ?? const TransactionFilterSet())
-          .toTransactionExpression(
-            extraFilters: (t, a, ac, ra, rac, c, pc) => [
-              settled
-                  ? _isPendingToSettle(t, now).not()
-                  : _isPendingToSettle(t, now),
-            ],
-          ),
-      orderBy:
-          orderBy ??
-          (p0, p1, p2, p3, p4, p5, p6) => OrderBy([
-            OrderingTerm(
-              expression: p0.date,
-              mode: settled ? OrderingMode.desc : OrderingMode.asc,
-            ),
-          ]),
-      limit: limit,
-    );
+          return getTransactionsFromPredicate(
+            predicate: (filters ?? const TransactionFilterSet())
+                .toTransactionExpression(
+                  extraFilters: (t, a, ac, ra, rac, c, pc) => [
+                    settled
+                        ? _isPendingToSettle(t, now).not()
+                        : _isPendingToSettle(t, now),
+                  ],
+                ),
+            orderBy:
+                orderBy ??
+                (p0, p1, p2, p3, p4, p5, p6) => OrderBy([
+                  OrderingTerm(
+                    expression: p0.date,
+                    mode: settled ? OrderingMode.desc : OrderingMode.asc,
+                  ),
+                ]),
+            limit: limit,
+          );
+        });
   }
 
   Stream<int> countTransactions({

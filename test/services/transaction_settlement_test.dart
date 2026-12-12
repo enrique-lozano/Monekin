@@ -130,6 +130,34 @@ void main() {
     expect(await settledIds(), ['old-expense']);
   });
 
+  test('a transaction created while the lists are open is settled', () async {
+    List<String>? settled;
+    List<String>? toSettle;
+
+    final subscriptions = [
+      service
+          .getTransactionsBySettlement(settled: true)
+          .listen((trs) => settled = trs.map((tr) => tr.id).toList()),
+      service
+          .getTransactionsBySettlement(settled: false)
+          .listen((trs) => toSettle = trs.map((tr) => tr.id).toList()),
+    ];
+
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(settled, isEmpty);
+
+    // Dated after the streams started, but already in the past when read
+    await insertTransaction('just-created', date: DateTime.now());
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(settled, ['just-created']);
+    expect(toSettle, isEmpty);
+
+    for (final subscription in subscriptions) {
+      await subscription.cancel();
+    }
+  });
+
   test('past transactions marked as pending are not settled', () async {
     await insertTransaction(
       'pending',
