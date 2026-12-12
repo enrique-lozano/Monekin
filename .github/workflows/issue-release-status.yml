@@ -33,7 +33,7 @@ jobs:
             state=$(gh api "repos/$GH_REPO/issues/$n" --jq 'select(.pull_request == null) | .state' 2>/dev/null || true)
             [ "$state" = open ] || continue
             gh issue edit "$n" --add-label "$LABEL"
-            gh issue close "$n" --reason completed --comment "Merged in #$PR. It will be available in the next release of the app."
+            gh issue close "$n" --reason completed --comment "✅ Done in #$PR! This will be included in the next version of Monekin. Thanks to everyone who reported or upvoted this, it really helps us prioritize 🙏"
           done
 
   announce-release:
@@ -48,6 +48,6 @@ jobs:
           URL: ${{ github.event.release.html_url }}
         run: |
           for n in $(gh issue list --state closed --label "$LABEL" --limit 200 --json number --jq '.[].number'); do
-            gh issue comment "$n" --body "Released in [$TAG]($URL) 🎉"
+            gh issue comment "$n" --body "🎉 Now available in [Monekin $TAG]($URL)! Updates can take a little while to reach Google Play and the Microsoft Store. Thanks for your patience and for helping make Monekin better 💚"
             gh issue edit "$n" --remove-label "$LABEL"
           done
