@@ -103,6 +103,10 @@ jobs:
         with:
           ref: ${{ inputs.branch }}
 
+      # flutter-action extracts the SDK with unzip, missing in the Git Bash of the runner
+      - name: Install unzip
+        run: choco install unzip --yes --no-progress
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
