@@ -23,16 +23,15 @@ class TransactionQueryStatResult {
   });
 }
 
-typedef TransactionQueryOrderBy =
-    OrderBy Function(
-      Transactions transaction,
-      Accounts account,
-      Currencies accountCurrency,
-      Accounts receivingAccount,
-      Currencies receivingAccountCurrency,
-      Categories c,
-      Categories,
-    );
+typedef TransactionQueryOrderBy = OrderBy Function(
+  Transactions transaction,
+  Accounts account,
+  Currencies accountCurrency,
+  Accounts receivingAccount,
+  Currencies receivingAccountCurrency,
+  Categories c,
+  Categories,
+);
 
 class TransactionService {
   final AppDB db;
@@ -194,27 +193,35 @@ class TransactionService {
     TransactionQueryOrderBy? orderBy,
     int? limit,
   }) {
-    final now = DateTime.now();
+    // The current time is part of the query, so it is refreshed each time the
+    // transactions change. Otherwise, a transaction created after the stream
+    // started would be dated in its "future" and wrongly shown as unsettled.
+    return db
+        .tableUpdates(TableUpdateQuery.onTable(db.transactions))
+        .startWith(const <TableUpdate>{})
+        .switchMap((_) {
+          final now = DateTime.now();
 
-    return getTransactionsFromPredicate(
-      predicate: (filters ?? const TransactionFilterSet())
-          .toTransactionExpression(
-            extraFilters: (t, a, ac, ra, rac, c, pc) => [
-              settled
-                  ? _isPendingToSettle(t, now).not()
-                  : _isPendingToSettle(t, now),
-            ],
-          ),
-      orderBy:
-          orderBy ??
-          (p0, p1, p2, p3, p4, p5, p6) => OrderBy([
-            OrderingTerm(
-              expression: p0.date,
-              mode: settled ? OrderingMode.desc : OrderingMode.asc,
-            ),
-          ]),
-      limit: limit,
-    );
+          return getTransactionsFromPredicate(
+            predicate: (filters ?? const TransactionFilterSet())
+                .toTransactionExpression(
+                  extraFilters: (t, a, ac, ra, rac, c, pc) => [
+                    settled
+                        ? _isPendingToSettle(t, now).not()
+                        : _isPendingToSettle(t, now),
+                  ],
+                ),
+            orderBy:
+                orderBy ??
+                (p0, p1, p2, p3, p4, p5, p6) => OrderBy([
+                  OrderingTerm(
+                    expression: p0.date,
+                    mode: settled ? OrderingMode.desc : OrderingMode.asc,
+                  ),
+                ]),
+            limit: limit,
+          );
+        });
   }
 
   Stream<int> countTransactions({
@@ -390,16 +397,15 @@ class TransactionService {
   Stream<MoneyTransaction?> getTransactionById(String id) {
     return db
         .getTransactionsWithFullData(
-          predicate:
-              (
-                transaction,
-                account,
-                accountCurrency,
-                receivingAccount,
-                receivingAccountCurrency,
-                c,
-                p6,
-              ) => transaction.id.equals(id),
+          predicate: (
+            transaction,
+            account,
+            accountCurrency,
+            receivingAccount,
+            receivingAccountCurrency,
+            c,
+            p6,
+          ) => transaction.id.equals(id),
           limit: (t, a, accountCurrency, ra, receivingAccountCurrency, c, pc) =>
               Limit(1, 0),
         )
