@@ -5,6 +5,8 @@ name: Build release assets
 # scripts/build_all.bat, but on GitHub runners).
 
 on:
+  push:
+    branches: [feature/build-release-assets-workflow] # TEMP: test trigger
   workflow_dispatch:
     inputs:
       branch:
