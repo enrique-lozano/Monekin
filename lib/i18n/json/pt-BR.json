@@ -1510,11 +1510,17 @@
     "DATA": {
       "display": "Dados",
       "display.descr": "Exporte e importe seus dados para não perder nada",
-      "delete-all": "Excluir meus dados",
-      "delete-all-header1": "Pare por aí, jovem padawan ⚠️⚠️",
-      "delete-all-message1": "Tem certeza de que deseja continuar? Todos os seus dados serão excluídos permanentemente e não poderão ser recuperados",
-      "delete-all-header2": "Um último passo ⚠️⚠️",
-      "delete-all-message2": "Ao excluir uma conta, você apagará todos os seus dados pessoais armazenados. Suas contas, transações, orçamentos e categorias serão excluídos e não poderão ser recuperados. Você concorda?"
+      "DELETE-ALL": {
+        "title": "Excluir dados",
+        "action": "Excluir meus dados",
+        "descr": "Volte ao estado inicial",
+        "confirm-title": "Pare por aí, jovem padawan ⚠️⚠️",
+        "confirm-descr": "Tem certeza de que deseja continuar? Todos os seus dados serão excluídos permanentemente e não poderão ser recuperados.",
+        "final-confirm-title": "Um último passo ⚠️⚠️",
+        "final-confirm-descr": "Suas contas, transações, orçamentos, metas, dívidas, categorias, moedas e perfil serão excluídos permanentemente e o app voltará ao estado inicial. Isso não poderá ser recuperado. Você concorda?",
+        "reset-appearance": "Redefinir também o idioma e a aparência",
+        "success": "Seus dados foram excluídos"
+      }
     },
     "ABOUT_US": {
       "display": "Informações do app",
