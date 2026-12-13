@@ -149,6 +149,33 @@ jobs:
           "/O${{ github.workspace }}\out"
           windows\exe-builder.iss
 
+      # Installs the app and checks that every file of the build output ended
+      # up in the install dir before publishing the installer (#615)
+      - name: Install app
+        run: |
+          $p = Start-Process out\Monekin.exe -Wait -PassThru `
+            -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=${{ runner.temp }}\Monekin"
+          if ($p.ExitCode -ne 0) { throw "Installer exited with code $($p.ExitCode)" }
+
+      - name: Check installed files
+        run: |
+          $buildDir = (Resolve-Path build\windows\x64\runner\Release).Path
+          $missing = Get-ChildItem $buildDir -Recurse -File |
+            Where-Object { $_.Extension -notin '.lib', '.exp', '.pdb' } |
+            ForEach-Object { $_.FullName.Substring($buildDir.Length + 1) } |
+            Where-Object { -not (Test-Path (Join-Path "${{ runner.temp }}\Monekin" $_)) }
+          if ($missing) {
+            $missing | ForEach-Object { Write-Host "::error::Missing from installer: $_" }
+            exit 1
+          }
+
+      - name: Launch app
+        run: |
+          $p = Start-Process "${{ runner.temp }}\Monekin\monekin.exe" -PassThru
+          Start-Sleep -Seconds 20
+          if ($p.HasExited) { throw "App exited on startup with code $($p.ExitCode)" }
+          Stop-Process -Id $p.Id -Force
+
       - name: Upload installer
         uses: actions/upload-artifact@v7
         with:
