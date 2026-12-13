@@ -8,6 +8,24 @@ enum AppDataKey {
   introSeen,
   lastExportDate,
   lastDashboardDatePeriod,
+  dashboardBalanceScope,
+  firstTransactionGuideDismissed,
+
+  /// Last app version whose "What's new" has been handled (shown or skipped)
+  lastVersionSeen,
+
+  /// ISO 8601 date of the last successful automatic backup
+  autoBackupLastDate,
+
+  /// Error of the last automatic backup attempt, `null` if it succeeded
+  autoBackupLastError,
+
+  /// Number of transactions when the last `.db` backup was made. Used to know
+  /// how many changes the user has done without a backup
+  lastBackupTransactionCount,
+
+  /// ISO 8601 date until which the backup reminder of the dashboard is hidden
+  backupReminderSnoozedUntil,
 }
 
 final Map<AppDataKey, String?> appStateData = {};
@@ -24,6 +42,18 @@ class AppDataService extends KeyValueService<AppDataKey, AppData, AppDataData> {
 
   static final AppDataService _instance = AppDataService._(AppDB.instance);
   static AppDataService get instance => _instance;
+
+  /// Resets the app state to a fresh install (the onboarding will be shown
+  /// again), keeping only the database version.
+  Future<void> resetAppData() async {
+    for (final key in AppDataKey.values) {
+      if (key == AppDataKey.dbVersion || key == AppDataKey.introSeen) continue;
+
+      await setItem(key, null);
+    }
+
+    await setItem(AppDataKey.introSeen, '0', updateGlobalState: true);
+  }
 
   Stream<String?> getAppDataItem(AppDataKey appDataKey) {
     return (db.select(db.appData)

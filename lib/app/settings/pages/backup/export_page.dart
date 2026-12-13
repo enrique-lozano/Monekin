@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/settings/widgets/settings_list_utils.dart';
 import 'package:monekin/core/database/backup/backup_database_service.dart';
@@ -85,6 +85,10 @@ class _ExportDataPageState extends State<ExportDataPage> {
         ),
       );
 
+      if (selectedExportFormat == _ExportFormats.db) {
+        await BackupDatabaseService().recordBackupDone();
+      }
+
       await File(exportedFile.path)
           .delete()
           .then((v) {
@@ -153,6 +157,10 @@ class _ExportDataPageState extends State<ExportDataPage> {
           await exportedFile.delete();
         } catch (_) {}
 
+        if (selectedExportFormat == _ExportFormats.db) {
+          await BackupDatabaseService().recordBackupDone();
+        }
+
         MonekinSnackbar.success(
           SnackbarParams(t.backup.export.success(x: directory.name)),
         );
@@ -182,6 +190,10 @@ class _ExportDataPageState extends State<ExportDataPage> {
         }
 
         final file = await _generateExportFile(path);
+
+        if (selectedExportFormat == _ExportFormats.db) {
+          await BackupDatabaseService().recordBackupDone();
+        }
 
         MonekinSnackbar.success(
           SnackbarParams(t.backup.export.success(x: file.parent.path)),

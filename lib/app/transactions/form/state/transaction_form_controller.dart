@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:monekin/app/accounts/account_selector.dart';
 import 'package:monekin/app/accounts/details/holdings_card.dart';
@@ -749,6 +749,15 @@ class TransactionFormController extends ChangeNotifier {
       MonekinSnackbar.warning(
         SnackbarParams(
           t.transaction.form.validators.date_after_account_creation,
+        ),
+      );
+      return;
+    }
+
+    if (transactionType.isTransfer && fromAccount?.id == transferAccount?.id) {
+      MonekinSnackbar.warning(
+        SnackbarParams(
+          t.transaction.form.validators.transfer_between_same_accounts,
         ),
       );
       return;

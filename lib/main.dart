@@ -1,16 +1,18 @@
 import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:monekin/app/app_lock/app_lock_gate.dart';
 import 'package:monekin/app/layout/page_switcher.dart';
 import 'package:monekin/app/layout/widgets/app_navigation_sidebar.dart';
 import 'package:monekin/app/layout/window_bar.dart';
 import 'package:monekin/app/onboarding/intro.page.dart';
+import 'package:monekin/core/database/backup/auto_backup_service.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
+import 'package:monekin/core/database/services/user-setting/app_lock_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/database/services/user-setting/utils/get_theme_from_string.dart';
@@ -21,6 +23,9 @@ import 'package:monekin/core/routes/content_modal_observer.dart';
 import 'package:monekin/core/routes/handle_will_pop_scope.dart';
 import 'package:monekin/core/routes/root_navigator_observer.dart';
 import 'package:monekin/core/routes/route_utils.dart';
+import 'package:monekin/core/services/home_widgets/home_widget_service.dart';
+import 'package:monekin/core/services/notifications/inactivity_reminder_service.dart';
+import 'package:monekin/core/services/notifications/pending_reminders_service.dart';
 import 'package:monekin/core/utils/app_utils.dart';
 import 'package:monekin/core/utils/keyboard_intents.dart';
 import 'package:monekin/core/utils/logger.dart';
@@ -37,6 +42,15 @@ void main() async {
   PrivateModeService.instance.setPrivateMode(
     appStateSettings[SettingKey.privateModeAtLaunch] == '1',
   );
+
+  AppLockService.instance.lockIfEnabled();
+
+  HomeWidgetService.instance.init();
+
+  PendingRemindersService.instance.start();
+  InactivityReminderService.instance.start();
+
+  AutoBackupService.instance.start();
 
   // Set plural resolver for Turkish
   LocaleSettings.setPluralResolver(
@@ -249,7 +263,10 @@ class MaterialAppContainer extends StatelessWidget {
               getSystemUiOverlayStyle(Theme.of(context).brightness),
             );
 
-            Widget content = child ?? const SizedBox.shrink();
+            // Only the app content is locked: the window controls stay usable
+            Widget content = AppLockGate(
+              child: child ?? const SizedBox.shrink(),
+            );
 
             // The window title bar lives *above* the root navigator, so nothing
             // routed on top of it (side drawers, popovers, dialogs and their
