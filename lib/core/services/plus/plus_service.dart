@@ -15,6 +15,13 @@ class PlusService {
 
   /// Public SDK key of RevenueCat for Google Play (safe to ship in the app)
   static const _googleApiKey = 'goog_XszWLmayDDTLzwMUgxYNCoJqMAL';
+
+  /// Key of the RevenueCat Test Store, to simulate purchases in debug builds:
+  /// `flutter run --dart-define=REVENUECAT_TEST_STORE_KEY=test_...`
+  static const _testStoreApiKey = String.fromEnvironment(
+    'REVENUECAT_TEST_STORE_KEY',
+  );
+
   static const _entitlementId = 'plus';
 
   final _isPlusActive = BehaviorSubject<bool>.seeded(false);
@@ -40,7 +47,11 @@ class PlusService {
       final plusId = await _getOrCreatePlusId();
 
       await Purchases.configure(
-        PurchasesConfiguration(_googleApiKey)..appUserID = plusId,
+        PurchasesConfiguration(
+          kDebugMode && _testStoreApiKey.isNotEmpty
+              ? _testStoreApiKey
+              : _googleApiKey,
+        )..appUserID = plusId,
       );
       _plusId = plusId;
 
