@@ -32,20 +32,61 @@ class PlusService {
   Stream<bool> get isPlusActiveStream => _isPlusActive.stream.distinct();
   bool get isPlusActive => _isPlusActive.value;
 
-  Future<void> init() async {
-    if (kIsWeb) return;
+  bool get _usesRevenueCat => !kIsWeb && Platform.isAndroid;
 
+  Future<void> init() async {
     // Plus is included for free on Windows, for now
-    if (Platform.isWindows) {
+    if (!kIsWeb && Platform.isWindows) {
       _isPlusActive.add(true);
       return;
     }
 
-    if (!Platform.isAndroid) return;
+    // Only users that have a Plus ID (they used Plus before) contact RevenueCat
+    final plusId = appStateData[AppDataKey.plusId];
+    if (plusId != null) await _connect(plusId);
+  }
+
+  /// Connects to RevenueCat, creating the Plus ID if needed. Call it before
+  /// showing the Plus plans or restoring purchases.
+  Future<void> connect() async {
+    if (_plusId == null) await _connect(await _getOrCreatePlusId());
+  }
+
+  /// Switches to the Plus ID of a restored backup. Backups without a Plus ID
+  /// keep the current one.
+  Future<void> onBackupRestored() async {
+    final currentId = _plusId;
+    final restoredId = appStateData[AppDataKey.plusId];
+
+    if (restoredId == null) {
+      if (currentId != null) {
+        await AppDataService.instance.setItem(AppDataKey.plusId, currentId);
+      }
+      return;
+    }
+
+    if (currentId == null) return _connect(restoredId);
+    if (restoredId == currentId) return;
 
     try {
-      final plusId = await _getOrCreatePlusId();
+      final result = await Purchases.logIn(restoredId);
+      _plusId = restoredId;
+      _onCustomerInfo(result.customerInfo);
+    } catch (e) {
+      Logger.printDebug('Could not switch to the restored Plus ID: $e');
+    }
+  }
 
+  /// Transfers the purchases of the store account to the current Plus ID
+  Future<void> restorePurchases() async {
+    await connect();
+    _onCustomerInfo(await Purchases.restorePurchases());
+  }
+
+  Future<void> _connect(String plusId) async {
+    if (!_usesRevenueCat) return;
+
+    try {
       await Purchases.configure(
         PurchasesConfiguration(
           kDebugMode && _testStoreApiKey.isNotEmpty
@@ -62,35 +103,6 @@ class PlusService {
     } catch (e) {
       Logger.printDebug('Could not get the Plus status: $e');
     }
-  }
-
-  /// Switches to the Plus ID of a restored backup. Backups without a Plus ID
-  /// keep the current one.
-  Future<void> onBackupRestored() async {
-    final currentId = _plusId;
-    if (currentId == null) return;
-
-    final restoredId = appStateData[AppDataKey.plusId];
-
-    if (restoredId == null) {
-      await AppDataService.instance.setItem(AppDataKey.plusId, currentId);
-      return;
-    }
-
-    if (restoredId == currentId) return;
-
-    try {
-      final result = await Purchases.logIn(restoredId);
-      _plusId = restoredId;
-      _onCustomerInfo(result.customerInfo);
-    } catch (e) {
-      Logger.printDebug('Could not switch to the restored Plus ID: $e');
-    }
-  }
-
-  /// Transfers the purchases of the store account to the current Plus ID
-  Future<void> restorePurchases() async {
-    _onCustomerInfo(await Purchases.restorePurchases());
   }
 
   Future<String> _getOrCreatePlusId() async {
