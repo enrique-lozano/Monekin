@@ -21,7 +21,7 @@ Link to the privacy policy of third-party service providers used by the app
 
 **Monekin Plus**
 
-Only once you open the Monekin Plus plans or restore your purchases, the app generates a random, anonymous identifier (the Plus ID) and shares it with RevenueCat together with the data of your purchases, to know whether you own Monekin Plus. The Plus ID is not linked to your name, email or any other personal information, and RevenueCat never receives your financial data. The Plus ID is stored in the app database, so it is included in your backups.
+To know whether you own Monekin Plus, the app generates a random, anonymous identifier (the Plus ID) and shares it with RevenueCat together with the data of your purchases. The Plus ID is not linked to your name, email or any other personal information, and RevenueCat never receives your financial data. The Plus ID is stored in the app database, so it is included in your backups.
 
 **Log Data**
 
