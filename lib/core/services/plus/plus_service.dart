@@ -16,7 +16,9 @@ class PlusService {
   /// Public SDK key of RevenueCat for Google Play (safe to ship in the app)
   static const _googleApiKey = 'goog_XszWLmayDDTLzwMUgxYNCoJqMAL';
 
-  /// Key of the RevenueCat Test Store, to simulate purchases in debug builds:
+  /// Key of the RevenueCat Test Store, to simulate purchases in debug builds.
+  /// Copy the `test_...` key from RevenueCat (Project settings > API keys >
+  /// Test Store), then run:
   /// `flutter run --dart-define=REVENUECAT_TEST_STORE_KEY=test_...`
   static const _testStoreApiKey = String.fromEnvironment(
     'REVENUECAT_TEST_STORE_KEY',
