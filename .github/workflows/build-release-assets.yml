@@ -12,6 +12,11 @@ on:
         required: true
         default: develop
         type: string
+      upload:
+        description: Upload to the draft release (uncheck to only build and check the assets)
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -184,6 +189,7 @@ jobs:
           if-no-files-found: error
 
   upload_to_draft_release:
+    if: inputs.upload
     needs: [android, windows]
     runs-on: ubuntu-latest
     permissions:
