@@ -26,6 +26,9 @@ enum AppDataKey {
 
   /// ISO 8601 date until which the backup reminder of the dashboard is hidden
   backupReminderSnoozedUntil,
+
+  /// Anonymous ID that RevenueCat uses to know who owns Monekin Plus
+  plusId,
 }
 
 final Map<AppDataKey, String?> appStateData = {};
@@ -44,10 +47,14 @@ class AppDataService extends KeyValueService<AppDataKey, AppData, AppDataData> {
   static AppDataService get instance => _instance;
 
   /// Resets the app state to a fresh install (the onboarding will be shown
-  /// again), keeping only the database version.
+  /// again), keeping only the database version and the Plus ID.
   Future<void> resetAppData() async {
     for (final key in AppDataKey.values) {
-      if (key == AppDataKey.dbVersion || key == AppDataKey.introSeen) continue;
+      if (key == AppDataKey.dbVersion ||
+          key == AppDataKey.introSeen ||
+          key == AppDataKey.plusId) {
+        continue;
+      }
 
       await setItem(key, null);
     }
