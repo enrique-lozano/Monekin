@@ -1,17 +1,18 @@
 name: Issue release status
 
 on:
-  # `pull_request_target` so merged PRs from forks also get a token with write access.
-  # The PR code is never checked out.
-  pull_request_target:
-    types: [closed]
+  # `push` instead of `pull_request_target` (blocked by default on public repos) so merged PRs
+  # from forks also get a token with write access. The merged PR is looked up from the commit.
+  push:
     branches:
       - develop
   release:
     types: [published]
 
 permissions:
+  contents: read
   issues: write
+  pull-requests: read
 
 env:
   LABEL: 'status: pending release'
@@ -19,15 +20,18 @@ env:
 jobs:
   mark-pending-release:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.merged }}
+    if: ${{ github.event_name == 'push' }}
     steps:
       - name: Close linked issues and mark them as pending release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          BODY: ${{ github.event.pull_request.body }}
-          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.sha }}
         run: |
+          pr=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" --jq "[.[] | select(.merge_commit_sha == \"$SHA\")][0]")
+          [ -n "$pr" ] && [ "$pr" != null ] || { echo "No merged PR found for $SHA"; exit 0; }
+          PR=$(printf '%s' "$pr" | jq -r '.number')
+          BODY=$(printf '%s' "$pr" | jq -r '.body // ""')
           issues=$(printf '%s\n' "$BODY" | grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?):? +#[0-9]+' | grep -oE '[0-9]+$' | sort -u || true)
           for n in $issues; do
             state=$(gh api "repos/$GH_REPO/issues/$n" --jq 'select(.pull_request == null) | .state' 2>/dev/null || true)
