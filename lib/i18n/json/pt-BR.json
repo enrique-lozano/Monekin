@@ -1436,6 +1436,15 @@
     },
     "SECURITY": {
       "title": "Segurança",
+      "app_lock": {
+        "title": "Bloqueio do app",
+        "descr": "Peça sua digital, rosto, PIN, padrão ou senha para abrir o aplicativo",
+        "unavailable": "Configure um bloqueio de tela (PIN, padrão, senha ou biometria) no seu dispositivo para usar esta opção",
+        "confirm_reason": "Confirme sua identidade para alterar o bloqueio do aplicativo",
+        "unlock_reason": "Desbloquear o Monekin",
+        "locked": "O Monekin está bloqueado",
+        "unlock": "Desbloquear"
+      },
       "private_mode_at_launch": "Modo privativo ao iniciar",
       "private_mode_at_launch_descr": "Iniciar o aplicativo no modo privativo por padrão",
       "private_mode": "Modo privativo",
