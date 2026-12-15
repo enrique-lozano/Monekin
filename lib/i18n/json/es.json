@@ -1752,5 +1752,63 @@
     "open_app": "Abrir Monekin",
     "choose_budget": "Elige un presupuesto",
     "no_budgets": "Primero crea un presupuesto en Monekin"
+  },
+  "PLUS": {
+    "title": "Monekin Plus",
+    "badge": "Plus",
+    "badge_hint": "Función de Plus. Abrir Monekin Plus",
+    "header_descr": "Extras sobre todo lo que sigue siendo gratis, y una forma de apoyar a Monekin.",
+    "card_descr": "Copias diarias, más widgets, informes PDF y más. Pruébalo gratis durante 1 mes.",
+    "free_on_windows": "Plus está incluido gratis en Windows. ¡Disfruta de todas sus funciones!",
+    "free_on_windows_short": "Incluido gratis en Windows",
+    "not_available": "Plus se puede comprar en la versión de Monekin de Google Play.",
+    "plans_error": "No se han podido cargar los planes. Comprueba tu conexión e inténtalo de nuevo.",
+    "start_trial": "Empezar mi mes gratis",
+    "subscribe": "Suscribirme",
+    "buy_lifetime": "Comprar Plus de por vida",
+    "trial_note": "Gratis durante 1 mes, después {{price}}. Cancela cuando quieras en Google Play.",
+    "renew_note": "{{price}}, se renueva automáticamente. Cancela cuando quieras en Google Play.",
+    "lifetime_note": "Un único pago, Plus para siempre.",
+    "restore": "Restaurar compras",
+    "restore_success": "Plus restaurado",
+    "restore_none": "No se ha encontrado ninguna compra de Plus en esta cuenta de Google",
+    "plans": {
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "lifetime": "De por vida",
+      "per_month": "{{price}}/mes",
+      "per_year": "{{price}}/año",
+      "once": "{{price}}, un único pago",
+      "save": "Ahorra un {{percent}} %",
+      "free_month": "1 mes gratis"
+    },
+    "comparison": {
+      "free": "Gratis",
+      "today": "Todo lo que Monekin hace hoy",
+      "backups": "Copias automáticas",
+      "weekly": "Semanales",
+      "daily": "Diarias",
+      "widgets": "Widgets de inicio",
+      "widgets_free": "Añadir rápido, Este mes",
+      "widgets_plus": "Más widgets",
+      "rates": "Tipos de cambio",
+      "rates_free": "Con un toque",
+      "rates_plus": "Automáticos, diarios",
+      "pdf_reports": "Informes PDF"
+    },
+    "active": {
+      "title": "Plus está activo",
+      "plan": "Plus está activo · Plan {{plan}}",
+      "renews_on": "Se renueva el {{date}}",
+      "ends_on": "Termina el {{date}}",
+      "manage": "Gestionar suscripción"
+    },
+    "welcome": {
+      "title": "¡Bienvenido a Plus!",
+      "descr": "Gracias por apoyar a Monekin. Ya tienes todas las funciones de Plus.",
+      "plus_id_descr": "Este es tu Plus ID. Se incluye en tus copias de seguridad y lleva Plus a tus otros dispositivos y plataformas:",
+      "copy_plus_id": "Copiar Plus ID",
+      "copied": "Plus ID copiado"
+    }
   }
 }

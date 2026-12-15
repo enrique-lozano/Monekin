@@ -23,6 +23,16 @@ class AppColors extends ThemeExtension<AppColors> {
   Color get white => colors['white']!;
   Color get black => colors['black']!;
 
+  /// Gradient and accent of everything related to Monekin Plus
+  Color get plusStart => colors['plusStart']!;
+  Color get plusEnd => colors['plusEnd']!;
+  Color get plusAccent => colors['plusAccent']!;
+  LinearGradient get plusGradient => LinearGradient(
+    colors: [plusStart, plusEnd],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
   static AppColors fromColorScheme(ColorScheme colorScheme) {
     final isDark = colorScheme.brightness == Brightness.dark;
 
@@ -55,6 +65,11 @@ class AppColors extends ThemeExtension<AppColors> {
             : colorScheme.onPrimary,
         'white': !isDark ? Colors.white : Colors.black,
         'black': isDark ? Colors.white : Colors.black,
+        'plusStart': isDark ? const Color(0xFF4F6FE8) : const Color(0xFF2448C9),
+        'plusEnd': isDark ? const Color(0xFF9A63E8) : const Color(0xFF7B3FD6),
+        'plusAccent': isDark
+            ? const Color(0xFFFFD36E)
+            : const Color(0xFFFFC24B),
       },
     );
   }

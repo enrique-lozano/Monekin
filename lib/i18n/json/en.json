@@ -1772,5 +1772,63 @@
     "open_app": "Open Monekin",
     "choose_budget": "Choose a budget",
     "no_budgets": "Create a budget in Monekin first"
+  },
+  "PLUS": {
+    "title": "Monekin Plus",
+    "badge": "Plus",
+    "badge_hint": "Plus feature. Open Monekin Plus",
+    "header_descr": "Extras on top of everything that stays free, and a way to support Monekin.",
+    "card_descr": "Daily backups, more widgets, PDF reports and more. Try it free for 1 month.",
+    "free_on_windows": "Plus is included for free on Windows. Enjoy all its features!",
+    "free_on_windows_short": "Included for free on Windows",
+    "not_available": "Plus can be bought in the Google Play version of Monekin.",
+    "plans_error": "The plans could not be loaded. Check your connection and try again.",
+    "start_trial": "Start your free month",
+    "subscribe": "Subscribe",
+    "buy_lifetime": "Buy lifetime Plus",
+    "trial_note": "Free for 1 month, then {{price}}. Cancel anytime in Google Play.",
+    "renew_note": "{{price}}, renews automatically. Cancel anytime in Google Play.",
+    "lifetime_note": "One payment, Plus forever.",
+    "restore": "Restore purchases",
+    "restore_success": "Plus restored",
+    "restore_none": "No Plus purchase found for this Google account",
+    "plans": {
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "lifetime": "Lifetime",
+      "per_month": "{{price}}/month",
+      "per_year": "{{price}}/year",
+      "once": "{{price}}, one payment",
+      "save": "Save {{percent}}%",
+      "free_month": "1 month free"
+    },
+    "comparison": {
+      "free": "Free",
+      "today": "Everything Monekin does today",
+      "backups": "Automatic backups",
+      "weekly": "Weekly",
+      "daily": "Daily",
+      "widgets": "Home screen widgets",
+      "widgets_free": "Quick add, This month",
+      "widgets_plus": "More widgets",
+      "rates": "Exchange rates",
+      "rates_free": "One tap",
+      "rates_plus": "Automatic, daily",
+      "pdf_reports": "PDF reports"
+    },
+    "active": {
+      "title": "Plus is active",
+      "plan": "Plus is active · {{plan}} plan",
+      "renews_on": "Renews on {{date}}",
+      "ends_on": "Ends on {{date}}",
+      "manage": "Manage subscription"
+    },
+    "welcome": {
+      "title": "Welcome to Plus!",
+      "descr": "Thanks for supporting Monekin. All Plus features are now unlocked.",
+      "plus_id_descr": "This is your Plus ID. It's included in your backups, and it brings Plus to your other devices and platforms:",
+      "copy_plus_id": "Copy Plus ID",
+      "copied": "Plus ID copied"
+    }
   }
 }
