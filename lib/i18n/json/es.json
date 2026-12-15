@@ -136,7 +136,7 @@
           "one": "Repetición",
           "other": "Repeticiones"
         },
-        "diary": "Diaría",
+        "diary": "Diaria",
         "monthly": "Mensual",
         "annually": "Anual",
         "quaterly": "Trimestral",
@@ -1383,8 +1383,6 @@
       "enable": "Hacer copias automáticamente",
       "enable_descr": "Se comprueba al abrir o salir de la app",
       "frequency": "Frecuencia",
-      "weekly": "Semanal",
-      "monthly": "Mensual",
       "settings": "Ajustes",
       "folder": "Carpeta de copias",
       "no_folder": "Ninguna carpeta seleccionada",

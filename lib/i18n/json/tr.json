@@ -1358,8 +1358,6 @@
       "enable": "Otomatik yedekle",
       "enable_descr": "Uygulamayı açtığınızda veya kapattığınızda kontrol edilir",
       "frequency": "Sıklık",
-      "weekly": "Haftalık",
-      "monthly": "Aylık",
       "settings": "Ayarlar",
       "folder": "Yedekleme klasörü",
       "no_folder": "Klasör seçilmedi",

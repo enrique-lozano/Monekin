@@ -47,6 +47,35 @@ void main() {
     });
   });
 
+  group('daily frequency', () {
+    final now = DateTime(2026, 12, 10, 9);
+
+    bool isDue(DateTime last) => AutoBackupLogic.isDue(
+      lastBackup: last,
+      now: now,
+      frequency: AutoBackupFrequency.daily,
+    );
+
+    test('is not due on the same day', () {
+      expect(isDue(DateTime(2026, 12, 10, 0, 1)), isFalse);
+    });
+
+    test('is due on the next day even if less than 24 hours passed', () {
+      expect(isDue(DateTime(2026, 12, 9, 20)), isTrue);
+    });
+
+    test('is due when the clock was moved back', () {
+      expect(isDue(now.add(const Duration(hours: 1))), isTrue);
+    });
+  });
+
+  test('only daily requires Plus', () {
+    expect(AutoBackupFrequency.values.where((f) => f.requiresPlus), [
+      AutoBackupFrequency.daily,
+    ]);
+    expect(AutoBackupFrequency.fromSetting('daily'), AutoBackupFrequency.daily);
+  });
+
   test('the frequency of the settings defaults to weekly', () {
     expect(AutoBackupFrequency.fromSetting(null), AutoBackupFrequency.weekly);
     expect(AutoBackupFrequency.fromSetting('x'), AutoBackupFrequency.weekly);

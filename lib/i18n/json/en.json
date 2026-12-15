@@ -1396,8 +1396,6 @@
       "enable": "Back up automatically",
       "enable_descr": "Checked when you open or leave the app",
       "frequency": "Frequency",
-      "weekly": "Weekly",
-      "monthly": "Monthly",
       "settings": "Settings",
       "folder": "Backup folder",
       "no_folder": "No folder selected",

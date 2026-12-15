@@ -11,6 +11,7 @@ class MonekinDropdownSelect<T> extends StatefulWidget {
     this.checkInitialValue = false,
     this.getLabel,
     this.isDisabled,
+    this.getTrailing,
     this.enabled = true,
     this.expanded = false,
     this.textConstraints = const BoxConstraints(),
@@ -26,6 +27,9 @@ class MonekinDropdownSelect<T> extends StatefulWidget {
   final bool checkInitialValue;
   final String Function(T)? getLabel;
   final bool Function(T)? isDisabled;
+
+  /// Widget shown after the label of an item in the opened list
+  final Widget? Function(T)? getTrailing;
   final BoxConstraints textConstraints;
 
   @override
@@ -151,18 +155,26 @@ class MonekinDropdownSelectState<T> extends State<MonekinDropdownSelect<T>> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     spacing: 12,
                     children: [
-                      Text(
-                        widget.getLabel != null
-                            ? widget.getLabel!(value)
-                            : value.toString(),
-                        style: TextStyle(
-                          color: (Theme.of(context).colorScheme.onSurface)
-                              .withOpacity(
-                                _isItemDisabled(value) || !widget.enabled
-                                    ? 0.3
-                                    : 1,
-                              ),
-                        ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 8,
+                        children: [
+                          Text(
+                            widget.getLabel != null
+                                ? widget.getLabel!(value)
+                                : value.toString(),
+                            style: TextStyle(
+                              color: (Theme.of(context).colorScheme.onSurface)
+                                  .withOpacity(
+                                    _isItemDisabled(value) || !widget.enabled
+                                        ? 0.3
+                                        : 1,
+                                  ),
+                            ),
+                          ),
+                          if (widget.getTrailing?.call(value) case final w?)
+                            IgnorePointer(child: w),
+                        ],
                       ),
                       if (isSelected)
                         Icon(
@@ -204,9 +216,8 @@ class SelectorContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color:
             backgroundColor ??
-            Theme.of(
-              context,
-            ).colorScheme.surfaceContainerHigh.withOpacity(enabled ? 1 : 0.75),
+            Theme.of(context).colorScheme.surfaceContainerHigh
+                .withOpacity(enabled ? 1 : 0.75),
         borderRadius: BorderRadiusDirectional.circular(10),
       ),
       child: child,

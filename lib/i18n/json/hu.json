@@ -1358,8 +1358,6 @@
       "enable": "Automatikus mentés",
       "enable_descr": "Az alkalmazás megnyitásakor vagy elhagyásakor ellenőrzi",
       "frequency": "Gyakoriság",
-      "weekly": "Heti",
-      "monthly": "Havi",
       "settings": "Beállítások",
       "folder": "Mentések mappája",
       "no_folder": "Nincs mappa kiválasztva",

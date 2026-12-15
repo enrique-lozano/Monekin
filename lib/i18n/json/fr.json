@@ -1365,8 +1365,6 @@
       "enable": "Sauvegarder automatiquement",
       "enable_descr": "Vérifiée à l'ouverture ou à la sortie de l'application",
       "frequency": "Fréquence",
-      "weekly": "Hebdomadaire",
-      "monthly": "Mensuelle",
       "settings": "Paramètres",
       "folder": "Dossier de sauvegarde",
       "no_folder": "Aucun dossier sélectionné",

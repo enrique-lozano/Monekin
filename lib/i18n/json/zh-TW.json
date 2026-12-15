@@ -1391,8 +1391,6 @@
       "enable": "啟用自動備份",
       "enable_descr": "在您開啟或離開應用程式時檢查",
       "frequency": "頻率",
-      "weekly": "每週",
-      "monthly": "每月",
       "settings": "設定",
       "folder": "備份資料夾",
       "no_folder": "未選擇資料夾",

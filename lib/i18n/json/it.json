@@ -1365,8 +1365,6 @@
       "enable": "Esegui il backup automaticamente",
       "enable_descr": "Controllato quando apri o chiudi l'app",
       "frequency": "Frequenza",
-      "weekly": "Settimanale",
-      "monthly": "Mensile",
       "settings": "Impostazioni",
       "folder": "Cartella dei backup",
       "no_folder": "Nessuna cartella selezionata",
