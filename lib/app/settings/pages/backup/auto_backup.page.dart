@@ -177,9 +177,12 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
                   items: AutoBackupFrequency.values,
                   enabled: isEnabled,
                   getLabel: (frequency) => switch (frequency) {
-                    AutoBackupFrequency.daily => t.backup.auto.daily,
-                    AutoBackupFrequency.weekly => t.backup.auto.weekly,
-                    AutoBackupFrequency.monthly => t.backup.auto.monthly,
+                    AutoBackupFrequency.daily =>
+                      t.general.time.periodicity.diary,
+                    AutoBackupFrequency.weekly =>
+                      t.general.time.periodicity.weekly,
+                    AutoBackupFrequency.monthly =>
+                      t.general.time.periodicity.monthly,
                   },
                   getTrailing: (frequency) =>
                       frequency.requiresPlus ? const PlusBadge() : null,

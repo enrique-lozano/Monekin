@@ -1357,8 +1357,6 @@
       "enable": "启用自动备份",
       "enable_descr": "在您打开或离开应用时检查",
       "frequency": "频率",
-      "weekly": "每周",
-      "monthly": "每月",
       "settings": "设置",
       "folder": "备份文件夹",
       "no_folder": "未选择文件夹",

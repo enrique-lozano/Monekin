@@ -1365,8 +1365,6 @@
       "enable": "Automatisch sichern",
       "enable_descr": "Wird beim Öffnen oder Verlassen der App geprüft",
       "frequency": "Häufigkeit",
-      "weekly": "Wöchentlich",
-      "monthly": "Monatlich",
       "settings": "Einstellungen",
       "folder": "Sicherungsordner",
       "no_folder": "Kein Ordner ausgewählt",
