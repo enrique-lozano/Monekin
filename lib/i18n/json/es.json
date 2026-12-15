@@ -787,8 +787,8 @@
     "update-rates-supported-up-to-date": "Los tipos de cambio disponibles ya están al día",
     "update-rates-unavailable": "No hay tipos de cambio automáticos para {{currencies}}. Introduce estos tipos manualmente.",
     "update-rates-error": "No se pudo conectar con el servicio de tipos de cambio. Comprueba tu conexión e inténtalo de nuevo.",
-    "auto-update": "Actualizar tipos de cambio automáticamente",
-    "auto-update-descr": "Una vez al día, al abrir la app. Los tipos de cambio que hayas introducido nunca se sobrescriben.",
+    "auto-update": "Actualización automática",
+    "auto-update-descr": "Una vez al día, al abrir la app",
     "updated-today": "Actualizado hoy",
     "updated-days-ago": {
       "one": "hace 1 día",

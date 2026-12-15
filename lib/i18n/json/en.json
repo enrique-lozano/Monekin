@@ -798,8 +798,8 @@
     "update-rates-supported-up-to-date": "Supported exchange rates are already up to date",
     "update-rates-unavailable": "Automatic rates unavailable for {{currencies}}. Enter these rates manually.",
     "update-rates-error": "Could not reach the exchange rate service. Check your connection and try again.",
-    "auto-update": "Update rates automatically",
-    "auto-update-descr": "Once a day, when you open the app. The rates you entered are never overwritten.",
+    "auto-update": "Automatic update",
+    "auto-update-descr": "Once a day, when you open the app",
     "updated-today": "Updated today",
     "updated-days-ago": {
       "one": "1 day ago",

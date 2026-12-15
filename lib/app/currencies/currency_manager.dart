@@ -300,23 +300,40 @@ class _CurrencyManagerPageState extends State<CurrencyManagerPage> {
             ),
             createListSeparator(context, t.currencies.exchange_rates),
 
+            // Only currencies that already have a rate are updated
             StreamBuilder(
-              stream: PlusService.instance.isPlusActiveStream,
-              initialData: PlusService.instance.isPlusActive,
-              builder: (context, snapshot) => SwitchListTile(
-                title: Row(
-                  spacing: 8,
-                  children: [
-                    Flexible(child: Text(t.currencies.auto_update)),
-                    const PlusBadge(),
-                  ],
-                ),
-                subtitle: Text(t.currencies.auto_update_descr),
-                value:
-                    snapshot.data! &&
-                    AutoExchangeRateUpdateService.instance.isEnabled,
-                onChanged: _toggleAutoUpdate,
-              ),
+              stream: ExchangeRateService.instance.getExchangeRates(),
+              builder: (context, ratesSnapshot) {
+                if (ratesSnapshot.data?.isNotEmpty != true) {
+                  return const SizedBox.shrink();
+                }
+
+                return StreamBuilder(
+                  stream: PlusService.instance.isPlusActiveStream,
+                  initialData: PlusService.instance.isPlusActive,
+                  builder: (context, snapshot) => SwitchListTile(
+                    title: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: t.currencies.auto_update),
+                          const WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: Padding(
+                              padding: EdgeInsetsDirectional.only(start: 8),
+                              child: PlusBadge(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    subtitle: Text(t.currencies.auto_update_descr),
+                    value:
+                        snapshot.data! &&
+                        AutoExchangeRateUpdateService.instance.isEnabled,
+                    onChanged: _toggleAutoUpdate,
+                  ),
+                );
+              },
             ),
 
             StreamBuilder(
