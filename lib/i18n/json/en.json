@@ -1396,6 +1396,7 @@
       "enable": "Back up automatically",
       "enable_descr": "Checked when you open or leave the app",
       "frequency": "Frequency",
+      "daily": "Daily",
       "weekly": "Weekly",
       "monthly": "Monthly",
       "settings": "Settings",

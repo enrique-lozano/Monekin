@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
+import 'package:monekin/app/plus/plus.page.dart';
 import 'package:monekin/app/settings/widgets/settings_list_utils.dart';
 import 'package:monekin/core/database/backup/auto_backup_logic.dart';
 import 'package:monekin/core/database/backup/auto_backup_service.dart';
@@ -10,6 +11,7 @@ import 'package:monekin/core/presentation/styles/button_styles.dart';
 import 'package:monekin/core/presentation/widgets/inline_info_card.dart';
 import 'package:monekin/core/presentation/widgets/monekin_dropdown_select.dart';
 import 'package:monekin/core/presentation/widgets/persistent_footer_button.dart';
+import 'package:monekin/core/presentation/widgets/plus_badge.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 
 class AutoBackupPage extends StatefulWidget {
@@ -24,6 +26,7 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
   final _settings = UserSettingService.instance;
 
   bool _isBackingUp = false;
+  Key _frequencyDropdownKey = UniqueKey();
 
   Future<void> _backupNow() async {
     if (_isBackingUp) return;
@@ -84,6 +87,13 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
   }
 
   Future<void> _changeFrequency(AutoBackupFrequency frequency) async {
+    if (frequency.requiresPlus && !PlusPage.requirePlus()) {
+      // Show the saved frequency again in the dropdown
+      setState(() => _frequencyDropdownKey = UniqueKey());
+
+      return;
+    }
+
     await _settings.setItem(SettingKey.autoBackupFrequency, frequency.name);
 
     if (mounted) setState(() {});
@@ -162,13 +172,17 @@ class _AutoBackupPageState extends State<AutoBackupPage> {
                 leading: const Icon(Icons.update_rounded),
                 title: Text(t.backup.auto.frequency),
                 trailing: MonekinDropdownSelect<AutoBackupFrequency>(
+                  key: _frequencyDropdownKey,
                   initial: _service.frequency,
                   items: AutoBackupFrequency.values,
                   enabled: isEnabled,
                   getLabel: (frequency) => switch (frequency) {
+                    AutoBackupFrequency.daily => t.backup.auto.daily,
                     AutoBackupFrequency.weekly => t.backup.auto.weekly,
                     AutoBackupFrequency.monthly => t.backup.auto.monthly,
                   },
+                  getTrailing: (frequency) =>
+                      frequency.requiresPlus ? const PlusBadge() : null,
                   onChanged: _changeFrequency,
                 ),
               ),

@@ -1,11 +1,15 @@
 /// How often the automatic backups are made
 enum AutoBackupFrequency {
+  daily(Duration(days: 1), requiresPlus: true),
   weekly(Duration(days: 7)),
   monthly(Duration(days: 30));
 
-  const AutoBackupFrequency(this.interval);
+  const AutoBackupFrequency(this.interval, {this.requiresPlus = false});
 
   final Duration interval;
+
+  /// Whether the frequency is only available with Monekin Plus
+  final bool requiresPlus;
 
   /// The frequency saved in the settings, weekly if there is none
   static AutoBackupFrequency fromSetting(String? value) => values.firstWhere(
@@ -49,6 +53,12 @@ abstract final class AutoBackupLogic {
     if (lastBackup == null) return true;
 
     if (now.isBefore(lastBackup)) return true;
+
+    // A backup per calendar day, so opening the app earlier than yesterday's
+    // backup time doesn't skip a day
+    if (frequency == AutoBackupFrequency.daily) {
+      return DateTime(now.year, now.month, now.day).isAfter(lastBackup);
+    }
 
     return now.difference(lastBackup) >= frequency.interval;
   }

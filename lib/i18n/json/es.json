@@ -1383,6 +1383,7 @@
       "enable": "Hacer copias automáticamente",
       "enable_descr": "Se comprueba al abrir o salir de la app",
       "frequency": "Frecuencia",
+      "daily": "Diaria",
       "weekly": "Semanal",
       "monthly": "Mensual",
       "settings": "Ajustes",
