@@ -61,7 +61,6 @@ dependencies:
   dynamic_color: ^2.1.0
   copy_with_extension: ^18.0.0
   freezed_annotation: ^3.1.0
-  in_app_purchase: ^3.3.0
   purchases_flutter: ^12.2.0
   flutter_colorpicker: ^1.1.0
   smooth_page_indicator: ^3.0.0

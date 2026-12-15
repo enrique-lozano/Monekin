@@ -107,6 +107,28 @@ class PlusService {
     }
   }
 
+  /// Buys the `donate` product, which is separate from Plus. Returns `false`
+  /// if the user cancels the purchase.
+  Future<bool> donate() async {
+    await connect();
+
+    final products = await Purchases.getProducts([
+      'donate',
+    ], productCategory: ProductCategory.nonSubscription);
+    if (products.isEmpty) throw Exception('Donation product not found');
+
+    try {
+      await Purchases.purchase(PurchaseParams.storeProduct(products.first));
+      return true;
+    } on PlatformException catch (e) {
+      if (PurchasesErrorHelper.getErrorCode(e) ==
+          PurchasesErrorCode.purchaseCancelledError) {
+        return false;
+      }
+      rethrow;
+    }
+  }
+
   /// Transfers the purchases of the store account to the current Plus ID
   Future<void> restorePurchases() async {
     await connect();
