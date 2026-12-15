@@ -1792,6 +1792,7 @@
     "restore": "Restore purchases",
     "restore_success": "Plus restored",
     "restore_none": "No Plus purchase found for this Google account",
+    "other_ways_to_help": "Other ways to help",
     "plans": {
       "monthly": "Monthly",
       "yearly": "Yearly",
@@ -1802,19 +1803,17 @@
       "save": "Save {{percent}}%",
       "free_month": "1 month free"
     },
-    "comparison": {
-      "free": "Free",
-      "today": "Everything Monekin does today",
-      "backups": "Automatic backups",
-      "weekly": "Weekly",
-      "daily": "Daily",
-      "widgets": "Home screen widgets",
-      "widgets_free": "Quick add, This month",
-      "widgets_plus": "More widgets",
-      "rates": "Exchange rates",
-      "rates_free": "One tap",
-      "rates_plus": "Automatic, daily",
-      "pdf_reports": "PDF reports"
+    "benefits": {
+      "backups": "Daily automatic backups",
+      "backups_descr": "Free: weekly",
+      "widgets": "More home widgets",
+      "widgets_descr": "Free: Quick add and This month",
+      "rates": "Automatic exchange rates",
+      "rates_descr": "Updated every day. Free: with one tap",
+      "pdf_reports": "PDF reports",
+      "pdf_reports_descr": "Only with Plus",
+      "support": "Support Monekin's development",
+      "support_descr": "Keep Monekin open source, with no ads or tracking"
     },
     "active": {
       "title": "Plus is active",

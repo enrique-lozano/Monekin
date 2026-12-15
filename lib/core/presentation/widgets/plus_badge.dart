@@ -45,7 +45,7 @@ class PlusBadge extends StatelessWidget {
                     Text(
                       t.plus.badge,
                       style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                        color: Colors.white,
+                        color: colors.onPlus,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.3,
                       ),

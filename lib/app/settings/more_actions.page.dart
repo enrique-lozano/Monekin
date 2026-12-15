@@ -5,9 +5,9 @@ import 'package:monekin/app/currencies/currency_manager.dart';
 import 'package:monekin/app/debts/debts_page.dart';
 import 'package:monekin/app/goals/goals_page.dart';
 import 'package:monekin/app/layout/page_framework.dart';
+import 'package:monekin/app/plus/widgets/plus_card.dart';
 import 'package:monekin/app/securities/securities_list_page.dart';
 import 'package:monekin/app/settings/about.page.dart';
-import 'package:monekin/app/settings/help_us_page.dart';
 import 'package:monekin/app/settings/settings_page.dart';
 import 'package:monekin/app/settings/widgets/setting_card_item.dart';
 import 'package:monekin/app/stats/stats_page.dart';
@@ -40,14 +40,7 @@ class _MoreActionsPageState extends State<MoreActionsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            SettingCardItem(
-              isPrimary: true,
-              title: t.more.help_us.display,
-              subtitle: t.more.help_us.description,
-              icon: Icons.favorite_rounded,
-              mainAxis: Axis.horizontal,
-              onTap: () => RouteUtils.pushRoute(const HelpUsPage()),
-            ),
+            const PlusCard(),
             SettingCardItem(
               title: t.settings.title_long,
               subtitle: t.settings.description,

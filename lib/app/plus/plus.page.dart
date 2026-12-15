@@ -4,19 +4,23 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
-import 'package:monekin/app/plus/widgets/plus_comparison.dart';
+import 'package:monekin/app/plus/widgets/plus_benefits.dart';
 import 'package:monekin/app/plus/widgets/plus_plan_option.dart';
+import 'package:monekin/app/plus/widgets/plus_wordmark.dart';
+import 'package:monekin/app/settings/help_us_page.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
 import 'package:monekin/core/presentation/app_colors.dart';
 import 'package:monekin/core/presentation/helpers/snackbar.dart';
 import 'package:monekin/core/presentation/styles/button_styles.dart';
 import 'package:monekin/core/presentation/widgets/confirm_dialog.dart';
 import 'package:monekin/core/presentation/widgets/inline_info_card.dart';
+import 'package:monekin/core/presentation/widgets/persistent_footer_button.dart';
 import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/services/plus/plus_service.dart';
 import 'package:monekin/core/utils/open_external_url.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 /// Shows what Plus includes and lets the user buy it, or the current plan if
 /// Plus is already active
@@ -136,9 +140,8 @@ class _PlusPageState extends State<PlusPage> {
             final showPlans = !isActive && _canPurchase;
 
             return PageFramework(
-              title: t.plus.title,
-              persistentFooterButtons: showPlans && plansSnapshot.hasData
-                  ? [_buildPurchaseButton()]
+              persistentFooterButtons: showPlans && !plansSnapshot.hasError
+                  ? [_buildPurchaseButton(isLoading: !plansSnapshot.hasData)]
                   : null,
               body: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(
@@ -163,7 +166,7 @@ class _PlusPageState extends State<PlusPage> {
                         else if (isActive)
                           _buildActivePlan()
                         else ...[
-                          const PlusComparison(),
+                          const PlusBenefits(),
                           if (!_canPurchase)
                             InlineInfoCard(
                               text: t.plus.not_available,
@@ -171,6 +174,7 @@ class _PlusPageState extends State<PlusPage> {
                             )
                           else
                             _buildPlans(plansSnapshot),
+                          _buildSecondaryActions(),
                         ],
                       ],
                     ),
@@ -201,36 +205,61 @@ class _PlusPageState extends State<PlusPage> {
       );
     }
 
-    if (!snapshot.hasData) {
-      return const Center(child: CircularProgressIndicator());
-    }
-
-    final plans = snapshot.data!;
+    final isLoading = !snapshot.hasData;
+    final plans = snapshot.data ?? _placeholderPlans;
+    final selectedPlan = _selectedPlan ?? _placeholderPlans[1];
     final monthly = plans
         .where((p) => p.packageType == PackageType.monthly)
         .firstOrNull;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Skeletonizer(
+      enabled: isLoading,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          for (final plan in plans)
+            PlusPlanOption(
+              plan: plan,
+              monthlyPlan: monthly,
+              isSelected: plan == selectedPlan,
+              onTap: _isBusy || isLoading
+                  ? null
+                  : () => setState(() => _selectedPlan = plan),
+            ),
+          const SizedBox(height: 4),
+          Text(
+            _purchaseNote(selectedPlan),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall!
+                .copyWith(color: AppColors.of(context).textHint),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSecondaryActions() {
+    final style = TextButton.styleFrom(
+      foregroundColor: AppColors.of(context).textHint,
+      visualDensity: VisualDensity.compact,
+    );
+
+    return Wrap(
+      alignment: WrapAlignment.center,
       spacing: 8,
       children: [
-        for (final plan in plans)
-          PlusPlanOption(
-            plan: plan,
-            monthlyPlan: monthly,
-            isSelected: plan == _selectedPlan,
-            onTap: _isBusy ? null : () => setState(() => _selectedPlan = plan),
+        if (_canPurchase)
+          TextButton(
+            style: style,
+            onPressed: _isBusy ? null : _restore,
+            child: Text(t.plus.restore),
           ),
-        const SizedBox(height: 4),
-        Text(
-          _purchaseNote(_selectedPlan!),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodySmall!
-              .copyWith(color: AppColors.of(context).textHint),
-        ),
-        TextButton(
-          onPressed: _isBusy ? null : _restore,
-          child: Text(t.plus.restore),
+        TextButton.icon(
+          style: style,
+          icon: const Icon(Icons.favorite_rounded, size: 18),
+          label: Text(t.plus.other_ways_to_help),
+          onPressed: () => RouteUtils.pushRoute(const HelpUsPage()),
         ),
       ],
     );
@@ -245,8 +274,8 @@ class _PlusPageState extends State<PlusPage> {
         : t.plus.renew_note(price: price);
   }
 
-  Widget _buildPurchaseButton() {
-    final plan = _selectedPlan!;
+  Widget _buildPurchaseButton({required bool isLoading}) {
+    final plan = _selectedPlan ?? _placeholderPlans[1];
 
     final label = plan.packageType == PackageType.lifetime
         ? t.plus.buy_lifetime
@@ -254,21 +283,23 @@ class _PlusPageState extends State<PlusPage> {
         ? t.plus.start_trial
         : t.plus.subscribe;
 
-    return FilledButton.icon(
-      style: getBigButtonStyle(context).merge(
-        FilledButton.styleFrom(
-          backgroundColor: AppColors.of(context).plusEnd,
-          foregroundColor: Colors.white,
+    return PersistentFooterButton(
+      child: FilledButton.icon(
+        style: getBigButtonStyle(context).merge(
+          FilledButton.styleFrom(
+            backgroundColor: AppColors.of(context).plusStart,
+            foregroundColor: AppColors.of(context).onPlus,
+          ),
         ),
+        onPressed: _isBusy || isLoading ? null : _purchase,
+        icon: _isBusy
+            ? const SizedBox.square(
+                dimension: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(Icons.auto_awesome_rounded),
+        label: Text(label),
       ),
-      onPressed: _isBusy ? null : _purchase,
-      icon: _isBusy
-          ? const SizedBox.square(
-              dimension: 16,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.auto_awesome_rounded),
-      label: Text(label),
     );
   }
 
@@ -315,6 +346,21 @@ class _PlusPageState extends State<PlusPage> {
   }
 }
 
+/// Shown with a skeleton while the real plans load
+final _placeholderPlans = [
+  for (final (type, id, price) in [
+    (PackageType.monthly, 'plus:monthly', 1.0),
+    (PackageType.annual, 'plus:yearly', 10.0),
+    (PackageType.lifetime, 'plus_lifetime', 20.0),
+  ])
+    Package(
+      type.name,
+      type,
+      StoreProduct(id, '', '', price, '0,00 €', 'EUR'),
+      const PresentedOfferingContext('default', null, null),
+    ),
+];
+
 /// Whether the user can start a free trial with this plan
 bool hasFreeTrial(Package plan) =>
     plan.storeProduct.defaultOption?.freePhase != null;
@@ -337,30 +383,35 @@ class _PlusHeader extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: colors.plusGradient,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
       ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Stack(
           children: [
-            Icon(
-              Icons.auto_awesome_rounded,
-              color: colors.plusAccent,
-              size: 32,
-            ),
-            Text(
-              t.plus.title,
-              style: textTheme.headlineSmall!.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
+            Positioned(
+              right: -36,
+              top: -28,
+              child: Icon(
+                Icons.auto_awesome_rounded,
+                size: 100,
+                color: colors.plusAccent.withValues(alpha: 0.25),
               ),
             ),
-            Text(
-              t.plus.header_descr,
-              style: textTheme.bodyMedium!.copyWith(
-                color: Colors.white.withValues(alpha: 0.9),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  const PlusWordmark(large: true, onGradient: true),
+                  Text(
+                    t.plus.header_descr,
+                    style: textTheme.bodyMedium!.copyWith(
+                      color: colors.onPlus.withValues(alpha: 0.92),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

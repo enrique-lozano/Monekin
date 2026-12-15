@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/accounts/all_accounts_page.dart';
 import 'package:monekin/app/categories/categories_list_page.dart';
 import 'package:monekin/app/layout/page_framework.dart';
-import 'package:monekin/app/plus/widgets/plus_settings_card.dart';
 import 'package:monekin/app/settings/pages/appareance_settings.page.dart';
 import 'package:monekin/app/settings/pages/backup/backup_settings.page.dart';
 import 'package:monekin/app/settings/pages/general_settings.page.dart';
@@ -35,7 +34,6 @@ class _SettingsPageState extends State<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const PlusSettingsCard(),
             _SettingRouteTile(
               title: t.settings.general.menu_title,
               subtitle: t.settings.general.menu_descr,

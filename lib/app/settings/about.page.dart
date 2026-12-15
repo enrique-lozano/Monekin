@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
+import 'package:monekin/app/settings/help_us_page.dart';
 import 'package:monekin/app/settings/widgets/display_app_icon.dart';
 import 'package:monekin/app/whats_new/whats_new.page.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
@@ -104,6 +105,14 @@ class _AboutPageState extends State<AboutPage> {
                 style: const TextStyle(fontWeight: FontWeight.w500),
               ),
               onTap: () => RouteUtils.pushRoute(const WhatsNewPage()),
+            ),
+            ListTile(
+              title: Text(
+                t.more.help_us.display,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
+              subtitle: Text(t.more.help_us.description),
+              onTap: () => RouteUtils.pushRoute(const HelpUsPage()),
             ),
             buildLinkItem(
               t.more.about_us.project.contributors,

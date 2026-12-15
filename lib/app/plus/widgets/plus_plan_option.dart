@@ -54,7 +54,7 @@ class PlusPlanOption extends StatelessWidget {
     ];
 
     final borderColor = isSelected
-        ? colors.plusEnd
+        ? colors.plus
         : Theme.of(context).colorScheme.outlineVariant;
 
     return Material(
@@ -68,7 +68,7 @@ class PlusPlanOption extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: borderColor, width: isSelected ? 2 : 1),
-            color: isSelected ? colors.plusEnd.withValues(alpha: 0.06) : null,
+            color: isSelected ? colors.plus.withValues(alpha: 0.1) : null,
           ),
           child: Row(
             spacing: 12,
@@ -77,7 +77,7 @@ class PlusPlanOption extends StatelessWidget {
                 isSelected
                     ? Icons.radio_button_checked_rounded
                     : Icons.radio_button_unchecked_rounded,
-                color: isSelected ? colors.plusEnd : colors.textHint,
+                color: isSelected ? colors.plus : colors.textHint,
               ),
               Expanded(
                 child: Column(
@@ -106,7 +106,7 @@ class PlusPlanOption extends StatelessWidget {
                   for (final tag in tags)
                     DecoratedBox(
                       decoration: BoxDecoration(
-                        color: colors.plusAccent.withValues(alpha: 0.25),
+                        gradient: colors.plusGradient,
                         borderRadius: BorderRadius.circular(99),
                       ),
                       child: Padding(
@@ -117,6 +117,7 @@ class PlusPlanOption extends StatelessWidget {
                         child: Text(
                           tag,
                           style: textTheme.labelSmall!.copyWith(
+                            color: colors.onPlus,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
