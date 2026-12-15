@@ -1562,6 +1562,15 @@
     },
     "SECURITY": {
       "title": "安全",
+      "app_lock": {
+        "title": "应用锁",
+        "descr": "打开应用时需要指纹、面部、PIN、图案或密码验证",
+        "unavailable": "请先在设备上设置屏幕锁（PIN、图案、密码或生物识别）才能使用此选项",
+        "confirm_reason": "验证身份以更改应用锁",
+        "unlock_reason": "解锁 Monekin",
+        "locked": "Monekin 已锁定",
+        "unlock": "解锁"
+      },
       "private_mode_at_launch": "启动隐私模式",
       "private_mode_at_launch_descr": "默认以隐私模式启动此应用",
       "private_mode": "隐私模式",

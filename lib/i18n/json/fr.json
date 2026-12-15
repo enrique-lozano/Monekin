@@ -1568,6 +1568,15 @@
     },
     "SECURITY": {
       "title": "Sécurité",
+      "app_lock": {
+        "title": "Verrouillage de l'app",
+        "descr": "Demande votre empreinte, votre visage, votre code PIN, votre schéma ou votre mot de passe pour ouvrir l'application",
+        "unavailable": "Configurez un verrouillage de l'écran (code PIN, schéma, mot de passe ou biométrie) sur votre appareil pour utiliser cette option",
+        "confirm_reason": "Confirmez votre identité pour modifier le verrouillage de l'app",
+        "unlock_reason": "Déverrouiller Monekin",
+        "locked": "Monekin est verrouillé",
+        "unlock": "Déverrouiller"
+      },
       "private_mode_at_launch": "Mode privé au démarrage",
       "private_mode_at_launch_descr": "Lancer l'application en mode privé par défaut",
       "private_mode": "Mode privé",

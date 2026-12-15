@@ -1594,6 +1594,15 @@
     },
     "SECURITY": {
       "title": "安全",
+      "app_lock": {
+        "title": "應用程式鎖定",
+        "descr": "開啟應用程式時需要指紋、臉部、PIN、圖形或密碼驗證",
+        "unavailable": "請先在裝置上設定螢幕鎖定（PIN、圖形、密碼或生物辨識）才能使用此選項",
+        "confirm_reason": "驗證身分以變更應用程式鎖定",
+        "unlock_reason": "解除鎖定 Monekin",
+        "locked": "Monekin 已鎖定",
+        "unlock": "解除鎖定"
+      },
       "private_mode_at_launch": "啟動時啟用的隱私模式",
       "private_mode_at_launch_descr": "默認以隱私模式啟動應用程序",
       "private_mode": "隱私模式",

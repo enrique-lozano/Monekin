@@ -1570,6 +1570,15 @@
     },
     "SECURITY": {
       "title": "Sicherheit",
+      "app_lock": {
+        "title": "App-Sperre",
+        "descr": "Fordere deinen Fingerabdruck, dein Gesicht, PIN, Muster oder Passwort an, um die App zu öffnen",
+        "unavailable": "Richte auf deinem Gerät eine Bildschirmsperre (PIN, Muster, Passwort oder Biometrie) ein, um diese Option zu nutzen",
+        "confirm_reason": "Bestätige deine Identität, um die App-Sperre zu ändern",
+        "unlock_reason": "Monekin entsperren",
+        "locked": "Monekin ist gesperrt",
+        "unlock": "Entsperren"
+      },
       "private_mode_at_launch": "Privatmodus beim Start",
       "private_mode_at_launch_descr": "Starte die App standardmäßig im privaten Modus",
       "private_mode": "Privatmodus",

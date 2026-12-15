@@ -1570,6 +1570,15 @@
     },
     "SECURITY": {
       "title": "Sicurezza",
+      "app_lock": {
+        "title": "Blocco app",
+        "descr": "Richiedi impronta, volto, PIN, sequenza o password per aprire l'app",
+        "unavailable": "Imposta un blocco schermo (PIN, sequenza, password o biometria) sul dispositivo per usare questa opzione",
+        "confirm_reason": "Conferma la tua identità per modificare il blocco dell'app",
+        "unlock_reason": "Sblocca Monekin",
+        "locked": "Monekin è bloccato",
+        "unlock": "Sblocca"
+      },
       "private_mode_at_launch": "Modalità privata all'avvio",
       "private_mode_at_launch_descr": "Avvia l'app in modalità privata per impostazione predefinita",
       "private_mode": "Modalità privata",

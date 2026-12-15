@@ -1563,6 +1563,15 @@
     },
     "SECURITY": {
       "title": "Biztonság",
+      "app_lock": {
+        "title": "Alkalmazászár",
+        "descr": "Kérje ujjlenyomat, arc, PIN-kód, minta vagy jelszó megadását az alkalmazás megnyitásához",
+        "unavailable": "Állítson be képernyőzárat (PIN-kód, minta, jelszó vagy biometria) az eszközön a funkció használatához",
+        "confirm_reason": "Erősítse meg személyazonosságát az alkalmazászár módosításához",
+        "unlock_reason": "Monekin feloldása",
+        "locked": "A Monekin zárolva van",
+        "unlock": "Feloldás"
+      },
       "private_mode_at_launch": "Privát mód indításkor",
       "private_mode_at_launch_descr": "Az alkalmazás alapértelmezés szerinti indítása privát módban",
       "private_mode": "Privát mód",

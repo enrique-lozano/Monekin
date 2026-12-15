@@ -1563,6 +1563,15 @@
     },
     "SECURITY": {
       "title": "Güvenlik",
+      "app_lock": {
+        "title": "Uygulama kilidi",
+        "descr": "Uygulamayı açmak için parmak izi, yüz, PIN, desen veya şifre iste",
+        "unavailable": "Bu seçeneği kullanmak için cihazınızda ekran kilidi (PIN, desen, şifre veya biyometrik) ayarlayın",
+        "confirm_reason": "Uygulama kilidini değiştirmek için kimliğinizi doğrulayın",
+        "unlock_reason": "Monekin'in kilidini aç",
+        "locked": "Monekin kilitli",
+        "unlock": "Kilidi aç"
+      },
       "private_mode_at_launch": "Başlangıçta özel mod",
       "private_mode_at_launch_descr": "Uygulamayı varsayılan olarak özel modda başlatın",
       "private_mode": "Özel mod",
