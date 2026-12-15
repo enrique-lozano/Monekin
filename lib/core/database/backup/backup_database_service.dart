@@ -12,6 +12,7 @@ import 'package:monekin/core/database/services/transaction/transaction_service.d
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/account/account.dart';
 import 'package:monekin/core/models/transaction/transaction.dart';
+import 'package:monekin/core/services/plus/plus_service.dart';
 import 'package:monekin/core/utils/logger.dart';
 import 'package:monekin/main.dart';
 import 'package:path/path.dart' as path;
@@ -233,6 +234,7 @@ class BackupDatabaseService {
     await UserSettingService.instance.initializeGlobalStateMap();
     await AppDataService.instance.initializeGlobalStateMap();
     await AutoBackupService.instance.resetAfterRestore();
+    await PlusService.instance.onBackupRestored();
     appStateKey.currentState?.refreshAppState();
 
     return true;
