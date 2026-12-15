@@ -84,6 +84,10 @@ enum SettingKey {
   /// Number of automatic backups to keep in the folder (the oldest ones are
   /// deleted). Defaults to 5
   autoBackupKeep,
+
+  /// Whether the exchange rates are updated automatically once a day (needs
+  /// Monekin Plus). Could be '1' (true) or '0' (false)
+  autoUpdateExchangeRates,
 }
 
 final Map<SettingKey, String?> appStateSettings = {};

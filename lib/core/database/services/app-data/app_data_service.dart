@@ -29,6 +29,9 @@ enum AppDataKey {
 
   /// Anonymous ID that RevenueCat uses to know who owns Monekin Plus
   plusId,
+
+  /// ISO 8601 date of the last automatic exchange rates update attempt
+  exchangeRatesAutoUpdateLastDate,
 }
 
 final Map<AppDataKey, String?> appStateData = {};
