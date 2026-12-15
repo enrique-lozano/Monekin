@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
 import 'package:monekin/core/utils/logger.dart';
+import 'package:monekin/core/utils/uuid.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:uuid/uuid.dart';
 
 /// Tells the whole app whether Monekin Plus is active. Purchases are tracked
 /// by RevenueCat under an anonymous Plus ID, so no account is needed.
@@ -47,10 +47,7 @@ class PlusService {
   /// showing the Plus plans or restoring purchases.
   Future<void> connect() async {
     if (appStateData[AppDataKey.plusId] == null) {
-      await AppDataService.instance.setItem(
-        AppDataKey.plusId,
-        const Uuid().v4(),
-      );
+      await AppDataService.instance.setItem(AppDataKey.plusId, generateUUID());
     }
     await _syncPlusId();
   }
