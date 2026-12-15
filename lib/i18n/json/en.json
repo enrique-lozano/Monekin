@@ -1818,9 +1818,12 @@
     "active": {
       "title": "Plus is active",
       "plan": "Plus is active · {{plan}} plan",
+      "your_plan": "{{plan}} plan",
       "renews_on": "Renews on {{date}}",
       "ends_on": "Ends on {{date}}",
-      "manage": "Manage subscription"
+      "manage": "Manage subscription",
+      "plus_id": "Your Plus ID",
+      "included": "Included in your plan"
     },
     "welcome": {
       "title": "Welcome to Plus!",

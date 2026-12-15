@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/plus/widgets/plus_benefits.dart';
+import 'package:monekin/app/plus/widgets/plus_id_field.dart';
 import 'package:monekin/app/plus/widgets/plus_plan_option.dart';
 import 'package:monekin/app/plus/widgets/plus_wordmark.dart';
 import 'package:monekin/app/settings/help_us_page.dart';
@@ -109,19 +109,7 @@ class _PlusPageState extends State<PlusPage> {
       contentParagraphs: [
         Text(t.plus.welcome.descr),
         Text(t.plus.welcome.plus_id_descr),
-        SelectableText(
-          plusId,
-          style: Theme.of(context).textTheme.bodyMedium!
-              .copyWith(fontFamily: 'monospace', fontWeight: FontWeight.w600),
-        ),
-        TextButton.icon(
-          icon: const Icon(Icons.copy_rounded),
-          label: Text(t.plus.welcome.copy_plus_id),
-          onPressed: () async {
-            await Clipboard.setData(ClipboardData(text: plusId));
-            MonekinSnackbar.success(SnackbarParams(t.plus.welcome.copied));
-          },
-        ),
+        PlusIdField(plusId: plusId),
       ],
     );
   }
@@ -157,15 +145,24 @@ class _PlusPageState extends State<PlusPage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: 24,
                       children: [
-                        const _PlusHeader(),
+                        _PlusHeader(
+                          description: isActive
+                              ? t.plus.welcome.descr
+                              : t.plus.header_descr,
+                          footer: isActive && !plus.isFreeOnThisPlatform
+                              ? _buildActivePlan()
+                              : null,
+                        ),
                         if (plus.isFreeOnThisPlatform)
                           InlineInfoCard(
                             text: t.plus.free_on_windows,
                             mode: InlineInfoCardMode.info,
                           )
-                        else if (isActive)
-                          _buildActivePlan()
-                        else ...[
+                        else if (isActive) ...[
+                          if (plus.plusId != null) _buildPlusId(plus.plusId!),
+                          _buildIncluded(),
+                          _buildSecondaryActions(),
+                        ] else ...[
                           const PlusBenefits(),
                           if (!_canPurchase)
                             InlineInfoCard(
@@ -249,7 +246,7 @@ class _PlusPageState extends State<PlusPage> {
       alignment: WrapAlignment.center,
       spacing: 8,
       children: [
-        if (_canPurchase)
+        if (_canPurchase && !plus.isPlusActive)
           TextButton(
             style: style,
             onPressed: _isBusy ? null : _restore,
@@ -304,44 +301,98 @@ class _PlusPageState extends State<PlusPage> {
   }
 
   Widget _buildActivePlan() {
+    final colors = AppColors.of(context);
+    final textTheme = Theme.of(context).textTheme;
+
     final plan = plus.activePlan;
     final managementUrl = plus.managementUrl;
     final expiration = DateTime.tryParse(plan?.expirationDate ?? '');
 
-    return Card.outlined(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 10,
           children: [
-            Text(
-              t.plus.active.title,
-              style: Theme.of(context).textTheme.titleMedium,
+            Icon(Icons.verified_rounded, color: colors.onPlus),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    plan != null
+                        ? t.plus.active.your_plan(
+                            plan: planName(plan.productIdentifier),
+                          )
+                        : t.plus.active.title,
+                    style: textTheme.titleSmall!.copyWith(
+                      color: colors.onPlus,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (expiration != null)
+                    Text(
+                      (plan!.willRenew
+                          ? t.plus.active.renews_on
+                          : t.plus.active.ends_on)(
+                        date: DateFormat.yMMMd().format(expiration.toLocal()),
+                      ),
+                      style: textTheme.bodySmall!.copyWith(
+                        color: colors.onPlus.withValues(alpha: 0.8),
+                      ),
+                    ),
+                ],
+              ),
             ),
-            if (plan != null)
-              Text(t.plus.active.plan(plan: planName(plan.productIdentifier))),
-            if (expiration != null)
-              Text(
-                (plan!.willRenew
-                    ? t.plus.active.renews_on
-                    : t.plus.active.ends_on)(
-                  date: DateFormat.yMMMd().format(expiration.toLocal()),
-                ),
-                style: TextStyle(color: AppColors.of(context).textHint),
-              ),
-            if (managementUrl != null && expiration != null) ...[
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.open_in_new_rounded),
-                label: Text(t.plus.active.manage),
-                onPressed: () => openExternalURL(context, managementUrl),
-              ),
-            ],
           ],
         ),
-      ),
+        if (managementUrl != null && expiration != null)
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: colors.onPlus,
+              foregroundColor: colors.plusStart,
+            ),
+            icon: const Icon(Icons.open_in_new_rounded),
+            label: Text(t.plus.active.manage),
+            onPressed: () => openExternalURL(context, managementUrl),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildPlusId(String plusId) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [
+        Text(
+          t.plus.active.plus_id,
+          style: Theme.of(context).textTheme.titleSmall!
+              .copyWith(fontWeight: FontWeight.w700),
+        ),
+        Text(
+          t.plus.welcome.plus_id_descr,
+          style: Theme.of(context).textTheme.bodySmall!
+              .copyWith(color: AppColors.of(context).textHint),
+        ),
+        PlusIdField(plusId: plusId),
+      ],
+    );
+  }
+
+  Widget _buildIncluded() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: [
+        Text(
+          t.plus.active.included,
+          style: Theme.of(context).textTheme.titleSmall!
+              .copyWith(fontWeight: FontWeight.w700),
+        ),
+        const PlusBenefits(),
+      ],
     );
   }
 }
@@ -373,7 +424,12 @@ String planName(String productId) {
 }
 
 class _PlusHeader extends StatelessWidget {
-  const _PlusHeader();
+  const _PlusHeader({required this.description, this.footer});
+
+  final String description;
+
+  /// Shown under the description, like the current plan
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -406,11 +462,12 @@ class _PlusHeader extends StatelessWidget {
                 children: [
                   const PlusWordmark(large: true, onGradient: true),
                   Text(
-                    t.plus.header_descr,
+                    description,
                     style: textTheme.bodyMedium!.copyWith(
                       color: colors.onPlus.withValues(alpha: 0.92),
                     ),
                   ),
+                  if (footer != null) ...[const SizedBox(height: 8), footer!],
                 ],
               ),
             ),

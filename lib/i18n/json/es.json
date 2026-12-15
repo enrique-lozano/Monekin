@@ -1798,9 +1798,12 @@
     "active": {
       "title": "Plus está activo",
       "plan": "Plus está activo · Plan {{plan}}",
+      "your_plan": "Plan {{plan}}",
       "renews_on": "Se renueva el {{date}}",
       "ends_on": "Termina el {{date}}",
-      "manage": "Gestionar suscripción"
+      "manage": "Gestionar suscripción",
+      "plus_id": "Tu Plus ID",
+      "included": "Incluido en tu plan"
     },
     "welcome": {
       "title": "¡Bienvenido a Plus!",
