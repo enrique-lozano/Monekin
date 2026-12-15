@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
 import 'package:monekin/core/utils/logger.dart';
 import 'package:monekin/core/utils/uuid.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -31,12 +33,35 @@ class PlusService {
   /// Plus ID that RevenueCat is currently using, `null` if not configured
   String? _plusId;
 
+  CustomerInfo? _customerInfo;
+
   Stream<bool> get isPlusActiveStream => _isPlusActive.stream.distinct();
   bool get isPlusActive => _isPlusActive.value;
 
+  /// Plus is included for free on Windows, for now
+  bool get isFreeOnThisPlatform => !kIsWeb && Platform.isWindows;
+
+  String? get plusId => appStateData[AppDataKey.plusId];
+
+  /// The purchase that gives Plus, `null` if Plus is not active
+  EntitlementInfo? get activePlan =>
+      _customerInfo?.entitlements.active[_entitlementId];
+
+  /// Store page to manage the subscription, `null` if there is none
+  String? get managementUrl => _customerInfo?.managementURL;
+
+  /// Plus is sold in Google Play only, so other installs (APKs from other
+  /// sources, other platforms) can't buy it. Debug builds can, for testing.
+  Future<bool> get canPurchase async {
+    if (kIsWeb || !Platform.isAndroid) return false;
+
+    return kDebugMode ||
+        (await PackageInfo.fromPlatform()).installerStore ==
+            'com.android.vending';
+  }
+
   Future<void> init() async {
-    // Plus is included for free on Windows, for now
-    if (!kIsWeb && Platform.isWindows) {
+    if (isFreeOnThisPlatform) {
       _isPlusActive.add(true);
     } else {
       await _syncPlusId();
@@ -59,6 +84,27 @@ class PlusService {
       await AppDataService.instance.setItem(AppDataKey.plusId, _plusId);
     }
     await _syncPlusId();
+  }
+
+  /// The plans that can be bought, `null` if they can't be loaded
+  Future<Offering?> getPlans() async {
+    await connect();
+    return (await Purchases.getOfferings()).current;
+  }
+
+  /// Buys a plan. Returns `false` if the user cancels the purchase.
+  Future<bool> purchase(Package plan) async {
+    try {
+      final result = await Purchases.purchase(PurchaseParams.package(plan));
+      _onCustomerInfo(result.customerInfo);
+      return true;
+    } on PlatformException catch (e) {
+      if (PurchasesErrorHelper.getErrorCode(e) ==
+          PurchasesErrorCode.purchaseCancelledError) {
+        return false;
+      }
+      rethrow;
+    }
   }
 
   /// Transfers the purchases of the store account to the current Plus ID
@@ -98,6 +144,7 @@ class PlusService {
   }
 
   void _onCustomerInfo(CustomerInfo info) {
+    _customerInfo = info;
     _isPlusActive.add(info.entitlements.active.containsKey(_entitlementId));
   }
 }

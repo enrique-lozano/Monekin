@@ -82,9 +82,8 @@ class _SettingsPageState extends State<SettingsPage> {
               //color: Theme.of(context).colorScheme.surfaceContainer,
               child: Text(
                 t.settings.app_structures.title,
-                style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                  color: AppColors.of(context).textBody,
-                ),
+                style: Theme.of(context).textTheme.titleSmall!
+                    .copyWith(color: AppColors.of(context).textBody),
               ),
             ),
             _SettingRouteTile(
