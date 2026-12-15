@@ -7,9 +7,11 @@ import 'package:monekin/app/currencies/exchange_rate_details.dart';
 import 'package:monekin/app/currencies/exchange_rate_form.dart';
 import 'package:monekin/app/currencies/widgets/currency_manager_menu.dart';
 import 'package:monekin/app/layout/page_framework.dart';
+import 'package:monekin/app/plus/plus.page.dart';
 import 'package:monekin/app/settings/widgets/settings_list_utils.dart';
 import 'package:monekin/core/database/services/currency/currency_service.dart';
 import 'package:monekin/core/database/services/exchange-rate/exchange_rate_service.dart';
+import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/extensions/date.extensions.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
 import 'package:monekin/core/models/currency/currency.dart';
@@ -17,9 +19,12 @@ import 'package:monekin/core/presentation/animations/animated_expanded.dart';
 import 'package:monekin/core/presentation/helpers/snackbar.dart';
 import 'package:monekin/core/presentation/widgets/confirm_dialog.dart';
 import 'package:monekin/core/presentation/widgets/currency_selector_modal.dart';
+import 'package:monekin/core/presentation/widgets/plus_badge.dart';
 import 'package:monekin/core/routes/route_utils.dart';
+import 'package:monekin/core/services/exchange-rate/auto_exchange_rate_update_service.dart';
 import 'package:monekin/core/services/exchange-rate/exchange_rate_sync.dart';
 import 'package:monekin/core/services/exchange-rate/frankfurter_client.dart';
+import 'package:monekin/core/services/plus/plus_service.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:skeletonizer/skeletonizer.dart' hide Skeleton;
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
@@ -110,6 +115,20 @@ class _CurrencyManagerPageState extends State<CurrencyManagerPage> {
     } finally {
       if (mounted) setState(() => _updatingRates = false);
     }
+  }
+
+  Future<void> _toggleAutoUpdate(bool enable) async {
+    if (enable && !PlusPage.requirePlus()) return;
+
+    await UserSettingService.instance.setItem(
+      SettingKey.autoUpdateExchangeRates,
+      enable ? '1' : '0',
+    );
+
+    if (mounted) setState(() {});
+
+    // Updated right away, so the user doesn't have to wait until tomorrow
+    if (enable) await AutoExchangeRateUpdateService.instance.runIfDue();
   }
 
   Widget _buildLastUpdate(DateTime date) {
@@ -280,6 +299,25 @@ class _CurrencyManagerPageState extends State<CurrencyManagerPage> {
               },
             ),
             createListSeparator(context, t.currencies.exchange_rates),
+
+            StreamBuilder(
+              stream: PlusService.instance.isPlusActiveStream,
+              initialData: PlusService.instance.isPlusActive,
+              builder: (context, snapshot) => SwitchListTile(
+                title: Row(
+                  spacing: 8,
+                  children: [
+                    Flexible(child: Text(t.currencies.auto_update)),
+                    const PlusBadge(),
+                  ],
+                ),
+                subtitle: Text(t.currencies.auto_update_descr),
+                value:
+                    snapshot.data! &&
+                    AutoExchangeRateUpdateService.instance.isEnabled,
+                onChanged: _toggleAutoUpdate,
+              ),
+            ),
 
             StreamBuilder(
               stream: ExchangeRateService.instance.getExchangeRates(),
