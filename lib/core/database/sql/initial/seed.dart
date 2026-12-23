@@ -33,6 +33,7 @@ const Map<SettingKey, String?> initialUserSettings = {
   SettingKey.autoBackupEnabled: '0',
   SettingKey.autoBackupFrequency: 'weekly',
   SettingKey.autoBackupKeep: '5',
+  SettingKey.autoUpdateExchangeRates: '0',
 };
 
 // TODO: Pref currency missing, maybe we should initialise it too
