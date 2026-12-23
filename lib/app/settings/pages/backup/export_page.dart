@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
+import 'package:monekin/app/reports/pdf_report.page.dart';
 import 'package:monekin/app/settings/widgets/settings_list_utils.dart';
 import 'package:monekin/core/database/backup/backup_database_service.dart';
 import 'package:monekin/core/database/services/transaction/transaction_service.dart';
@@ -10,6 +11,7 @@ import 'package:monekin/core/presentation/animations/animated_expanded.dart';
 import 'package:monekin/core/presentation/helpers/snackbar.dart';
 import 'package:monekin/core/presentation/styles/button_styles.dart';
 import 'package:monekin/core/presentation/widgets/persistent_footer_button.dart';
+import 'package:monekin/core/presentation/widgets/plus_badge.dart';
 import 'package:monekin/core/presentation/widgets/transaction_filter/transaction_filter_set.dart';
 import 'package:monekin/core/presentation/widgets/transaction_filter/transaction_filter_sheet_modal.dart';
 import 'package:monekin/core/utils/logger.dart';
@@ -261,6 +263,20 @@ class _ExportDataPageState extends State<ExportDataPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // A readable document, unlike the formats below
+            ListTile(
+              leading: const Icon(Icons.picture_as_pdf_rounded),
+              title: Row(
+                spacing: 8,
+                children: [
+                  Flexible(child: Text(t.pdf_report.title)),
+                  const PlusBadge(),
+                ],
+              ),
+              subtitle: Text(t.pdf_report.descr),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => PdfReportPage.open(),
+            ),
             createListSeparator(context, t.backup.export.type_of_export),
             RadioGroup(
               onChanged: (v) {

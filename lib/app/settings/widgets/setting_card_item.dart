@@ -12,6 +12,7 @@ class SettingCardItem extends StatelessWidget {
     required this.onTap,
     this.mainAxis = Axis.vertical,
     this.isPrimary = false,
+    this.badge,
   });
 
   final String title;
@@ -20,6 +21,9 @@ class SettingCardItem extends StatelessWidget {
   final Function() onTap;
   final Axis mainAxis;
   final bool isPrimary;
+
+  /// Shown next to the title
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -63,14 +67,23 @@ class SettingCardItem extends StatelessWidget {
                       : CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleMedium,
-                      softWrap: false,
-                      overflow: TextOverflow.fade,
-                      textAlign: mainAxis == Axis.vertical
-                          ? TextAlign.center
-                          : TextAlign.start,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 8,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            title,
+                            style: Theme.of(context).textTheme.titleMedium,
+                            softWrap: false,
+                            overflow: TextOverflow.fade,
+                            textAlign: mainAxis == Axis.vertical
+                                ? TextAlign.center
+                                : TextAlign.start,
+                          ),
+                        ),
+                        ?badge,
+                      ],
                     ),
                     if (subtitle != null)
                       Text(

@@ -1837,5 +1837,78 @@
       "copy_plus_id": "Copy Plus ID",
       "copied": "Plus ID copied"
     }
+  },
+  "PDF_REPORT": {
+    "title": "PDF report",
+    "descr": "A readable summary of a period, to save, share or print",
+    "document_title": "Financial report",
+    "period": "Period",
+    "accounts": "Accounts",
+    "all_accounts": "All accounts",
+    "sections_title": "Sections",
+    "create": "Create report",
+    "preview": "Preview",
+    "save": "Save",
+    "saved": "Report saved in {{x}}",
+    "no_sections": "Select at least one section",
+    "font_error": "Your data uses characters that need an extra font. Connect to the internet once to download it.",
+    "filters_applied": "Filtered by",
+    "filters_no_balances": "Balances are not shown because filters other than accounts are applied.",
+    "filter_search": "Search: {{x}}",
+    "filter_amount": "Amount",
+    "filter_recurrent": "Recurrent",
+    "filter_debt": "Debt",
+    "filter_assets": "Assets",
+    "generated_on": "Generated on {{date}}",
+    "page": "Page {{page}} of {{total}}",
+    "rate_note": "Amounts in {{currency}}, converted with the exchange rates of {{date}}.",
+    "amounts_in": "Amounts in {{currency}}.",
+    "in_progress": "This period is still in progress.",
+    "no_transactions": "There are no transactions in this period.",
+    "SECTIONS": {
+      "summary": "Summary",
+      "summary_descr": "Income, expenses, result and highlights",
+      "cash_flow": "Cash flow",
+      "cash_flow_descr": "Balances and how money moved",
+      "categories": "Income and expenses by category",
+      "categories_descr": "Totals by category and subcategory",
+      "ledger": "Ledger",
+      "ledger_descr": "Every transaction, by date"
+    },
+    "SUMMARY": {
+      "result": "Period result",
+      "vs_previous": "{{percent}} vs previous period",
+      "saved": "You saved {{amount}}, {{percent}} of your income.",
+      "overspent": "You spent {{amount}} more than you earned.",
+      "spent_more": "You spent {{percent}} more than in the previous period.",
+      "spent_less": "You spent {{percent}} less than in the previous period.",
+      "biggest_increase": "The biggest increase was in {{category}}: {{amount}} more.",
+      "top_category": "{{category}} was your biggest expense, {{percent}} of the total."
+    },
+    "CASH_FLOW": {
+      "starting_balance": "Starting balance",
+      "ending_balance": "Ending balance",
+      "income": "Income",
+      "expense": "Expenses",
+      "transfers": "Net transfers",
+      "other": "Other changes",
+      "other_note": "Other changes include investments, market value, exchange rate differences and the opening balance of new accounts.",
+      "by_account": "By account",
+      "over_time": "Income and expenses over time",
+      "account": "Account",
+      "starting_short": "Start",
+      "ending_short": "End"
+    },
+    "TABLE": {
+      "category": "Category",
+      "count": "No.",
+      "amount": "Amount",
+      "share": "Share",
+      "total": "Total",
+      "others": "Others",
+      "date": "Date",
+      "concept": "Concept",
+      "account": "Account"
+    }
   }
 }

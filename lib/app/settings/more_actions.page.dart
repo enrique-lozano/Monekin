@@ -6,6 +6,7 @@ import 'package:monekin/app/debts/debts_page.dart';
 import 'package:monekin/app/goals/goals_page.dart';
 import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/plus/widgets/plus_card.dart';
+import 'package:monekin/app/reports/pdf_report.page.dart';
 import 'package:monekin/app/securities/securities_list_page.dart';
 import 'package:monekin/app/settings/about.page.dart';
 import 'package:monekin/app/settings/settings_page.dart';
@@ -15,6 +16,7 @@ import 'package:monekin/app/transactions/list/recurrent_transactions_page.dart';
 import 'package:monekin/core/models/debt/debt.dart';
 import 'package:monekin/core/models/goal/goal.dart';
 import 'package:monekin/core/presentation/responsive/breakpoints.dart';
+import 'package:monekin/core/presentation/widgets/plus_badge.dart';
 import 'package:monekin/core/routes/destinations.dart';
 import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
@@ -47,6 +49,14 @@ class _MoreActionsPageState extends State<MoreActionsPage> {
               icon: Icons.settings_rounded,
               mainAxis: Axis.horizontal,
               onTap: () => RouteUtils.pushRoute(const SettingsPage()),
+            ),
+            SettingCardItem(
+              title: t.pdf_report.title,
+              subtitle: t.pdf_report.descr,
+              icon: Icons.picture_as_pdf_rounded,
+              mainAxis: Axis.horizontal,
+              badge: const PlusBadge(),
+              onTap: () => PdfReportPage.open(),
             ),
             SettingCardItem(
               title: t.currencies.currency_manager,

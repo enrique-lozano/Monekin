@@ -1826,5 +1826,78 @@
       "copy_plus_id": "Copiar Plus ID",
       "copied": "Plus ID copiado"
     }
+  },
+  "PDF_REPORT": {
+    "title": "Informe PDF",
+    "descr": "Un resumen legible de un periodo, para guardar, compartir o imprimir",
+    "document_title": "Informe financiero",
+    "period": "Periodo",
+    "accounts": "Cuentas",
+    "all_accounts": "Todas las cuentas",
+    "sections_title": "Secciones",
+    "create": "Crear informe",
+    "preview": "Vista previa",
+    "save": "Guardar",
+    "saved": "Informe guardado en {{x}}",
+    "no_sections": "Selecciona al menos una sección",
+    "font_error": "Tus datos usan caracteres que necesitan una fuente adicional. Conéctate a internet una vez para descargarla.",
+    "filters_applied": "Filtrado por",
+    "filters_no_balances": "No se muestran los saldos porque hay filtros que no son de cuentas.",
+    "filter_search": "Búsqueda: {{x}}",
+    "filter_amount": "Importe",
+    "filter_recurrent": "Recurrentes",
+    "filter_debt": "Deuda",
+    "filter_assets": "Activos",
+    "generated_on": "Generado el {{date}}",
+    "page": "Página {{page}} de {{total}}",
+    "rate_note": "Importes en {{currency}}, convertidos con los tipos de cambio del {{date}}.",
+    "amounts_in": "Importes en {{currency}}.",
+    "in_progress": "Este periodo aún no ha terminado.",
+    "no_transactions": "No hay transacciones en este periodo.",
+    "SECTIONS": {
+      "summary": "Resumen",
+      "summary_descr": "Ingresos, gastos, resultado y datos destacados",
+      "cash_flow": "Flujo de efectivo",
+      "cash_flow_descr": "Saldos y cómo se ha movido el dinero",
+      "categories": "Ingresos y gastos por categoría",
+      "categories_descr": "Totales por categoría y subcategoría",
+      "ledger": "Libro de movimientos",
+      "ledger_descr": "Todas las transacciones, por fecha"
+    },
+    "SUMMARY": {
+      "result": "Resultado del periodo",
+      "vs_previous": "{{percent}} vs periodo anterior",
+      "saved": "Has ahorrado {{amount}}, un {{percent}} de tus ingresos.",
+      "overspent": "Has gastado {{amount}} más de lo que has ingresado.",
+      "spent_more": "Has gastado un {{percent}} más que en el periodo anterior.",
+      "spent_less": "Has gastado un {{percent}} menos que en el periodo anterior.",
+      "biggest_increase": "La mayor subida fue en {{category}}: {{amount}} más.",
+      "top_category": "{{category}} fue tu mayor gasto, un {{percent}} del total."
+    },
+    "CASH_FLOW": {
+      "starting_balance": "Saldo inicial",
+      "ending_balance": "Saldo final",
+      "income": "Ingresos",
+      "expense": "Gastos",
+      "transfers": "Transferencias netas",
+      "other": "Otros cambios",
+      "other_note": "Otros cambios incluye inversiones, valor de mercado, diferencias de cambio y el saldo de apertura de las cuentas nuevas.",
+      "by_account": "Por cuenta",
+      "over_time": "Ingresos y gastos en el tiempo",
+      "account": "Cuenta",
+      "starting_short": "Inicio",
+      "ending_short": "Final"
+    },
+    "TABLE": {
+      "category": "Categoría",
+      "count": "Núm.",
+      "amount": "Importe",
+      "share": "Peso",
+      "total": "Total",
+      "others": "Otras",
+      "date": "Fecha",
+      "concept": "Concepto",
+      "account": "Cuenta"
+    }
   }
 }
