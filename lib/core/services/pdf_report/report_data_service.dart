@@ -236,22 +236,7 @@ class ReportDataService {
     // Open ranges have nothing to compare with
     if (start == null || end == null) return null;
 
-    final DateTime? prevStart;
-    final DateTime? prevEnd;
-
-    if (period.datePeriod.periodType == PeriodType.dateRange) {
-      // The same number of days, right before. `getPrevDates` moves custom
-      // ranges forward instead.
-      prevStart = DateTime(
-        start.year,
-        start.month,
-        start.day - end.dayDifference(start),
-      );
-      prevEnd = start;
-    } else {
-      (prevStart, prevEnd) = period.getPrevDates();
-    }
-
+    final (prevStart, prevEnd) = period.getPrevDates();
     if (prevStart == null || prevEnd == null) return null;
 
     final transactions = await _getTransactions(filters, prevStart, prevEnd);
