@@ -1,5 +1,6 @@
 package com.monekin.app
 
+import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.os.Build
@@ -25,6 +26,12 @@ class MainActivity: FlutterFragmentActivity() {
             }
     }
 
+    /** The Plus widgets and the layout of their previews, which have the ribbon */
+    private val plusWidgets = listOf(
+        AccountBalanceWidgetProvider::class.java to R.layout.widget_account_balance,
+        BudgetsWidgetProvider::class.java to R.layout.widget_budgets,
+    )
+
     /**
      * The widget picker shows a "Plus" ribbon in the previews of the Plus widgets.
      * Android 15+ lets the app generate the previews, so the ribbon is hidden for
@@ -40,14 +47,17 @@ class MainActivity: FlutterFragmentActivity() {
         val state = "$isPlus-${packageManager.getPackageInfo(packageName, 0).lastUpdateTime}"
         if (prefs.getString("preview_state", null) == state) return
 
-        val preview = RemoteViews(packageName, R.layout.widget_account_balance)
-        preview.setViewVisibility(R.id.widget_plus_ribbon, if (isPlus) View.GONE else View.VISIBLE)
+        val manager = getSystemService(AppWidgetManager::class.java)
+        val applied = plusWidgets.map { (provider, layout) ->
+            val preview = RemoteViews(packageName, layout)
+            preview.setViewVisibility(R.id.widget_plus_ribbon, if (isPlus) View.GONE else View.VISIBLE)
 
-        val applied = getSystemService(android.appwidget.AppWidgetManager::class.java).setWidgetPreview(
-            ComponentName(this, AccountBalanceWidgetProvider::class.java),
-            AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN,
-            preview,
-        )
+            manager.setWidgetPreview(
+                ComponentName(this, provider),
+                AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN,
+                preview,
+            )
+        }.all { it }
 
         if (applied) prefs.edit().putString("preview_state", state).apply()
     }

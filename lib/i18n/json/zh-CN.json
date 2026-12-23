@@ -767,11 +767,11 @@
     },
     "update-rates-manual-kept": "您手动输入的汇率不会被覆盖。",
     "update-rates-up-to-date": "您的汇率已是最新",
-    "remove-all-rates-warning": "此操作无法撤销，将删除所有货币的全部已保存汇率。货币、账户和交易不会被删除。换算后的余额和统计数据可能会发生变化。",
-    "delete-rates-error": "无法删除汇率。请重试。",
     "update-rates-supported-up-to-date": "支持的汇率已是最新",
     "update-rates-unavailable": "{{currencies}} 的自动汇率不可用。请手动输入这些汇率。",
     "update-rates-error": "无法连接汇率服务。请检查网络连接后重试。",
+    "auto-update": "自动更新",
+    "auto-update-descr": "每天一次，在您打开应用时",
     "updated-today": "今天已更新",
     "updated-days-ago": {
       "one": "1 天前",
@@ -815,6 +815,8 @@
       "already-exists": "具有此代码的货币已存在。您可能想要编辑它"
     },
     "delete-all-success": "删除汇率成功",
+    "remove-all-rates-warning": "此操作无法撤销，将删除所有货币的全部已保存汇率。货币、账户和交易不会被删除。换算后的余额和统计数据可能会发生变化。",
+    "delete-rates-error": "无法删除汇率。请重试。",
     "historical": "历史汇率",
     "historical-empty": "没有找到该货币的历史汇率",
     "exchange-rate": "汇率",
@@ -1732,6 +1734,11 @@
     "quick_add": "新交易",
     "open_app": "打开 Monekin",
     "choose_budget": "选择预算",
-    "no_budgets": "请先在 Monekin 中创建预算"
+    "choose_budgets": "最多选择 3 个预算",
+    "no_budgets": "请先在 Monekin 中创建预算",
+    "choose_account": "选择账户",
+    "no_accounts": "请先在 Monekin 中创建账户",
+    "requires_plus": "需要 Monekin Plus",
+    "unlock": "解锁"
   }
 }

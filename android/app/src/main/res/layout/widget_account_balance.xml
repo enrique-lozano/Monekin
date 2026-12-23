@@ -77,75 +77,7 @@
             android:textSize="11sp" />
     </LinearLayout>
 
-    <!-- Shown instead of the content when the user doesn't have Plus -->
-    <LinearLayout
-        android:id="@+id/widget_locked"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="14dp"
-        android:visibility="gone">
+    <include layout="@layout/widget_plus_locked" />
 
-        <ImageView
-            android:id="@+id/widget_lock"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_widget_lock" />
-
-        <TextView
-            android:id="@+id/widget_locked_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="Requires Monekin Plus"
-            android:textColor="@color/widget_on_background"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/widget_locked_cta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/widget_plus_pill"
-            android:paddingStart="16dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="6dp"
-            android:text="Unlock"
-            android:textColor="@color/widget_on_plus"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <!-- Corner ribbon of the widget picker preview -->
-    <FrameLayout
-        android:id="@+id/widget_plus_ribbon"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:layout_gravity="top|end">
-
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@null"
-            android:src="@drawable/widget_plus_ribbon" />
-
-        <TextView
-            android:layout_width="40dp"
-            android:layout_height="14dp"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="22dp"
-            android:layout_marginTop="15dp"
-            android:gravity="center"
-            android:rotation="45"
-            android:text="PLUS"
-            android:textColor="@color/widget_on_plus"
-            android:textSize="9sp"
-            android:textStyle="bold" />
-    </FrameLayout>
+    <include layout="@layout/widget_plus_ribbon" />
 </FrameLayout>

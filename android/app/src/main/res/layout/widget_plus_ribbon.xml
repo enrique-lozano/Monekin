@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Corner ribbon of the widget picker preview of the Plus widgets -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_plus_ribbon"
+    android:layout_width="64dp"
+    android:layout_height="64dp"
+    android:layout_gravity="top|end">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:src="@drawable/widget_plus_ribbon" />
+
+    <TextView
+        android:layout_width="40dp"
+        android:layout_height="14dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="22dp"
+        android:layout_marginTop="15dp"
+        android:gravity="center"
+        android:rotation="45"
+        android:text="PLUS"
+        android:textColor="@color/widget_on_plus"
+        android:textSize="9sp"
+        android:textStyle="bold" />
+</FrameLayout>

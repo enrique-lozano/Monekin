@@ -767,11 +767,11 @@
     },
     "update-rates-manual-kept": "Az Ön által megadott árfolyamok soha nem íródnak felül.",
     "update-rates-up-to-date": "Az árfolyamai már naprakészek",
-    "remove-all-rates-warning": "Ez a művelet nem vonható vissza, és minden pénznem összes mentett árfolyamát törli. A pénznemek, számlák és tranzakciók nem törlődnek. Az átváltott egyenlegek és statisztikák megváltozhatnak.",
-    "delete-rates-error": "Nem sikerült törölni az árfolyamokat. Próbálja újra.",
     "update-rates-supported-up-to-date": "A támogatott árfolyamok már naprakészek",
     "update-rates-unavailable": "Nem érhetők el automatikus árfolyamok ezekhez a pénznemekhez: {{currencies}}. Adja meg ezeket az árfolyamokat kézzel.",
     "update-rates-error": "Az árfolyamszolgáltatás nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "auto-update": "Automatikus frissítés",
+    "auto-update-descr": "Naponta egyszer, az alkalmazás megnyitásakor",
     "updated-today": "Ma frissítve",
     "updated-days-ago": {
       "one": "1 napja",
@@ -815,6 +815,8 @@
       "already-exists": "Már létezik ilyen kóddal rendelkező pénznem. Érdemes lehet szerkeszteni"
     },
     "delete-all-success": "Az árfolyamok sikeresen törlésre kerültek",
+    "remove-all-rates-warning": "Ez a művelet nem vonható vissza, és minden pénznem összes mentett árfolyamát törli. A pénznemek, számlák és tranzakciók nem törlődnek. Az átváltott egyenlegek és statisztikák megváltozhatnak.",
+    "delete-rates-error": "Nem sikerült törölni az árfolyamokat. Próbálja újra.",
     "historical": "Árfolyamtörténetek",
     "historical-empty": "Ehhez a pénznemhez nem található történelmi átváltási árfolyam",
     "exchange-rate": "Árfolyam",
@@ -1733,6 +1735,11 @@
     "quick_add": "Új tranzakció",
     "open_app": "Monekin megnyitása",
     "choose_budget": "Válassz költségvetést",
-    "no_budgets": "Először hozz létre egy költségvetést a Monekinben"
+    "choose_budgets": "Válassz legfeljebb 3 költségvetést",
+    "no_budgets": "Először hozz létre egy költségvetést a Monekinben",
+    "choose_account": "Válassz számlát",
+    "no_accounts": "Először hozz létre egy számlát a Monekinben",
+    "requires_plus": "Monekin Plus szükséges",
+    "unlock": "Feloldás"
   }
 }

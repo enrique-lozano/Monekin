@@ -767,11 +767,11 @@
     },
     "update-rates-manual-kept": "Sizin girdiğiniz kurların üzerine asla yazılmaz.",
     "update-rates-up-to-date": "Döviz kurlarınız zaten güncel",
-    "remove-all-rates-warning": "Bu işlem geri alınamaz ve tüm para birimleri için kaydedilen tüm döviz kurlarını siler. Para birimleri, hesaplar ve işlemler silinmez. Dönüştürülen bakiyeler ve istatistikler değişebilir.",
-    "delete-rates-error": "Döviz kurları silinemedi. Tekrar deneyin.",
     "update-rates-supported-up-to-date": "Desteklenen döviz kurları zaten güncel",
     "update-rates-unavailable": "{{currencies}} için otomatik döviz kurları mevcut değil. Bu kurları elle girin.",
     "update-rates-error": "Döviz kuru hizmetine ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+    "auto-update": "Otomatik güncelleme",
+    "auto-update-descr": "Günde bir kez, uygulamayı açtığında",
     "updated-today": "Bugün güncellendi",
     "updated-days-ago": {
       "one": "1 gün önce",
@@ -815,6 +815,8 @@
       "already-exists": "Bu koda sahip bir para birimi zaten mevcut. Düzenlemek isteyebilirsiniz"
     },
     "delete-all-success": "Döviz kurları başarıyla silindi",
+    "remove-all-rates-warning": "Bu işlem geri alınamaz ve tüm para birimleri için kaydedilen tüm döviz kurlarını siler. Para birimleri, hesaplar ve işlemler silinmez. Dönüştürülen bakiyeler ve istatistikler değişebilir.",
+    "delete-rates-error": "Döviz kurları silinemedi. Tekrar deneyin.",
     "historical": "Geçmiş oranlar",
     "historical-empty": "Bu para birimi için geçmiş döviz kuru bulunamadı",
     "exchange-rate": "Döviz kuru",
@@ -1733,6 +1735,11 @@
     "quick_add": "Yeni işlem",
     "open_app": "Monekin'i aç",
     "choose_budget": "Bir bütçe seç",
-    "no_budgets": "Önce Monekin'de bir bütçe oluştur"
+    "choose_budgets": "En fazla 3 bütçe seç",
+    "no_budgets": "Önce Monekin'de bir bütçe oluştur",
+    "choose_account": "Bir hesap seç",
+    "no_accounts": "Önce Monekin'de bir hesap oluştur",
+    "requires_plus": "Monekin Plus gerekli",
+    "unlock": "Kilidi aç"
   }
 }

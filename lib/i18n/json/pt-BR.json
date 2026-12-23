@@ -753,6 +753,8 @@
     "currency-manager": "Gerenciador de moedas",
     "currency-manager.descr": "Configure sua moeda e suas taxas de câmbio em relação a outras moedas",
     "preferred-currency": "Moeda principal / preferida",
+    "auto-update": "Atualização automática",
+    "auto-update-descr": "Uma vez por dia, ao abrir o app",
     "tap-to-change-preferred-currency": "Toque para alterar",
     "change-preferred-currency-title": "Alterar moeda principal",
     "change-preferred-currency-msg": "Todas as estatísticas e orçamentos serão exibidos nesta moeda a partir de agora. As contas e transações manterão a moeda original. Todas as taxas de câmbio salvas serão excluídas se você executar esta ação. Deseja continuar?",
@@ -1563,5 +1565,16 @@
       "donate.err": "Ops! Parece que ocorreu um erro ao receber seu pagamento",
       "report": "Relatar bugs, enviar sugestões..."
     }
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Nova transação",
+    "open_app": "Abrir o Monekin",
+    "choose_budget": "Escolha um orçamento",
+    "choose_budgets": "Escolha até 3 orçamentos",
+    "no_budgets": "Crie um orçamento no Monekin primeiro",
+    "choose_account": "Escolha uma conta",
+    "no_accounts": "Crie uma conta no Monekin primeiro",
+    "requires_plus": "Requer o Monekin Plus",
+    "unlock": "Desbloquear"
   }
 }

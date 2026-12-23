@@ -1771,6 +1771,7 @@
     "quick_add": "New transaction",
     "open_app": "Open Monekin",
     "choose_budget": "Choose a budget",
+    "choose_budgets": "Choose up to 3 budgets",
     "no_budgets": "Create a budget in Monekin first",
     "choose_account": "Choose an account",
     "no_accounts": "Create an account in Monekin first",
