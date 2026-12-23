@@ -136,7 +136,7 @@
           "one": "Repetición",
           "other": "Repeticiones"
         },
-        "diary": "Diaría",
+        "diary": "Diaria",
         "monthly": "Mensual",
         "annually": "Anual",
         "quaterly": "Trimestral",
@@ -217,6 +217,16 @@
       "account-title": "Vamos a crear tu primera cuenta",
       "account-descr": "Las cuentas guardan tu dinero, como una cuenta bancaria o tu cartera. Necesitas una para añadir transacciones.",
       "account-action": "Crear cuenta"
+    },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 cambio sin copia de seguridad",
+        "other": "{{n}} cambios sin copia de seguridad"
+      },
+      "title-never": "Aún no tienes ninguna copia de seguridad",
+      "descr": "No pierdas tus datos si le pasa algo a tu dispositivo.",
+      "action": "Hacer una copia",
+      "dismiss": "Descartar"
     },
     "filter-transactions": "Filtrar transacciones",
     "hello-day": "Buenos días,",
@@ -832,6 +842,8 @@
     "update-rates-supported-up-to-date": "Los tipos de cambio disponibles ya están al día",
     "update-rates-unavailable": "No hay tipos de cambio automáticos para {{currencies}}. Introduce estos tipos manualmente.",
     "update-rates-error": "No se pudo conectar con el servicio de tipos de cambio. Comprueba tu conexión e inténtalo de nuevo.",
+    "auto-update": "Actualización automática",
+    "auto-update-descr": "Una vez al día, al abrir la app",
     "updated-today": "Actualizado hoy",
     "updated-days-ago": {
       "one": "hace 1 día",
@@ -1422,6 +1434,27 @@
   "BACKUP": {
     "no_file_selected": "Ningún archivo seleccionado",
     "no_directory_selected": "Ningún directorio seleccionado",
+    "AUTO": {
+      "title": "Copias de seguridad automáticas",
+      "descr": "Guarda una copia de tus datos en la carpeta que elijas.",
+      "enable": "Hacer copias automáticamente",
+      "enable_descr": "Se comprueba al abrir o salir de la app",
+      "frequency": "Frecuencia",
+      "settings": "Ajustes",
+      "folder": "Carpeta de copias",
+      "no_folder": "Ninguna carpeta seleccionada",
+      "keep": "Copias a conservar",
+      "keep_descr": "Las más antiguas se eliminan",
+      "status": "Estado",
+      "last_backup": "Última copia",
+      "never": "Nunca",
+      "last_failed": "La última copia falló: {{error}}",
+      "backup_now": "Hacer copia ahora",
+      "success": "Copia guardada",
+      "active": "Activas",
+      "inactive": "No activas",
+      "rename_warning": "Los archivos \"monekin_autobackup_…\" de esta carpeta los gestiona la app. No les cambies el nombre."
+    },
     "EXPORT": {
       "title": "Exportar datos",
       "title.short": "Exportar",
@@ -1446,14 +1479,14 @@
       "title": "Importar tus datos",
       "title.short": "Importar",
       "restore-backup": "Restaurar copia de seguridad",
-      "restore-backup-descr": "Importa una base de datos anteriormente guardada desde Monekin. Esta acción remplazará cualquier dato actual de la aplicación por los nuevos datos",
+      "restore-backup-descr": "Reemplaza tus datos actuales",
       "restore-backup-warn.description": "Al importar una nueva base de datos, perderas toda la información actualmente guardada en la app. Se recomienda hacer una copia de seguridad antes de continuar. No subas aquí ningún fichero cuyo origen no conozcas, sube solo ficheros que hayas descargado previamente desde Monekin",
       "restore-backup-warn.title": "Sobreescribir todos los datos",
       "select-other-file": "Selecciona otro fichero",
       "tap-to-select-file": "Pulsa para seleccionar un archivo",
       "MANUAL-IMPORT": {
         "title": "Importar desde CSV",
-        "descr": "Trae tus transacciones desde otra app o desde cualquier archivo .csv",
+        "descr": "Desde otra app o un .csv",
         "defaultAccount": "Cuenta por defecto",
         "defaultCategory": "Categoría por defecto",
         "defaultTags": "Etiquetas por defecto",
@@ -1610,12 +1643,37 @@
     },
     "SECURITY": {
       "title": "Seguridad",
+      "app_lock": {
+        "title": "Bloqueo de la app",
+        "descr": "Pide tu huella, cara, PIN, patrón o contraseña para abrir la app",
+        "unavailable": "Configura un bloqueo de pantalla (PIN, patrón, contraseña o biometría) en tu dispositivo para usar esta opción",
+        "confirm_reason": "Confirma tu identidad para cambiar el bloqueo de la app",
+        "unlock_reason": "Desbloquea Monekin",
+        "locked": "Monekin está bloqueado",
+        "unlock": "Desbloquear"
+      },
       "private_mode_at_launch": "Modo privado al arrancar",
       "private_mode_at_launch_descr": "Arranca la app en modo privado por defecto",
       "private_mode": "Modo privado",
       "private_mode_descr": "Oculta todos los valores monetarios",
       "private_mode_activated": "Modo privado activado",
       "private_mode_deactivated": "Modo privado desactivado"
+    },
+    "NOTIFICATIONS": {
+      "menu_title": "Notificaciones",
+      "menu_descr": "Recordatorios de movimientos pendientes",
+      "permission_denied": "Las notificaciones están desactivadas",
+      "permission_denied_descr": "Toca para permitirlas en los ajustes del sistema y recibir los recordatorios",
+      "reminders": "Recordatorios",
+      "time": "Hora del recordatorio",
+      "PENDING": {
+        "title": "Movimientos pendientes",
+        "descr": "Recibe un recordatorio cuando venza un movimiento"
+      },
+      "INACTIVITY": {
+        "title": "Inactividad",
+        "descr": "Recibe un recordatorio si llevas varios días sin registrar movimientos"
+      }
     },
     "TRANSACTIONS": {
       "menu_title": "Transacciones",
@@ -1687,7 +1745,7 @@
       "DELETE-ALL": {
         "title": "Eliminar datos",
         "action": "Eliminar mis datos",
-        "descr": "Devuelve la app a su estado inicial: elimina tus cuentas, transacciones, presupuestos, objetivos, deudas, categorías y perfil, y te lleva de nuevo al onboarding. Es útil para borrar los datos de ejemplo.",
+        "descr": "Vuelve al estado inicial",
         "confirm-title": "Alto ahí, padawan ⚠️⚠️",
         "confirm-descr": "¿Seguro que quieres continuar? Todos tus datos se eliminarán de forma permanente y no se podrán recuperar.",
         "final-confirm-title": "Un último paso ⚠️⚠️",
@@ -1727,6 +1785,174 @@
       "donate.success": "Donación realizada. Muchas gracias por tu contribución! ❤️",
       "donate.err": "Ups! Parece que ha habido un error a la hora de recibir tu pago",
       "report": "Reporta errores, deja sugerencias..."
+    }
+  },
+  "WHATS_NEW": {
+    "title": "Nueva actualización",
+    "version": "Versión {{version}}",
+    "and_more": "…y más",
+    "full_notes": "Notas de la versión completas",
+    "got_it": "Entendido",
+    "page_subtitle": "Lo que ha cambiado en cada versión de Monekin. Las versiones con solo correcciones de errores o mejoras menores pueden no aparecer aquí. Consulta las <a href='https://github.com/enrique-lozano/Monekin/releases'>notas completas en GitHub</a> para ver todos los detalles.",
+    "load_error": "No se pudieron cargar las notas de la versión",
+    "view_on_github": "Ver en GitHub",
+    "about_entry": "Novedades"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Recordatorios",
+    "channel_descr": "Recordatorios sobre movimientos pendientes, presupuestos e inactividad",
+    "pending_title": "Movimientos pendientes",
+    "pending_body": {
+      "one": "Un movimiento vence hoy y espera tu confirmación",
+      "other": "{{n}} movimientos vencen hoy y esperan tu confirmación"
+    },
+    "inactivity_title": "Es hora de registrar tus movimientos",
+    "inactivity_body": "Llevas {{days}} días sin añadir movimientos",
+    "auto_backup_failed_title": "Falló la copia de seguridad automática",
+    "auto_backup_failed_body": "Abre Monekin y revisa la carpeta de copias"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Nueva transacción",
+    "open_app": "Abrir Monekin",
+    "choose_budget": "Elige un presupuesto",
+    "choose_budgets": "Elige hasta 3 presupuestos",
+    "no_budgets": "Primero crea un presupuesto en Monekin",
+    "choose_account": "Elige una cuenta",
+    "no_accounts": "Primero crea una cuenta en Monekin",
+    "requires_plus": "Requiere Monekin Plus",
+    "unlock": "Desbloquear"
+  },
+  "PLUS": {
+    "title": "Monekin Plus",
+    "badge": "Plus",
+    "badge_hint": "Función de Plus. Abrir Monekin Plus",
+    "header_descr": "Extras sobre todo lo que sigue siendo gratis, y una forma de apoyar a Monekin.",
+    "card_descr": "Copias diarias, más widgets, informes PDF y más. Pruébalo gratis durante 1 mes.",
+    "free_on_windows": "Plus está incluido gratis en Windows. ¡Disfruta de todas sus funciones!",
+    "free_on_windows_short": "Incluido gratis en Windows",
+    "not_available": "Plus se puede comprar en la versión de Monekin de Google Play.",
+    "plans_error": "No se han podido cargar los planes. Comprueba tu conexión e inténtalo de nuevo.",
+    "start_trial": "Empezar mi mes gratis",
+    "subscribe": "Suscribirme",
+    "buy_lifetime": "Comprar Plus de por vida",
+    "trial_note": "Gratis durante 1 mes, después {{price}}. Cancela cuando quieras en Google Play.",
+    "renew_note": "{{price}}, se renueva automáticamente. Cancela cuando quieras en Google Play.",
+    "lifetime_note": "Un único pago, Plus para siempre.",
+    "restore": "Restaurar compras",
+    "restore_success": "Plus restaurado",
+    "restore_none": "No se ha encontrado ninguna compra de Plus en esta cuenta de Google",
+    "other_ways_to_help": "Otras formas de ayudar",
+    "plans": {
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "lifetime": "De por vida",
+      "per_month": "{{price}}/mes",
+      "per_year": "{{price}}/año",
+      "once": "{{price}}, un único pago",
+      "save": "Ahorra un {{percent}} %",
+      "free_month": "1 mes gratis"
+    },
+    "benefits": {
+      "backups": "Copias automáticas diarias",
+      "backups_descr": "Gratis: semanales",
+      "widgets": "Más widgets de inicio",
+      "widgets_descr": "Gratis: Añadir rápido y Este mes",
+      "rates": "Tipos de cambio automáticos",
+      "rates_descr": "Se actualizan cada día. Gratis: con un toque",
+      "pdf_reports": "Informes PDF",
+      "pdf_reports_descr": "Solo con Plus",
+      "support": "Apoyas el desarrollo de Monekin",
+      "support_descr": "Para que Monekin siga siendo libre, sin anuncios ni rastreo"
+    },
+    "active": {
+      "title": "Plus está activo",
+      "plan": "Plus está activo · Plan {{plan}}",
+      "your_plan": "Plan {{plan}}",
+      "renews_on": "Se renueva el {{date}}",
+      "ends_on": "Termina el {{date}}",
+      "manage": "Gestionar suscripción",
+      "plus_id": "Tu Plus ID",
+      "included": "Incluido en tu plan"
+    },
+    "welcome": {
+      "title": "¡Bienvenido a Plus!",
+      "descr": "Gracias por apoyar a Monekin. Ya tienes todas las funciones de Plus.",
+      "plus_id_descr": "Este es tu Plus ID. Se incluye en tus copias de seguridad y lleva Plus a tus otros dispositivos y plataformas:",
+      "copy_plus_id": "Copiar Plus ID",
+      "copied": "Plus ID copiado"
+    }
+  },
+  "PDF_REPORT": {
+    "title": "Informe PDF",
+    "descr": "Un resumen legible de un periodo, para guardar, compartir o imprimir",
+    "document_title": "Informe financiero",
+    "period": "Periodo",
+    "accounts": "Cuentas",
+    "all_accounts": "Todas las cuentas",
+    "sections_title": "Secciones",
+    "create": "Crear informe",
+    "preview": "Vista previa",
+    "save": "Guardar",
+    "saved": "Informe guardado en {{x}}",
+    "no_sections": "Selecciona al menos una sección",
+    "font_error": "Tus datos usan caracteres que necesitan una fuente adicional. Conéctate a internet una vez para descargarla.",
+    "filters_applied": "Filtrado por",
+    "filters_no_balances": "No se muestran los saldos porque hay filtros que no son de cuentas.",
+    "filter_search": "Búsqueda: {{x}}",
+    "filter_amount": "Importe",
+    "filter_recurrent": "Recurrentes",
+    "filter_debt": "Deuda",
+    "filter_assets": "Activos",
+    "generated_on": "Generado el {{date}}",
+    "page": "Página {{page}} de {{total}}",
+    "rate_note": "Importes en {{currency}}, convertidos con los tipos de cambio del {{date}}.",
+    "amounts_in": "Importes en {{currency}}.",
+    "in_progress": "Este periodo aún no ha terminado.",
+    "no_transactions": "No hay transacciones en este periodo.",
+    "SECTIONS": {
+      "summary": "Resumen",
+      "summary_descr": "Ingresos, gastos, resultado y datos destacados",
+      "cash_flow": "Flujo de efectivo",
+      "cash_flow_descr": "Saldos y cómo se ha movido el dinero",
+      "categories": "Ingresos y gastos por categoría",
+      "categories_descr": "Totales por categoría y subcategoría",
+      "ledger": "Libro de movimientos",
+      "ledger_descr": "Todas las transacciones, por fecha"
+    },
+    "SUMMARY": {
+      "result": "Resultado del periodo",
+      "vs_previous": "{{percent}} vs periodo anterior",
+      "saved": "Has ahorrado {{amount}}, un {{percent}} de tus ingresos.",
+      "overspent": "Has gastado {{amount}} más de lo que has ingresado.",
+      "spent_more": "Has gastado un {{percent}} más que en el periodo anterior.",
+      "spent_less": "Has gastado un {{percent}} menos que en el periodo anterior.",
+      "biggest_increase": "La mayor subida fue en {{category}}: {{amount}} más.",
+      "top_category": "{{category}} fue tu mayor gasto, un {{percent}} del total."
+    },
+    "CASH_FLOW": {
+      "starting_balance": "Saldo inicial",
+      "ending_balance": "Saldo final",
+      "income": "Ingresos",
+      "expense": "Gastos",
+      "transfers": "Transferencias netas",
+      "other": "Otros cambios",
+      "other_note": "Otros cambios incluye inversiones, valor de mercado, diferencias de cambio y el saldo de apertura de las cuentas nuevas.",
+      "by_account": "Por cuenta",
+      "over_time": "Ingresos y gastos en el tiempo",
+      "account": "Cuenta",
+      "starting_short": "Inicio",
+      "ending_short": "Final"
+    },
+    "TABLE": {
+      "category": "Categoría",
+      "count": "Núm.",
+      "amount": "Importe",
+      "share": "Peso",
+      "total": "Total",
+      "others": "Otras",
+      "date": "Fecha",
+      "concept": "Concepto",
+      "account": "Cuenta"
     }
   }
 }

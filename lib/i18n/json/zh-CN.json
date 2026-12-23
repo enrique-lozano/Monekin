@@ -214,6 +214,16 @@
       "account-descr": "账户用于存放您的资金，例如银行账户或钱包。添加交易前需要先有一个账户。",
       "account-action": "创建账户"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "有 1 项更改未备份",
+        "other": "有 {{n}} 项更改未备份"
+      },
+      "title-never": "您还没有任何备份",
+      "descr": "别因设备出问题而丢失数据。",
+      "action": "创建备份",
+      "dismiss": "忽略"
+    },
     "title": "面板",
     "filter-transactions": "筛选交易",
     "hello-day": "您好，",
@@ -757,11 +767,11 @@
     },
     "update-rates-manual-kept": "您手动输入的汇率不会被覆盖。",
     "update-rates-up-to-date": "您的汇率已是最新",
-    "remove-all-rates-warning": "此操作无法撤销，将删除所有货币的全部已保存汇率。货币、账户和交易不会被删除。换算后的余额和统计数据可能会发生变化。",
-    "delete-rates-error": "无法删除汇率。请重试。",
     "update-rates-supported-up-to-date": "支持的汇率已是最新",
     "update-rates-unavailable": "{{currencies}} 的自动汇率不可用。请手动输入这些汇率。",
     "update-rates-error": "无法连接汇率服务。请检查网络连接后重试。",
+    "auto-update": "自动更新",
+    "auto-update-descr": "每天一次，在您打开应用时",
     "updated-today": "今天已更新",
     "updated-days-ago": {
       "one": "1 天前",
@@ -805,6 +815,8 @@
       "already-exists": "具有此代码的货币已存在。您可能想要编辑它"
     },
     "delete-all-success": "删除汇率成功",
+    "remove-all-rates-warning": "此操作无法撤销，将删除所有货币的全部已保存汇率。货币、账户和交易不会被删除。换算后的余额和统计数据可能会发生变化。",
+    "delete-rates-error": "无法删除汇率。请重试。",
     "historical": "历史汇率",
     "historical-empty": "没有找到该货币的历史汇率",
     "exchange-rate": "汇率",
@@ -1341,6 +1353,27 @@
   "BACKUP": {
     "no_file_selected": "未选择文件",
     "no_directory_selected": "未选择目录",
+    "AUTO": {
+      "title": "自动备份",
+      "descr": "将您的数据副本保存到您选择的文件夹中。",
+      "enable": "启用自动备份",
+      "enable_descr": "在您打开或离开应用时检查",
+      "frequency": "频率",
+      "settings": "设置",
+      "folder": "备份文件夹",
+      "no_folder": "未选择文件夹",
+      "keep": "保留的备份数量",
+      "keep_descr": "最旧的备份将被删除",
+      "status": "状态",
+      "last_backup": "上次备份",
+      "never": "从未",
+      "last_failed": "上次备份失败：{{error}}",
+      "backup_now": "立即备份",
+      "success": "备份已保存",
+      "active": "已启用",
+      "inactive": "未启用",
+      "rename_warning": "此文件夹中名为“monekin_autobackup_…”的文件由应用管理，请勿重命名。"
+    },
     "EXPORT": {
       "title": "导出您的数据",
       "title.short": "导出",
@@ -1365,14 +1398,14 @@
       "title": "导入您的数据",
       "title.short": "导入",
       "restore-backup": "恢复备份",
-      "restore-backup-descr": "导入一个从 Monekin 保存的数据库。此操作将用新数据覆盖当前应用数据",
+      "restore-backup-descr": "替换您当前的数据",
       "restore-backup-warn.description": "导入新数据库时，您将丟失应用中当前保存的所有数据。建议在继续之前进行备份。请勿在此上传任何来源不明的文件，仅上传您之前从 Monekin 下载的文件",
       "restore-backup-warn.title": "覆盖所有数据",
       "select-other-file": "选择其它文件",
       "tap-to-select-file": "点击选择文件",
       "MANUAL-IMPORT": {
         "title": "从 CSV 导入",
-        "descr": "从其他应用或任意 .csv 文件导入您的交易",
+        "descr": "来自其他应用或 .csv 文件",
         "defaultAccount": "默认账户",
         "defaultCategory": "默认类别",
         "defaultTags": "默认标签",
@@ -1529,12 +1562,37 @@
     },
     "SECURITY": {
       "title": "安全",
+      "app_lock": {
+        "title": "应用锁",
+        "descr": "打开应用时需要指纹、面部、PIN、图案或密码验证",
+        "unavailable": "请先在设备上设置屏幕锁（PIN、图案、密码或生物识别）才能使用此选项",
+        "confirm_reason": "验证身份以更改应用锁",
+        "unlock_reason": "解锁 Monekin",
+        "locked": "Monekin 已锁定",
+        "unlock": "解锁"
+      },
       "private_mode_at_launch": "启动隐私模式",
       "private_mode_at_launch_descr": "默认以隐私模式启动此应用",
       "private_mode": "隐私模式",
       "private_mode_descr": "隐藏所有金额",
       "private_mode_activated": "隐私模式已启用",
       "private_mode_deactivated": "隐私模式已禁用"
+    },
+    "NOTIFICATIONS": {
+      "menu_title": "通知",
+      "menu_descr": "待处理交易的提醒",
+      "permission_denied": "通知已关闭",
+      "permission_denied_descr": "点按以在系统设置中允许通知并接收提醒",
+      "reminders": "提醒",
+      "time": "提醒时间",
+      "PENDING": {
+        "title": "待处理交易",
+        "descr": "交易到期时收到提醒"
+      },
+      "INACTIVITY": {
+        "title": "未活动",
+        "descr": "如果几天没有记录任何交易，将收到提醒"
+      }
     },
     "TRANSACTIONS": {
       "menu_title": "交易",
@@ -1610,7 +1668,7 @@
         "confirm-descr": "确定要继续吗？所有数据都将被永久删除且无法恢复。",
         "final-confirm-title": "最后一步 ⚠️⚠️",
         "success": "您的数据已删除",
-        "descr": "将应用重置为全新安装状态：删除您的账户、交易、预算、目标、债务、分类和个人资料，并带您返回引导页。适合用来清除示例数据。",
+        "descr": "恢复到初始状态",
         "final-confirm-descr": "您的账户、交易、预算、目标、债务、分类、货币和个人资料将被永久删除，应用将恢复到初始状态，且无法恢复。是否同意？",
         "reset-appearance": "同时重置语言和外观"
       }
@@ -1646,6 +1704,114 @@
       "donate.success": "捐款已完成。非常感谢您的贡献！❤️",
       "donate.err": "糟糕！接收您的付款时出现错误",
       "report": "报告错误，留下建议……"
+    }
+  },
+  "WHATS_NEW": {
+    "title": "新的更新",
+    "version": "版本 {{version}}",
+    "and_more": "……以及更多",
+    "full_notes": "完整发布说明",
+    "got_it": "知道了",
+    "page_subtitle": "Monekin 每个版本的变化。仅包含错误修复或小改进的版本可能不会在此列出。请查看 <a href='https://github.com/enrique-lozano/Monekin/releases'>GitHub 上的完整发布说明</a> 了解所有详情。",
+    "load_error": "无法加载发布说明",
+    "view_on_github": "在 GitHub 上查看",
+    "about_entry": "新功能"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "提醒",
+    "channel_descr": "关于待处理交易、预算和未活动的提醒",
+    "pending_title": "待处理交易",
+    "pending_body": {
+      "one": "有 1 笔交易今天到期，等待您确认",
+      "other": "有 {{n}} 笔交易今天到期，等待您确认"
+    },
+    "inactivity_title": "该记录交易了",
+    "inactivity_body": "您已有 {{days}} 天没有添加交易",
+    "auto_backup_failed_title": "自动备份失败",
+    "auto_backup_failed_body": "打开 Monekin 并检查备份文件夹"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "新交易",
+    "open_app": "打开 Monekin",
+    "choose_budget": "选择预算",
+    "choose_budgets": "最多选择 3 个预算",
+    "no_budgets": "请先在 Monekin 中创建预算",
+    "choose_account": "选择账户",
+    "no_accounts": "请先在 Monekin 中创建账户",
+    "requires_plus": "需要 Monekin Plus",
+    "unlock": "解锁"
+  },
+  "PDF_REPORT": {
+    "title": "PDF 报告",
+    "descr": "某一时期的清晰汇总，可保存、分享或打印",
+    "document_title": "财务报告",
+    "period": "时期",
+    "accounts": "账户",
+    "all_accounts": "所有账户",
+    "sections_title": "内容",
+    "create": "生成报告",
+    "preview": "预览",
+    "save": "保存",
+    "saved": "报告已保存到 {{x}}",
+    "no_sections": "请至少选择一项内容",
+    "font_error": "您的数据包含需要额外字体的字符。请联网一次以下载该字体。",
+    "filters_applied": "筛选条件",
+    "filters_no_balances": "由于应用了账户以外的筛选条件，不显示余额。",
+    "filter_search": "搜索：{{x}}",
+    "filter_amount": "金额",
+    "filter_recurrent": "周期性",
+    "filter_debt": "债务",
+    "filter_assets": "资产",
+    "generated_on": "生成于 {{date}}",
+    "page": "第 {{page}} 页，共 {{total}} 页",
+    "rate_note": "金额单位为 {{currency}}，按 {{date}} 的汇率换算。",
+    "amounts_in": "金额单位为 {{currency}}。",
+    "in_progress": "该时期尚未结束。",
+    "no_transactions": "该时期内没有交易。",
+    "SECTIONS": {
+      "summary": "摘要",
+      "summary_descr": "收入、支出、结余和要点",
+      "cash_flow": "现金流",
+      "cash_flow_descr": "余额及资金变动",
+      "categories": "按类别划分的收支",
+      "categories_descr": "类别和子类别合计",
+      "ledger": "明细账",
+      "ledger_descr": "按日期排列的全部交易"
+    },
+    "SUMMARY": {
+      "result": "本期结余",
+      "vs_previous": "较上一期 {{percent}}",
+      "saved": "您节省了 {{amount}}，占收入的 {{percent}}。",
+      "overspent": "您的支出比收入多 {{amount}}。",
+      "spent_more": "您的支出比上一期多 {{percent}}。",
+      "spent_less": "您的支出比上一期少 {{percent}}。",
+      "biggest_increase": "增长最多的是 {{category}}：多了 {{amount}}。",
+      "top_category": "{{category}} 是您最大的支出，占总额的 {{percent}}。"
+    },
+    "CASH_FLOW": {
+      "starting_balance": "期初余额",
+      "ending_balance": "期末余额",
+      "income": "收入",
+      "expense": "支出",
+      "transfers": "转账净额",
+      "other": "其他变动",
+      "other_note": "其他变动包括投资、市值、汇兑差额以及新账户的开户余额。",
+      "by_account": "按账户",
+      "over_time": "收支趋势",
+      "account": "账户",
+      "starting_short": "期初",
+      "ending_short": "期末"
+    },
+    "TABLE": {
+      "category": "类别",
+      "count": "笔数",
+      "amount": "金额",
+      "share": "占比",
+      "total": "合计",
+      "others": "其他",
+      "date": "日期",
+      "concept": "摘要",
+      "account": "账户"
     }
   }
 }

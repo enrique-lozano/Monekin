@@ -214,6 +214,16 @@
       "account-descr": "I conti contengono il tuo denaro, come un conto bancario o il tuo portafoglio. Te ne serve uno per aggiungere transazioni.",
       "account-action": "Crea conto"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 modifica senza backup",
+        "other": "{{n}} modifiche senza backup"
+      },
+      "title-never": "Non hai ancora nessun backup",
+      "descr": "Non perdere i tuoi dati se succede qualcosa al tuo dispositivo.",
+      "action": "Crea un backup",
+      "dismiss": "Ignora"
+    },
     "title": "Dashboard",
     "filter-transactions": "Filtra transazioni",
     "hello-day": "Buongiorno,",
@@ -757,11 +767,11 @@
     },
     "update-rates-manual-kept": "Quelli inseriti da te non vengono mai sovrascritti.",
     "update-rates-up-to-date": "I tuoi tassi di cambio sono già aggiornati",
-    "remove-all-rates-warning": "Questa azione è irreversibile ed eliminerà tutti i tassi di cambio salvati per tutte le valute. Le valute, i conti e le transazioni non verranno eliminati. I saldi convertiti e le statistiche potrebbero cambiare.",
-    "delete-rates-error": "Impossibile eliminare i tassi di cambio. Riprova.",
     "update-rates-supported-up-to-date": "I tassi di cambio supportati sono già aggiornati",
     "update-rates-unavailable": "I tassi di cambio automatici non sono disponibili per {{currencies}}. Inserisci questi tassi manualmente.",
     "update-rates-error": "Impossibile raggiungere il servizio dei tassi di cambio. Controlla la connessione e riprova.",
+    "auto-update": "Aggiornamento automatico",
+    "auto-update-descr": "Una volta al giorno, quando apri l'app",
     "updated-today": "Aggiornato oggi",
     "updated-days-ago": {
       "one": "1 giorno fa",
@@ -805,6 +815,8 @@
       "already-exists": "Esiste già una valuta con questo codice. Potresti volerlo modificare"
     },
     "delete-all-success": "Tassi di cambio eliminati con successo",
+    "remove-all-rates-warning": "Questa azione è irreversibile ed eliminerà tutti i tassi di cambio salvati per tutte le valute. Le valute, i conti e le transazioni non verranno eliminati. I saldi convertiti e le statistiche potrebbero cambiare.",
+    "delete-rates-error": "Impossibile eliminare i tassi di cambio. Riprova.",
     "historical": "Tassi storici",
     "historical-empty": "Nessun tasso di cambio storico trovato per questa valuta",
     "exchange-rate": "Tasso di cambio",
@@ -1349,6 +1361,27 @@
   "BACKUP": {
     "no_file_selected": "Nessun file selezionato",
     "no_directory_selected": "Nessuna directory selezionata",
+    "AUTO": {
+      "title": "Backup automatici",
+      "descr": "Salva una copia dei tuoi dati nella cartella che scegli.",
+      "enable": "Esegui il backup automaticamente",
+      "enable_descr": "Controllato quando apri o chiudi l'app",
+      "frequency": "Frequenza",
+      "settings": "Impostazioni",
+      "folder": "Cartella dei backup",
+      "no_folder": "Nessuna cartella selezionata",
+      "keep": "Backup da conservare",
+      "keep_descr": "I più vecchi vengono eliminati",
+      "status": "Stato",
+      "last_backup": "Ultimo backup",
+      "never": "Mai",
+      "last_failed": "L'ultimo backup non è riuscito: {{error}}",
+      "backup_now": "Esegui backup ora",
+      "success": "Backup salvato",
+      "active": "Attivi",
+      "inactive": "Non attivi",
+      "rename_warning": "I file \"monekin_autobackup_…\" in questa cartella sono gestiti dall'app. Non rinominarli."
+    },
     "EXPORT": {
       "title": "Esporta i tuoi dati",
       "title.short": "Esporta",
@@ -1373,14 +1406,14 @@
       "title": "Importa i tuoi dati",
       "title.short": "Importa",
       "restore-backup": "Ripristina backup",
-      "restore-backup-descr": "Importa un database precedentemente salvato da Monekin. Questa azione sostituirà tutti i dati attuali dell'applicazione con i nuovi dati",
+      "restore-backup-descr": "Sostituisce i tuoi dati attuali",
       "restore-backup-warn.description": "Importando un nuovo database, perderai tutti i dati attualmente salvati nell'app. Si consiglia di effettuare un backup prima di continuare. Non caricare qui alcun file la cui origine non conosci, carica solo file che hai precedentemente scaricato da Monekin",
       "restore-backup-warn.title": "Sovrascrivi tutti i dati",
       "select-other-file": "Seleziona un altro file",
       "tap-to-select-file": "Tocca per selezionare un file",
       "MANUAL-IMPORT": {
         "title": "Importa da CSV",
-        "descr": "Porta le tue transazioni da un'altra app o da qualsiasi file .csv",
+        "descr": "Da un'altra app o un .csv",
         "defaultAccount": "Conto predefinito",
         "defaultCategory": "Categoria predefinita",
         "defaultTags": "Tag predefiniti",
@@ -1537,12 +1570,37 @@
     },
     "SECURITY": {
       "title": "Sicurezza",
+      "app_lock": {
+        "title": "Blocco app",
+        "descr": "Richiedi impronta, volto, PIN, sequenza o password per aprire l'app",
+        "unavailable": "Imposta un blocco schermo (PIN, sequenza, password o biometria) sul dispositivo per usare questa opzione",
+        "confirm_reason": "Conferma la tua identità per modificare il blocco dell'app",
+        "unlock_reason": "Sblocca Monekin",
+        "locked": "Monekin è bloccato",
+        "unlock": "Sblocca"
+      },
       "private_mode_at_launch": "Modalità privata all'avvio",
       "private_mode_at_launch_descr": "Avvia l'app in modalità privata per impostazione predefinita",
       "private_mode": "Modalità privata",
       "private_mode_descr": "Nascondi tutti i valori monetari",
       "private_mode_activated": "Modalità privata attivata",
       "private_mode_deactivated": "Modalità privata disattivata"
+    },
+    "NOTIFICATIONS": {
+      "menu_title": "Notifiche",
+      "menu_descr": "Promemoria per le transazioni in sospeso",
+      "permission_denied": "Le notifiche sono disattivate",
+      "permission_denied_descr": "Tocca per consentirle nelle impostazioni di sistema e ricevere i promemoria",
+      "reminders": "Promemoria",
+      "time": "Ora del promemoria",
+      "PENDING": {
+        "title": "Transazioni in sospeso",
+        "descr": "Ricevi un promemoria quando una transazione è in scadenza"
+      },
+      "INACTIVITY": {
+        "title": "Inattività",
+        "descr": "Ricevi un promemoria se non registri transazioni da qualche giorno"
+      }
     },
     "TRANSACTIONS": {
       "menu_title": "Transazioni",
@@ -1618,7 +1676,7 @@
         "confirm-descr": "Vuoi davvero continuare? Tutti i tuoi dati verranno eliminati definitivamente e non potranno essere recuperati.",
         "final-confirm-title": "Un ultimo passo ⚠️⚠️",
         "success": "I tuoi dati sono stati eliminati",
-        "descr": "Riporta l'app allo stato di una nuova installazione: rimuove i tuoi conti, transazioni, budget, obiettivi, debiti, categorie e il tuo profilo, e ti riporta all'introduzione. Utile per eliminare i dati di esempio.",
+        "descr": "Torna allo stato iniziale",
         "final-confirm-descr": "I tuoi conti, transazioni, budget, obiettivi, debiti, categorie, valute e il tuo profilo verranno eliminati definitivamente e l'app tornerà al suo stato iniziale. Non sarà possibile recuperarli. Sei d'accordo?",
         "reset-appearance": "Reimposta anche lingua e aspetto"
       }
@@ -1654,6 +1712,114 @@
       "donate.success": "Donazione effettuata. Grazie mille per il tuo contributo! ❤️",
       "donate.err": "Oops! Sembra che ci sia stato un errore nel ricevere il tuo pagamento",
       "report": "Segnala bug, lascia suggerimenti..."
+    }
+  },
+  "WHATS_NEW": {
+    "title": "Nuovo aggiornamento",
+    "version": "Versione {{version}}",
+    "and_more": "…e altro ancora",
+    "full_notes": "Note di rilascio complete",
+    "got_it": "Ho capito",
+    "page_subtitle": "Cosa è cambiato in ogni versione di Monekin. Le versioni con solo correzioni di bug o piccoli miglioramenti potrebbero non essere elencate qui. Consulta le <a href='https://github.com/enrique-lozano/Monekin/releases'>note di rilascio complete su GitHub</a> per tutti i dettagli.",
+    "load_error": "Impossibile caricare le note di rilascio",
+    "view_on_github": "Vedi su GitHub",
+    "about_entry": "Novità"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Promemoria",
+    "channel_descr": "Promemoria su transazioni in sospeso, budget e inattività",
+    "pending_title": "Transazioni in sospeso",
+    "pending_body": {
+      "one": "Una transazione scade oggi ed è in attesa della tua conferma",
+      "other": "{{n}} transazioni scadono oggi e sono in attesa della tua conferma"
+    },
+    "inactivity_title": "È ora di registrare le tue transazioni",
+    "inactivity_body": "Non aggiungi transazioni da {{days}} giorni",
+    "auto_backup_failed_title": "Backup automatico non riuscito",
+    "auto_backup_failed_body": "Apri Monekin e controlla la cartella dei backup"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Nuova transazione",
+    "open_app": "Apri Monekin",
+    "choose_budget": "Scegli un budget",
+    "choose_budgets": "Scegli fino a 3 budget",
+    "no_budgets": "Crea prima un budget in Monekin",
+    "choose_account": "Scegli un conto",
+    "no_accounts": "Crea prima un conto in Monekin",
+    "requires_plus": "Richiede Monekin Plus",
+    "unlock": "Sblocca"
+  },
+  "PDF_REPORT": {
+    "title": "Report PDF",
+    "descr": "Un riepilogo leggibile di un periodo, da salvare, condividere o stampare",
+    "document_title": "Report finanziario",
+    "period": "Periodo",
+    "accounts": "Conti",
+    "all_accounts": "Tutti i conti",
+    "sections_title": "Sezioni",
+    "create": "Crea report",
+    "preview": "Anteprima",
+    "save": "Salva",
+    "saved": "Report salvato in {{x}}",
+    "no_sections": "Seleziona almeno una sezione",
+    "font_error": "I tuoi dati usano caratteri che richiedono un font aggiuntivo. Connettiti a internet una volta per scaricarlo.",
+    "filters_applied": "Filtrato per",
+    "filters_no_balances": "I saldi non sono mostrati perché sono applicati filtri diversi dai conti.",
+    "filter_search": "Ricerca: {{x}}",
+    "filter_amount": "Importo",
+    "filter_recurrent": "Ricorrenti",
+    "filter_debt": "Debito",
+    "filter_assets": "Beni",
+    "generated_on": "Generato il {{date}}",
+    "page": "Pagina {{page}} di {{total}}",
+    "rate_note": "Importi in {{currency}}, convertiti con i tassi di cambio del {{date}}.",
+    "amounts_in": "Importi in {{currency}}.",
+    "in_progress": "Questo periodo è ancora in corso.",
+    "no_transactions": "Non ci sono transazioni in questo periodo.",
+    "SECTIONS": {
+      "summary": "Riepilogo",
+      "summary_descr": "Entrate, uscite, risultato e dati salienti",
+      "cash_flow": "Flusso di cassa",
+      "cash_flow_descr": "Saldi e movimenti di denaro",
+      "categories": "Entrate e uscite per categoria",
+      "categories_descr": "Totali per categoria e sottocategoria",
+      "ledger": "Libro dei movimenti",
+      "ledger_descr": "Tutte le transazioni, per data"
+    },
+    "SUMMARY": {
+      "result": "Risultato del periodo",
+      "vs_previous": "{{percent}} rispetto al periodo precedente",
+      "saved": "Hai risparmiato {{amount}}, il {{percent}} delle tue entrate.",
+      "overspent": "Hai speso {{amount}} più di quanto hai guadagnato.",
+      "spent_more": "Hai speso il {{percent}} in più rispetto al periodo precedente.",
+      "spent_less": "Hai speso il {{percent}} in meno rispetto al periodo precedente.",
+      "biggest_increase": "L’aumento maggiore è stato in {{category}}: {{amount}} in più.",
+      "top_category": "{{category}} è stata la tua spesa maggiore, il {{percent}} del totale."
+    },
+    "CASH_FLOW": {
+      "starting_balance": "Saldo iniziale",
+      "ending_balance": "Saldo finale",
+      "income": "Entrate",
+      "expense": "Uscite",
+      "transfers": "Trasferimenti netti",
+      "other": "Altre variazioni",
+      "other_note": "Le altre variazioni includono investimenti, valore di mercato, differenze di cambio e il saldo di apertura dei nuovi conti.",
+      "by_account": "Per conto",
+      "over_time": "Entrate e uscite nel tempo",
+      "account": "Conto",
+      "starting_short": "Inizio",
+      "ending_short": "Fine"
+    },
+    "TABLE": {
+      "category": "Categoria",
+      "count": "N.",
+      "amount": "Importo",
+      "share": "Quota",
+      "total": "Totale",
+      "others": "Altre",
+      "date": "Data",
+      "concept": "Descrizione",
+      "account": "Conto"
     }
   }
 }

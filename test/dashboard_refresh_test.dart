@@ -20,6 +20,7 @@ import 'package:monekin/core/presentation/widgets/page_refresh.dart';
 import 'package:monekin/core/routes/destinations.dart';
 import 'package:monekin/core/utils/unique_app_widgets_keys.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
 void main() {
@@ -29,6 +30,14 @@ void main() {
   final db = AppDB.instance;
 
   setUpAll(() async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Monekin',
+      packageName: 'com.monekin.app',
+      version: '10.3.0',
+      buildNumber: '1003000',
+      buildSignature: '',
+    );
+
     directory = await Directory.systemTemp.createTemp('monekin-refresh-test-');
     binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
       call,

@@ -15,7 +15,7 @@ Have you encountered a bug or thought of a way to improve Monekin? If so, we wil
 
 ### Before Submitting
 
-Before filing an issue or feature request, please take a moment to check if your topic has already been raised. Start by searching through the [open issues](https://github.com/enrique-lozano/Monekin/issues) and [discussions](https://github.com/enrique-lozano/Monekin/discussions) to see if the bug or feature idea has already been reported.
+Before filing an issue or feature request, please take a moment to check if your topic has already been raised. Start by searching through the [open issues and those pending release](https://github.com/enrique-lozano/Monekin/issues?q=is%3Aissue%20(is%3Aopen%20OR%20label%3A%22status%3A%20pending%20release%22)) and [discussions](https://github.com/enrique-lozano/Monekin/discussions) to see if the bug or feature idea has already been reported.
 
 If you find an existing issue or discussion that matches yours, please upvote it by adding a 👍 reaction to the top post. This helps us prioritize issues and feature requests based on community interest. If you have additional relevant details or context to add, feel free to leave a comment, but avoid comments like `"+1"` or `"I have this issue too"`. Use reactions instead to express your support and **keep the discussion clean**.
 

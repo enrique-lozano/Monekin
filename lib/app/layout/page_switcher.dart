@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart' hide BottomNavigationBar;
 import 'package:monekin/app/budgets/budgets_page.dart';
 import 'package:monekin/app/home/widgets/new_transaction_fl_button.dart';
@@ -5,9 +7,11 @@ import 'package:monekin/app/layout/indexed_stacks/fade_indexed_stack.dart';
 import 'package:monekin/app/layout/page_context.dart';
 import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/layout/widgets/app_bottom_bar.dart';
+import 'package:monekin/app/whats_new/whats_new.service.dart';
 import 'package:monekin/core/presentation/animations/animate_fab.dart';
 import 'package:monekin/core/presentation/responsive/breakpoints.dart';
 import 'package:monekin/core/routes/destinations.dart';
+import 'package:monekin/core/services/home_widgets/home_widget_service.dart';
 import 'package:monekin/core/utils/app_utils.dart';
 import 'package:monekin/core/utils/unique_app_widgets_keys.dart';
 
@@ -25,6 +29,27 @@ class PageSwitcher extends StatefulWidget {
 class PageSwitcherState extends State<PageSwitcher> {
   AppMenuDestinationsID? selectedDestination;
   final allDestinations = getAllDestinations();
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(WhatsNewService.instance.showSheetIfNewMinorVersion());
+
+      HomeWidgetService.instance.listenToActions(
+        onQuickAdd: () {
+          if (mounted) onNewTransactionButtonPressed(context);
+        },
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    HomeWidgetService.instance.stopListeningToActions();
+    super.dispose();
+  }
 
   void changePage(AppMenuDestinationsID destination) {
     navigationSidebarKey.currentState?.setSelectedDestination(destination);

@@ -1,82 +1,25 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:monekin/app/settings/purchases/in_app_purchase.dart';
 import 'package:monekin/core/extensions/color.extensions.dart';
 import 'package:monekin/core/presentation/helpers/snackbar.dart';
 import 'package:monekin/core/presentation/theme.dart';
+import 'package:monekin/core/services/plus/plus_service.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 
 import '../../../core/presentation/app_colors.dart';
 
-class DonateButton extends StatefulWidget {
-  const DonateButton({super.key, required this.iapConnection});
+class DonateButton extends StatelessWidget {
+  const DonateButton({super.key});
 
-  final InAppPurchase iapConnection;
-
-  @override
-  State<DonateButton> createState() => _DonateButtonState();
-}
-
-class _DonateButtonState extends State<DonateButton> {
-  StreamSubscription<List<PurchaseDetails>>? _subscription;
-
-  @override
-  void initState() {
-    setUpPurchaseListeners();
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    _subscription?.cancel();
-    super.dispose();
-  }
-
-  setUpPurchaseListeners() async {
-    if (!(await IAPConnection.isAvailable())) return;
-
-    final Stream purchaseUpdated = IAPConnection.instance.purchaseStream;
-
-    _subscription =
-        purchaseUpdated.listen(
-              (purchaseDetailsList) {
-                _listenToPurchaseUpdated(purchaseDetailsList);
-              },
-              onDone: () {
-                _subscription?.cancel();
-              },
-              onError: (error) {
-                MonekinSnackbar.error(
-                  SnackbarParams.fromError(t.more.help_us.donate_err),
-                );
-              },
-            )
-            as StreamSubscription<List<PurchaseDetails>>;
-  }
-
-  void _listenToPurchaseUpdated(List<PurchaseDetails> purchaseDetailsList) {
-    final t = Translations.of(context);
-
-    purchaseDetailsList.forEach((PurchaseDetails purchaseDetails) async {
-      if (purchaseDetails.status == PurchaseStatus.pending) {
-        // LOADING
-      } else {
-        if (purchaseDetails.status == PurchaseStatus.error) {
-          MonekinSnackbar.error(
-            SnackbarParams.fromError(t.more.help_us.donate_err),
-          );
-        } else if (purchaseDetails.status == PurchaseStatus.purchased) {
-          MonekinSnackbar.success(
-            SnackbarParams(t.more.help_us.donate_success),
-          );
-        }
-        if (purchaseDetails.pendingCompletePurchase) {
-          await InAppPurchase.instance.completePurchase(purchaseDetails);
-        }
+  Future<void> _donate() async {
+    try {
+      if (await PlusService.instance.donate()) {
+        MonekinSnackbar.success(SnackbarParams(t.more.help_us.donate_success));
       }
-    });
+    } catch (e) {
+      MonekinSnackbar.error(
+        SnackbarParams.fromError(t.more.help_us.donate_err),
+      );
+    }
   }
 
   @override
@@ -87,45 +30,7 @@ class _DonateButtonState extends State<DonateButton> {
       padding: const EdgeInsets.all(16),
       child: InkWell(
         radius: 8,
-        onTap: () async {
-          if (!(await IAPConnection.isAvailable())) {
-            // TODO: Implement other payment methods
-            MonekinSnackbar.error(
-              SnackbarParams.fromError(
-                'The current platform not supported or the store is not ready yet',
-              ),
-            );
-
-            return;
-          }
-
-          const Set<String> productsIDs = <String>{'donate'};
-
-          final ProductDetailsResponse response = await widget.iapConnection
-              .queryProductDetails(productsIDs);
-
-          if (response.notFoundIDs.isNotEmpty) {
-            MonekinSnackbar.error(
-              SnackbarParams.fromError(
-                "Products not found -> ${response.notFoundIDs.join(',')}",
-              ),
-            );
-
-            return;
-          } else if (response.error != null) {
-            MonekinSnackbar.error(
-              SnackbarParams.fromError(response.error!.message),
-            );
-
-            return;
-          }
-
-          ProductDetails product = response.productDetails[0];
-
-          await InAppPurchase.instance.buyConsumable(
-            purchaseParam: PurchaseParam(productDetails: product),
-          );
-        },
+        onTap: _donate,
         child: Card(
           clipBehavior: Clip.hardEdge,
           margin: const EdgeInsets.all(0),

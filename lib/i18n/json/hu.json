@@ -214,6 +214,16 @@
       "account-descr": "A számlák tartalmazzák a pénzedet, például egy bankszámlát vagy a pénztárcádat. Tranzakciók hozzáadásához szükséged van egyre.",
       "account-action": "Számla létrehozása"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 módosítás mentés nélkül",
+        "other": "{{n}} módosítás mentés nélkül"
+      },
+      "title-never": "Még nincs mentésed",
+      "descr": "Ne veszítsd el az adataidat, ha valami történik az eszközöddel.",
+      "action": "Mentés készítése",
+      "dismiss": "Elvetés"
+    },
     "title": "Kezdőlap",
     "filter-transactions": "Tranzakciók szűrése",
     "hello-day": "Jó reggelt,",
@@ -757,11 +767,11 @@
     },
     "update-rates-manual-kept": "Az Ön által megadott árfolyamok soha nem íródnak felül.",
     "update-rates-up-to-date": "Az árfolyamai már naprakészek",
-    "remove-all-rates-warning": "Ez a művelet nem vonható vissza, és minden pénznem összes mentett árfolyamát törli. A pénznemek, számlák és tranzakciók nem törlődnek. Az átváltott egyenlegek és statisztikák megváltozhatnak.",
-    "delete-rates-error": "Nem sikerült törölni az árfolyamokat. Próbálja újra.",
     "update-rates-supported-up-to-date": "A támogatott árfolyamok már naprakészek",
     "update-rates-unavailable": "Nem érhetők el automatikus árfolyamok ezekhez a pénznemekhez: {{currencies}}. Adja meg ezeket az árfolyamokat kézzel.",
     "update-rates-error": "Az árfolyamszolgáltatás nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "auto-update": "Automatikus frissítés",
+    "auto-update-descr": "Naponta egyszer, az alkalmazás megnyitásakor",
     "updated-today": "Ma frissítve",
     "updated-days-ago": {
       "one": "1 napja",
@@ -805,6 +815,8 @@
       "already-exists": "Már létezik ilyen kóddal rendelkező pénznem. Érdemes lehet szerkeszteni"
     },
     "delete-all-success": "Az árfolyamok sikeresen törlésre kerültek",
+    "remove-all-rates-warning": "Ez a művelet nem vonható vissza, és minden pénznem összes mentett árfolyamát törli. A pénznemek, számlák és tranzakciók nem törlődnek. Az átváltott egyenlegek és statisztikák megváltozhatnak.",
+    "delete-rates-error": "Nem sikerült törölni az árfolyamokat. Próbálja újra.",
     "historical": "Árfolyamtörténetek",
     "historical-empty": "Ehhez a pénznemhez nem található történelmi átváltási árfolyam",
     "exchange-rate": "Árfolyam",
@@ -1342,6 +1354,27 @@
   "BACKUP": {
     "no_file_selected": "Nincs kiválasztva fájl",
     "no_directory_selected": "Nincs kiválasztott könyvtár",
+    "AUTO": {
+      "title": "Automatikus mentések",
+      "descr": "Az adataid másolatát az általad választott mappába menti.",
+      "enable": "Automatikus mentés",
+      "enable_descr": "Az alkalmazás megnyitásakor vagy elhagyásakor ellenőrzi",
+      "frequency": "Gyakoriság",
+      "settings": "Beállítások",
+      "folder": "Mentések mappája",
+      "no_folder": "Nincs mappa kiválasztva",
+      "keep": "Megtartandó mentések",
+      "keep_descr": "A legrégebbiek törlődnek",
+      "status": "Állapot",
+      "last_backup": "Utolsó mentés",
+      "never": "Soha",
+      "last_failed": "Az utolsó mentés sikertelen volt: {{error}}",
+      "backup_now": "Mentés most",
+      "success": "Mentés kész",
+      "active": "Aktív",
+      "inactive": "Inaktív",
+      "rename_warning": "A mappában lévő \"monekin_autobackup_…\" nevű fájlokat az alkalmazás kezeli. Ne nevezd át őket."
+    },
     "EXPORT": {
       "title": "Adatok exportálása",
       "title.short": "Exportálás",
@@ -1366,14 +1399,14 @@
       "title": "Adatok importálása",
       "title.short": "Importálás",
       "restore-backup": "Mentés visszaállítása",
-      "restore-backup-descr": "Importáljon egy korábban mentett adatbázist a Monekinből. Ez a művelet minden jelenlegi alkalmazásadatot lecseréli az új adatokra.",
+      "restore-backup-descr": "Lecseréli a jelenlegi adataidat",
       "restore-backup-warn.description": "Új adatbázis importálásakor az alkalmazásban jelenleg mentett összes adat elveszik. A folytatás előtt ajánlatos biztonsági másolatot készíteni. Ne töltsön fel ide olyan fájlt, amelynek eredetét nem ismeri, csak azokat a fájlokat töltse fel, amelyeket korábban letöltött a Monekin oldaláról.",
       "restore-backup-warn.title": "Az összes adat felülírása",
       "select-other-file": "Másik fájl kiválasztása",
       "tap-to-select-file": "Koppintson a fájl kiválasztásához",
       "MANUAL-IMPORT": {
         "title": "Importálás CSV-ből",
-        "descr": "Hozza át a tranzakcióit egy másik alkalmazásból vagy bármely .csv fájlból",
+        "descr": "Másik alkalmazásból vagy .csv fájlból",
         "defaultAccount": "Alapértelm. számla",
         "defaultCategory": "Alapértelm. kategória",
         "defaultTags": "Alapértelmezett címkék",
@@ -1530,12 +1563,37 @@
     },
     "SECURITY": {
       "title": "Biztonság",
+      "app_lock": {
+        "title": "Alkalmazászár",
+        "descr": "Kérje ujjlenyomat, arc, PIN-kód, minta vagy jelszó megadását az alkalmazás megnyitásához",
+        "unavailable": "Állítson be képernyőzárat (PIN-kód, minta, jelszó vagy biometria) az eszközön a funkció használatához",
+        "confirm_reason": "Erősítse meg személyazonosságát az alkalmazászár módosításához",
+        "unlock_reason": "Monekin feloldása",
+        "locked": "A Monekin zárolva van",
+        "unlock": "Feloldás"
+      },
       "private_mode_at_launch": "Privát mód indításkor",
       "private_mode_at_launch_descr": "Az alkalmazás alapértelmezés szerinti indítása privát módban",
       "private_mode": "Privát mód",
       "private_mode_descr": "Minden pénzösszeg elrejtése",
       "private_mode_activated": "Privát mód aktiválva",
       "private_mode_deactivated": "Privát mód letiltva"
+    },
+    "NOTIFICATIONS": {
+      "menu_title": "Értesítések",
+      "menu_descr": "Emlékeztetők a függőben lévő tranzakciókhoz",
+      "permission_denied": "Az értesítések le vannak tiltva",
+      "permission_denied_descr": "Koppints, hogy engedélyezd őket a rendszerbeállításokban, és megkapd az emlékeztetőket",
+      "reminders": "Emlékeztetők",
+      "time": "Emlékeztető időpontja",
+      "PENDING": {
+        "title": "Függőben lévő tranzakciók",
+        "descr": "Kapj emlékeztetőt, amikor egy tranzakció esedékes"
+      },
+      "INACTIVITY": {
+        "title": "Inaktivitás",
+        "descr": "Kapj emlékeztetőt, ha néhány napja nem rögzítettél tranzakciót"
+      }
     },
     "TRANSACTIONS": {
       "menu_title": "Tranzakciók",
@@ -1611,7 +1669,7 @@
         "confirm-descr": "Biztosan folytatni szeretnéd? Minden adatod véglegesen törlődik, és nem állítható vissza.",
         "final-confirm-title": "Még egy utolsó lépés ⚠️⚠️",
         "success": "Az adataid törölve",
-        "descr": "Az alkalmazást új telepítés állapotába állítja vissza: törli a számláidat, tranzakcióidat, költségkereteidet, céljaidat, adósságaidat, kategóriáidat és a profilodat, és visszavisz a bemutatkozáshoz. Hasznos a mintaadatok eltávolításához.",
+        "descr": "Vissza a kezdeti állapotba",
         "final-confirm-descr": "A számláid, tranzakcióid, költségkereteid, céljaid, adósságaid, kategóriáid, pénznemeid és a profilod véglegesen törlődnek, az alkalmazás pedig visszaáll a kiindulási állapotba. Ez nem vonható vissza. Egyetértesz?",
         "reset-appearance": "A nyelv és a megjelenés visszaállítása is"
       }
@@ -1647,6 +1705,114 @@
       "donate.success": "Az adományozás megtörtént. Köszönöm szépen a közreműködését! ❤️",
       "donate.err": "Hoppá! Úgy tűnik, hiba történt a fizetés fogadásakor",
       "report": "Hibák jelentése, javaslatok..."
+    }
+  },
+  "WHATS_NEW": {
+    "title": "Új frissítés",
+    "version": "{{version}} verzió",
+    "and_more": "…és még sok más",
+    "full_notes": "Teljes kiadási jegyzetek",
+    "got_it": "Értem",
+    "page_subtitle": "Mi változott a Monekin egyes verzióiban. Azok a kiadások, amelyek csak hibajavításokat vagy kisebb fejlesztéseket tartalmaznak, lehet, hogy nem szerepelnek itt. Minden részletért olvasd el a <a href='https://github.com/enrique-lozano/Monekin/releases'>teljes kiadási jegyzeteket a GitHubon</a>.",
+    "load_error": "A kiadási jegyzetek nem tölthetők be",
+    "view_on_github": "Megtekintés a GitHubon",
+    "about_entry": "Újdonságok"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Emlékeztetők",
+    "channel_descr": "Emlékeztetők a függőben lévő tranzakciókról, költségvetésekről és inaktivitásról",
+    "pending_title": "Függőben lévő tranzakciók",
+    "pending_body": {
+      "one": "Egy tranzakció ma esedékes, és a jóváhagyásodra vár",
+      "other": "{{n}} tranzakció ma esedékes, és a jóváhagyásodra vár"
+    },
+    "inactivity_title": "Ideje rögzíteni a tranzakcióidat",
+    "inactivity_body": "{{days}} napja nem adtál hozzá tranzakciót",
+    "auto_backup_failed_title": "Az automatikus mentés sikertelen",
+    "auto_backup_failed_body": "Nyisd meg a Monekint, és ellenőrizd a mentések mappáját"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Új tranzakció",
+    "open_app": "Monekin megnyitása",
+    "choose_budget": "Válassz költségvetést",
+    "choose_budgets": "Válassz legfeljebb 3 költségvetést",
+    "no_budgets": "Először hozz létre egy költségvetést a Monekinben",
+    "choose_account": "Válassz számlát",
+    "no_accounts": "Először hozz létre egy számlát a Monekinben",
+    "requires_plus": "Monekin Plus szükséges",
+    "unlock": "Feloldás"
+  },
+  "PDF_REPORT": {
+    "title": "PDF-jelentés",
+    "descr": "Egy időszak olvasható összefoglalója mentéshez, megosztáshoz vagy nyomtatáshoz",
+    "document_title": "Pénzügyi jelentés",
+    "period": "Időszak",
+    "accounts": "Számlák",
+    "all_accounts": "Minden számla",
+    "sections_title": "Szakaszok",
+    "create": "Jelentés készítése",
+    "preview": "Előnézet",
+    "save": "Mentés",
+    "saved": "A jelentés ide lett mentve: {{x}}",
+    "no_sections": "Válassz legalább egy szakaszt",
+    "font_error": "Az adataid olyan karaktereket használnak, amelyekhez további betűtípus kell. Csatlakozz egyszer az internethez a letöltéséhez.",
+    "filters_applied": "Szűrők",
+    "filters_no_balances": "Az egyenlegek nem jelennek meg, mert a számlákon kívül más szűrők is aktívak.",
+    "filter_search": "Keresés: {{x}}",
+    "filter_amount": "Összeg",
+    "filter_recurrent": "Ismétlődő",
+    "filter_debt": "Tartozás",
+    "filter_assets": "Eszközök",
+    "generated_on": "Készült: {{date}}",
+    "page": "{{page}}. oldal / {{total}}",
+    "rate_note": "Összegek {{currency}} pénznemben, a(z) {{date}} napi árfolyamon.",
+    "amounts_in": "Összegek {{currency}} pénznemben.",
+    "in_progress": "Ez az időszak még tart.",
+    "no_transactions": "Ebben az időszakban nincs tranzakció.",
+    "SECTIONS": {
+      "summary": "Összegzés",
+      "summary_descr": "Bevételek, kiadások, eredmény és kiemelések",
+      "cash_flow": "Pénzforgalom",
+      "cash_flow_descr": "Egyenlegek és pénzmozgások",
+      "categories": "Bevételek és kiadások kategóriánként",
+      "categories_descr": "Összegek kategóriánként és alkategóriánként",
+      "ledger": "Főkönyv",
+      "ledger_descr": "Minden tranzakció, dátum szerint"
+    },
+    "SUMMARY": {
+      "result": "Időszak eredménye",
+      "vs_previous": "{{percent}} az előző időszakhoz képest",
+      "saved": "{{amount}} összeget takarítottál meg, a bevételed {{percent}}-át.",
+      "overspent": "{{amount}} összeggel többet költöttél, mint amennyit kerestél.",
+      "spent_more": "{{percent}}-kal többet költöttél, mint az előző időszakban.",
+      "spent_less": "{{percent}}-kal kevesebbet költöttél, mint az előző időszakban.",
+      "biggest_increase": "A legnagyobb növekedés itt volt: {{category}}, {{amount}} többlet.",
+      "top_category": "A legnagyobb kiadásod: {{category}}, az összes {{percent}}-a."
+    },
+    "CASH_FLOW": {
+      "starting_balance": "Nyitó egyenleg",
+      "ending_balance": "Záró egyenleg",
+      "income": "Bevételek",
+      "expense": "Kiadások",
+      "transfers": "Nettó átutalások",
+      "other": "Egyéb változások",
+      "other_note": "Az egyéb változások közé tartoznak a befektetések, a piaci érték, az árfolyam-különbözetek és az új számlák induló egyenlege.",
+      "by_account": "Számlánként",
+      "over_time": "Bevételek és kiadások időben",
+      "account": "Számla",
+      "starting_short": "Nyitó",
+      "ending_short": "Záró"
+    },
+    "TABLE": {
+      "category": "Kategória",
+      "count": "Db",
+      "amount": "Összeg",
+      "share": "Arány",
+      "total": "Összesen",
+      "others": "Egyéb",
+      "date": "Dátum",
+      "concept": "Megnevezés",
+      "account": "Számla"
     }
   }
 }

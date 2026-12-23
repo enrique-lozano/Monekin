@@ -217,6 +217,16 @@
       "account-action": "Create account",
       "dismiss": "Not now"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 change without a backup",
+        "other": "{{n}} changes without a backup"
+      },
+      "title-never": "You don't have any backup yet",
+      "descr": "Don't lose your data if something happens to your device.",
+      "action": "Make a backup",
+      "dismiss": "Dismiss"
+    },
     "filter-transactions": "Filter transactions",
     "hello-day": "Good morning,",
     "hello-night": "Good night,",
@@ -843,6 +853,8 @@
     "update-rates-supported-up-to-date": "Supported exchange rates are already up to date",
     "update-rates-unavailable": "Automatic rates unavailable for {{currencies}}. Enter these rates manually.",
     "update-rates-error": "Could not reach the exchange rate service. Check your connection and try again.",
+    "auto-update": "Automatic update",
+    "auto-update-descr": "Once a day, when you open the app",
     "updated-today": "Updated today",
     "updated-days-ago": {
       "one": "1 day ago",
@@ -1435,6 +1447,27 @@
   "BACKUP": {
     "no_file_selected": "No file selected",
     "no_directory_selected": "No directory selected",
+    "AUTO": {
+      "title": "Automatic backups",
+      "descr": "Saves a copy of your data in the folder you choose.",
+      "enable": "Back up automatically",
+      "enable_descr": "Checked when you open or leave the app",
+      "frequency": "Frequency",
+      "settings": "Settings",
+      "folder": "Backup folder",
+      "no_folder": "No folder selected",
+      "keep": "Backups to keep",
+      "keep_descr": "The oldest ones are deleted",
+      "status": "Status",
+      "last_backup": "Last backup",
+      "never": "Never",
+      "last_failed": "The last backup failed: {{error}}",
+      "backup_now": "Back up now",
+      "success": "Backup saved",
+      "active": "Active",
+      "inactive": "Not active",
+      "rename_warning": "Files named \"monekin_autobackup_…\" in this folder are managed by the app. Don't rename them."
+    },
     "EXPORT": {
       "title": "Export your data",
       "title.short": "Export",
@@ -1458,14 +1491,14 @@
       "title": "Import your data",
       "title.short": "Import",
       "restore-backup": "Restore Backup",
-      "restore-backup-descr": "Import a previously saved database from Monekin. This action will replace any current application data with the new data",
+      "restore-backup-descr": "Replaces your current data",
       "restore-backup-warn.description": "When importing a new database, you will lose all data currently saved in the app. It is recommended to make a backup before continuing. Do not upload here any file whose origin you do not know, upload only files that you have previously downloaded from Monekin",
       "restore-backup-warn.title": "Overwrite all data",
       "select-other-file": "Select other file",
       "tap-to-select-file": "Tap to select a file",
       "MANUAL-IMPORT": {
         "title": "Import from CSV",
-        "descr": "Bring your transactions from another app or from any .csv file",
+        "descr": "From another app or a .csv",
         "defaultAccount": "Default account",
         "defaultCategory": "Default Category",
         "defaultTags": "Default Tags",
@@ -1637,6 +1670,22 @@
       "private_mode_activated": "Private mode activated",
       "private_mode_deactivated": "Private mode disabled"
     },
+    "NOTIFICATIONS": {
+      "menu_title": "Notifications",
+      "menu_descr": "Reminders for pending transactions",
+      "permission_denied": "Notifications are disabled",
+      "permission_denied_descr": "Tap to allow them in the system settings and receive the reminders",
+      "reminders": "Reminders",
+      "time": "Reminder time",
+      "PENDING": {
+        "title": "Pending transactions",
+        "descr": "Get a reminder when a transaction is due"
+      },
+      "INACTIVITY": {
+        "title": "Inactivity",
+        "descr": "Get a reminder if you haven't logged any transactions in a few days"
+      }
+    },
     "TRANSACTIONS": {
       "menu_title": "Transactions",
       "menu_descr": "Configure the behavior and appearance of all transaction-related features",
@@ -1707,7 +1756,7 @@
       "DELETE-ALL": {
         "title": "Delete data",
         "action": "Delete my data",
-        "descr": "Resets the app to a fresh install: removes your accounts, transactions, budgets, goals, debts, categories and profile, and takes you back to the onboarding. Useful to leave the sample data.",
+        "descr": "Back to the initial state",
         "confirm-title": "Stop right there padawan ⚠️⚠️",
         "confirm-descr": "Are you sure you want to continue? All your data will be permanently deleted and cannot be recovered.",
         "final-confirm-title": "One last step ⚠️⚠️",
@@ -1747,6 +1796,174 @@
       "donate.success": "Donation made. Thank you very much for your contribution! ❤️",
       "donate.err": "Oops! It seems there was an error receiving your payment",
       "report": "Report bugs, leave suggestions..."
+    }
+  },
+  "WHATS_NEW": {
+    "title": "New update",
+    "version": "Version {{version}}",
+    "and_more": "…and more",
+    "full_notes": "Full release notes",
+    "got_it": "Got it",
+    "page_subtitle": "What has changed in each version of Monekin. Releases with only bug fixes or minor improvements may not be listed here. See the <a href='https://github.com/enrique-lozano/Monekin/releases'>full release notes on GitHub</a> for every detail.",
+    "load_error": "Couldn't load the release notes",
+    "view_on_github": "View on GitHub",
+    "about_entry": "What's new"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Reminders",
+    "channel_descr": "Reminders about pending transactions, budgets and inactivity",
+    "pending_title": "Pending transactions",
+    "pending_body": {
+      "one": "A transaction is due today and waiting for your confirmation",
+      "other": "{{n}} transactions are due today and waiting for your confirmation"
+    },
+    "inactivity_title": "Time to log your transactions",
+    "inactivity_body": "You haven't added any transactions in {{days}} days",
+    "auto_backup_failed_title": "Automatic backup failed",
+    "auto_backup_failed_body": "Open Monekin and check the backup folder"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "New transaction",
+    "open_app": "Open Monekin",
+    "choose_budget": "Choose a budget",
+    "choose_budgets": "Choose up to 3 budgets",
+    "no_budgets": "Create a budget in Monekin first",
+    "choose_account": "Choose an account",
+    "no_accounts": "Create an account in Monekin first",
+    "requires_plus": "Requires Monekin Plus",
+    "unlock": "Unlock"
+  },
+  "PLUS": {
+    "title": "Monekin Plus",
+    "badge": "Plus",
+    "badge_hint": "Plus feature. Open Monekin Plus",
+    "header_descr": "Extras on top of everything that stays free, and a way to support Monekin.",
+    "card_descr": "Daily backups, more widgets, PDF reports and more. Try it free for 1 month.",
+    "free_on_windows": "Plus is included for free on Windows. Enjoy all its features!",
+    "free_on_windows_short": "Included for free on Windows",
+    "not_available": "Plus can be bought in the Google Play version of Monekin.",
+    "plans_error": "The plans could not be loaded. Check your connection and try again.",
+    "start_trial": "Start your free month",
+    "subscribe": "Subscribe",
+    "buy_lifetime": "Buy lifetime Plus",
+    "trial_note": "Free for 1 month, then {{price}}. Cancel anytime in Google Play.",
+    "renew_note": "{{price}}, renews automatically. Cancel anytime in Google Play.",
+    "lifetime_note": "One payment, Plus forever.",
+    "restore": "Restore purchases",
+    "restore_success": "Plus restored",
+    "restore_none": "No Plus purchase found for this Google account",
+    "other_ways_to_help": "Other ways to help",
+    "plans": {
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "lifetime": "Lifetime",
+      "per_month": "{{price}}/month",
+      "per_year": "{{price}}/year",
+      "once": "{{price}}, one payment",
+      "save": "Save {{percent}}%",
+      "free_month": "1 month free"
+    },
+    "benefits": {
+      "backups": "Daily automatic backups",
+      "backups_descr": "Free: weekly",
+      "widgets": "More home widgets",
+      "widgets_descr": "Free: Quick add and This month",
+      "rates": "Automatic exchange rates",
+      "rates_descr": "Updated every day. Free: with one tap",
+      "pdf_reports": "PDF reports",
+      "pdf_reports_descr": "Only with Plus",
+      "support": "Support Monekin's development",
+      "support_descr": "Keep Monekin open source, with no ads or tracking"
+    },
+    "active": {
+      "title": "Plus is active",
+      "plan": "Plus is active · {{plan}} plan",
+      "your_plan": "{{plan}} plan",
+      "renews_on": "Renews on {{date}}",
+      "ends_on": "Ends on {{date}}",
+      "manage": "Manage subscription",
+      "plus_id": "Your Plus ID",
+      "included": "Included in your plan"
+    },
+    "welcome": {
+      "title": "Welcome to Plus!",
+      "descr": "Thanks for supporting Monekin. All Plus features are now unlocked.",
+      "plus_id_descr": "This is your Plus ID. It's included in your backups, and it brings Plus to your other devices and platforms:",
+      "copy_plus_id": "Copy Plus ID",
+      "copied": "Plus ID copied"
+    }
+  },
+  "PDF_REPORT": {
+    "title": "PDF report",
+    "descr": "A readable summary of a period, to save, share or print",
+    "document_title": "Financial report",
+    "period": "Period",
+    "accounts": "Accounts",
+    "all_accounts": "All accounts",
+    "sections_title": "Sections",
+    "create": "Create report",
+    "preview": "Preview",
+    "save": "Save",
+    "saved": "Report saved in {{x}}",
+    "no_sections": "Select at least one section",
+    "font_error": "Your data uses characters that need an extra font. Connect to the internet once to download it.",
+    "filters_applied": "Filtered by",
+    "filters_no_balances": "Balances are not shown because filters other than accounts are applied.",
+    "filter_search": "Search: {{x}}",
+    "filter_amount": "Amount",
+    "filter_recurrent": "Recurrent",
+    "filter_debt": "Debt",
+    "filter_assets": "Assets",
+    "generated_on": "Generated on {{date}}",
+    "page": "Page {{page}} of {{total}}",
+    "rate_note": "Amounts in {{currency}}, converted with the exchange rates of {{date}}.",
+    "amounts_in": "Amounts in {{currency}}.",
+    "in_progress": "This period is still in progress.",
+    "no_transactions": "There are no transactions in this period.",
+    "SECTIONS": {
+      "summary": "Summary",
+      "summary_descr": "Income, expenses, result and highlights",
+      "cash_flow": "Cash flow",
+      "cash_flow_descr": "Balances and how money moved",
+      "categories": "Income and expenses by category",
+      "categories_descr": "Totals by category and subcategory",
+      "ledger": "Ledger",
+      "ledger_descr": "Every transaction, by date"
+    },
+    "SUMMARY": {
+      "result": "Period result",
+      "vs_previous": "{{percent}} vs previous period",
+      "saved": "You saved {{amount}}, {{percent}} of your income.",
+      "overspent": "You spent {{amount}} more than you earned.",
+      "spent_more": "You spent {{percent}} more than in the previous period.",
+      "spent_less": "You spent {{percent}} less than in the previous period.",
+      "biggest_increase": "The biggest increase was in {{category}}: {{amount}} more.",
+      "top_category": "{{category}} was your biggest expense, {{percent}} of the total."
+    },
+    "CASH_FLOW": {
+      "starting_balance": "Starting balance",
+      "ending_balance": "Ending balance",
+      "income": "Income",
+      "expense": "Expenses",
+      "transfers": "Net transfers",
+      "other": "Other changes",
+      "other_note": "Other changes include investments, market value, exchange rate differences and the opening balance of new accounts.",
+      "by_account": "By account",
+      "over_time": "Income and expenses over time",
+      "account": "Account",
+      "starting_short": "Start",
+      "ending_short": "End"
+    },
+    "TABLE": {
+      "category": "Category",
+      "count": "No.",
+      "amount": "Amount",
+      "share": "Share",
+      "total": "Total",
+      "others": "Others",
+      "date": "Date",
+      "concept": "Concept",
+      "account": "Account"
     }
   }
 }

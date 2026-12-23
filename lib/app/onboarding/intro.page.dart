@@ -6,7 +6,6 @@ import 'package:monekin/app/onboarding/onboarding.dart';
 import 'package:monekin/app/settings/pages/backup/restore_backup.dart';
 import 'package:monekin/app/settings/widgets/display_app_icon.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
-import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/presentation/app_colors.dart';
 import 'package:monekin/core/presentation/responsive/breakpoint_container.dart';
 import 'package:monekin/core/presentation/styles/button_styles.dart';
@@ -22,9 +21,6 @@ class IntroPage extends StatelessWidget {
   Future<void> _restoreBackup() async {
     if (!await pickAndRestoreBackup()) return;
 
-    // The restored database has its own settings and app data
-    await UserSettingService.instance.initializeGlobalStateMap();
-    await AppDataService.instance.initializeGlobalStateMap();
     await AppDataService.instance.setItem(AppDataKey.introSeen, '1');
     appStateKey.currentState?.refreshAppState();
 
