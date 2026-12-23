@@ -4,9 +4,11 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:monekin/app/accounts/details/account_details.dart';
 import 'package:monekin/app/budgets/budget_details_page.dart';
+import 'package:monekin/app/budgets/budgets_page.dart';
 import 'package:monekin/app/plus/plus.page.dart';
 import 'package:monekin/core/database/services/account/account_service.dart';
 import 'package:monekin/core/database/services/budget/budget_service.dart';
@@ -14,6 +16,7 @@ import 'package:monekin/core/database/services/currency/currency_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/budget/budget.dart';
+import 'package:monekin/core/models/budget/target_timeline_status.enum.dart';
 import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/services/home_widgets/account_widget_data.dart';
 import 'package:monekin/core/services/home_widgets/budget_widget_data.dart';
@@ -23,8 +26,9 @@ import 'package:monekin/core/utils/logger.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:rxdart/rxdart.dart';
 
-/// Keeps the Android home screen widgets ("Quick add", "This month" and
-/// "Account balance") in sync with the app, and receives the actions that the widgets trigger.
+/// Keeps the Android home screen widgets ("Quick add", "This month", "Account
+/// balance" and "Budgets progress") in sync with the app, and receives the
+/// actions that the widgets trigger.
 ///
 /// The widgets are drawn natively, so the app publishes the already formatted
 /// data in the shared preferences of the `home_widget` plugin. The widgets
@@ -39,6 +43,7 @@ class HomeWidgetService {
     'QuickAddWidgetProvider',
     'ThisMonthWidgetProvider',
     'AccountBalanceWidgetProvider',
+    'BudgetsWidgetProvider',
   ];
 
   static const _channel = MethodChannel('com.monekin.app/widgets');
@@ -52,16 +57,28 @@ class HomeWidgetService {
   StreamSubscription<void>? _themeSubscription;
   // ignore: cancel_subscriptions, unused_field
   StreamSubscription<void>? _accountsSubscription;
+  // ignore: cancel_subscriptions, unused_field
+  StreamSubscription<void>? _plusSubscription;
   StreamSubscription<Uri?>? _clicksSubscription;
   bool _initialLaunchHandled = false;
   DateTime? _lastActionAt;
   static const _actionThrottle = Duration(milliseconds: 500);
+
+  /// Emits when the app is resumed, so the values that depend on the current
+  /// date (like the days left of a budget) don't stay outdated
+  final _resumed = StreamController<void>.broadcast();
+  // ignore: unused_field
+  AppLifecycleListener? _lifecycleListener;
 
   /// Starts publishing the data of the widgets. Does nothing outside of Android
   void init() {
     if (!isSupported || _publishSubscription != null) return;
 
     final settings = UserSettingService.instance;
+
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () => _resumed.add(null),
+    );
 
     _themeSubscription =
         Rx.combineLatest3(
@@ -98,6 +115,13 @@ class HomeWidgetService {
         .listen(
           null,
           onError: (Object e) => Logger.printDebug('Account widgets: $e'),
+        );
+
+    _plusSubscription = PlusService.instance.isPlusActiveStream
+        .asyncMap(_publishPlus)
+        .listen(
+          null,
+          onError: (Object e) => Logger.printDebug('Plus widgets: $e'),
         );
   }
 
@@ -138,6 +162,8 @@ class HomeWidgetService {
             ),
           );
         }
+      } else if (uri.host == 'budgets') {
+        unawaited(RouteUtils.pushRoute(const BudgetsPage()));
       } else if (uri.host == 'plus') {
         unawaited(PlusPage.open());
       }
@@ -159,11 +185,15 @@ class HomeWidgetService {
   }
 
   Stream<(List<BudgetWidgetData>, bool)> _getBudgetsData() {
-    return Rx.combineLatest3(
+    return Rx.combineLatest4(
       BudgetServive.instance.getBudgets(),
       CurrencyService.instance.ensureAndGetPreferredCurrency(),
       PrivateModeService.instance.privateModeStream,
-      (budgets, currency, isPrivate) => (budgets, currency, isPrivate),
+      Rx.merge([
+        _resumed.stream,
+        Stream<void>.periodic(const Duration(hours: 1)),
+      ]).startWith(null),
+      (budgets, currency, isPrivate, _) => (budgets, currency, isPrivate),
     ).switchMap((data) {
       final (budgets, currency, isPrivate) = data;
 
@@ -195,6 +225,7 @@ class HomeWidgetService {
               periodEnd: range.end,
               currency: currency,
               isPrivateMode: isPrivate,
+              days: _daysLabel(budget),
             ),
           );
         }
@@ -204,17 +235,29 @@ class HomeWidgetService {
     });
   }
 
-  Stream<(List<AccountWidgetData>, bool)> _getAccountsData() {
-    return Rx.combineLatest3(
+  String _daysLabel(Budget budget) {
+    final texts = t.budgets;
+
+    return switch (budget.timelineStatus) {
+      TargetTimelineStatus.active =>
+        '${budget.daysToTheEnd} ${texts.days_left}',
+      TargetTimelineStatus.past =>
+        '${budget.daysToTheEnd.abs()} ${texts.since_expiration}',
+      TargetTimelineStatus.future =>
+        '${budget.daysToTheStart} ${texts.days_to_start}',
+    };
+  }
+
+  Stream<List<AccountWidgetData>> _getAccountsData() {
+    return Rx.combineLatest2(
       AccountService.instance.getAccounts(),
       PrivateModeService.instance.privateModeStream,
-      PlusService.instance.isPlusActiveStream,
-      (accounts, isPrivate, isPlus) => (accounts, isPrivate, isPlus),
+      (accounts, isPrivate) => (accounts, isPrivate),
     ).switchMap((data) {
-      final (accounts, isPrivate, isPlus) = data;
+      final (accounts, isPrivate) = data;
 
       if (accounts.isEmpty) {
-        return Stream.value((<AccountWidgetData>[], isPlus));
+        return Stream.value(<AccountWidgetData>[]);
       }
 
       return Rx.combineLatestList(
@@ -222,26 +265,22 @@ class HomeWidgetService {
           (a) => AccountService.instance.getAccountMoney(account: a),
         ),
       ).map((balances) {
-        return (
-          [
-            for (var i = 0; i < accounts.length; i++)
-              AccountWidgetData.from(
-                id: accounts[i].id,
-                name: accounts[i].name,
-                balance: balances[i],
-                currency: accounts[i].currency,
-                colorHex: accounts[i].color,
-                isPrivateMode: isPrivate,
-              ),
-          ],
-          isPlus,
-        );
+        return [
+          for (var i = 0; i < accounts.length; i++)
+            AccountWidgetData.from(
+              id: accounts[i].id,
+              name: accounts[i].name,
+              balance: balances[i],
+              currency: accounts[i].currency,
+              colorHex: accounts[i].color,
+              isPrivateMode: isPrivate,
+            ),
+        ];
       });
     });
   }
 
-  Future<void> _publishAccounts((List<AccountWidgetData>, bool) data) async {
-    final (accounts, isPlus) = data;
+  Future<void> _publishAccounts(List<AccountWidgetData> accounts) async {
     final texts = t.home_widgets;
 
     // Remove the data of the accounts that no longer exist
@@ -261,15 +300,29 @@ class HomeWidgetService {
     }
 
     final entries = <String, Object?>{
-      'plus_active': isPlus,
-      'requires_plus_label': texts.requires_plus,
-      'unlock_label': texts.unlock,
       'choose_account_label': texts.choose_account,
       'no_accounts_label': texts.no_accounts,
       'accounts_json': jsonEncode([
         for (final a in accounts) {'id': a.id, 'name': a.name},
       ]),
       for (final a in accounts) ...a.toPrefs(),
+    };
+
+    for (final entry in entries.entries) {
+      await HomeWidget.saveWidgetData<Object>(entry.key, entry.value);
+    }
+
+    await _updateWidgets();
+  }
+
+  /// Publishes whether Plus is active, which locks the widgets of Plus features
+  Future<void> _publishPlus(bool isPlus) async {
+    final texts = t.home_widgets;
+
+    final entries = <String, Object>{
+      'plus_active': isPlus,
+      'requires_plus_label': texts.requires_plus,
+      'unlock_label': texts.unlock,
     };
 
     for (final entry in entries.entries) {
@@ -311,6 +364,7 @@ class HomeWidgetService {
       'quick_add_label': texts.quick_add,
       'open_app_label': texts.open_app,
       'choose_budget_label': texts.choose_budget,
+      'choose_budgets_label': texts.choose_budgets,
       'no_budgets_label': texts.no_budgets,
       'budgets_json': jsonEncode([
         for (final b in budgets) {'id': b.id, 'name': b.name},

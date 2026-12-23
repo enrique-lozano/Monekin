@@ -768,10 +768,10 @@
     "update-rates-manual-kept": "Von dir eingegebene Kurse werden nie überschrieben.",
     "update-rates-up-to-date": "Deine Wechselkurse sind bereits aktuell",
     "update-rates-supported-up-to-date": "Die unterstützten Wechselkurse sind bereits aktuell",
-    "remove-all-rates-warning": "Diese Aktion kann nicht rückgängig gemacht werden und löscht alle gespeicherten Wechselkurse für sämtliche Währungen. Währungen, Konten und Transaktionen werden nicht gelöscht. Umgerechnete Salden und Statistiken können sich ändern.",
-    "delete-rates-error": "Die Wechselkurse konnten nicht gelöscht werden. Versuche es erneut.",
     "update-rates-unavailable": "Automatische Wechselkurse für {{currencies}} sind nicht verfügbar. Gib diese Kurse manuell ein.",
     "update-rates-error": "Der Wechselkursdienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "auto-update": "Automatische Aktualisierung",
+    "auto-update-descr": "Einmal täglich, wenn du die App öffnest",
     "updated-today": "Heute aktualisiert",
     "updated-days-ago": {
       "one": "vor 1 Tag",
@@ -815,6 +815,8 @@
       "already-exists": "Eine Währung mit diesem Code existiert bereits. Möglicherweise möchten Sie es bearbeiten"
     },
     "delete-all-success": "Wechselkurse erfolgreich gelöscht",
+    "remove-all-rates-warning": "Diese Aktion kann nicht rückgängig gemacht werden und löscht alle gespeicherten Wechselkurse für sämtliche Währungen. Währungen, Konten und Transaktionen werden nicht gelöscht. Umgerechnete Salden und Statistiken können sich ändern.",
+    "delete-rates-error": "Die Wechselkurse konnten nicht gelöscht werden. Versuche es erneut.",
     "historical": "Historische Kurse",
     "historical-empty": "Für diese Währung wurden keine historischen Wechselkurse gefunden",
     "exchange-rate": "Wechselkurs",
@@ -1740,6 +1742,11 @@
     "quick_add": "Neue Transaktion",
     "open_app": "Monekin öffnen",
     "choose_budget": "Budget auswählen",
-    "no_budgets": "Erstelle zuerst ein Budget in Monekin"
+    "choose_budgets": "Wähle bis zu 3 Budgets",
+    "no_budgets": "Erstelle zuerst ein Budget in Monekin",
+    "choose_account": "Konto auswählen",
+    "no_accounts": "Erstelle zuerst ein Konto in Monekin",
+    "requires_plus": "Erfordert Monekin Plus",
+    "unlock": "Freischalten"
   }
 }

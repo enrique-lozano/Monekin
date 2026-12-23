@@ -22,6 +22,7 @@ void main() {
         periodEnd: DateTime(2026, 12, 31),
         currency: euro,
         isPrivateMode: isPrivate,
+        days: '12 days left',
       );
 
   test('computes the progress of the budget', () {
@@ -36,5 +37,9 @@ void main() {
     expect(data.limit, BudgetWidgetData.privateText);
     expect(data.progress, isNull);
     expect(data.toPrefs()['budget_b1_progress'], -1);
+  });
+
+  test('publishes the days label', () {
+    expect(build(isPrivate: false).toPrefs()['budget_b1_days'], '12 days left');
   });
 }

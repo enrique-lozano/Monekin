@@ -767,11 +767,11 @@
     },
     "update-rates-manual-kept": "Quelli inseriti da te non vengono mai sovrascritti.",
     "update-rates-up-to-date": "I tuoi tassi di cambio sono già aggiornati",
-    "remove-all-rates-warning": "Questa azione è irreversibile ed eliminerà tutti i tassi di cambio salvati per tutte le valute. Le valute, i conti e le transazioni non verranno eliminati. I saldi convertiti e le statistiche potrebbero cambiare.",
-    "delete-rates-error": "Impossibile eliminare i tassi di cambio. Riprova.",
     "update-rates-supported-up-to-date": "I tassi di cambio supportati sono già aggiornati",
     "update-rates-unavailable": "I tassi di cambio automatici non sono disponibili per {{currencies}}. Inserisci questi tassi manualmente.",
     "update-rates-error": "Impossibile raggiungere il servizio dei tassi di cambio. Controlla la connessione e riprova.",
+    "auto-update": "Aggiornamento automatico",
+    "auto-update-descr": "Una volta al giorno, quando apri l'app",
     "updated-today": "Aggiornato oggi",
     "updated-days-ago": {
       "one": "1 giorno fa",
@@ -815,6 +815,8 @@
       "already-exists": "Esiste già una valuta con questo codice. Potresti volerlo modificare"
     },
     "delete-all-success": "Tassi di cambio eliminati con successo",
+    "remove-all-rates-warning": "Questa azione è irreversibile ed eliminerà tutti i tassi di cambio salvati per tutte le valute. Le valute, i conti e le transazioni non verranno eliminati. I saldi convertiti e le statistiche potrebbero cambiare.",
+    "delete-rates-error": "Impossibile eliminare i tassi di cambio. Riprova.",
     "historical": "Tassi storici",
     "historical-empty": "Nessun tasso di cambio storico trovato per questa valuta",
     "exchange-rate": "Tasso di cambio",
@@ -1740,6 +1742,11 @@
     "quick_add": "Nuova transazione",
     "open_app": "Apri Monekin",
     "choose_budget": "Scegli un budget",
-    "no_budgets": "Crea prima un budget in Monekin"
+    "choose_budgets": "Scegli fino a 3 budget",
+    "no_budgets": "Crea prima un budget in Monekin",
+    "choose_account": "Scegli un conto",
+    "no_accounts": "Crea prima un conto in Monekin",
+    "requires_plus": "Richiede Monekin Plus",
+    "unlock": "Sblocca"
   }
 }

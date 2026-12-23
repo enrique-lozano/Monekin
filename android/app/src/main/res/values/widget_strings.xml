@@ -6,10 +6,13 @@
     <string name="widget_this_month_description">Spending vs. budget of the current period</string>
     <string name="widget_account_balance_name">Account balance</string>
     <string name="widget_account_balance_description">Current balance of an account</string>
+    <string name="widget_budgets_name">Budgets progress</string>
+    <string name="widget_budgets_description">Progress of up to three budgets</string>
     <string name="widget_quick_add_label">New transaction</string>
     <string name="widget_open_app">Open Monekin</string>
     <string name="widget_choose_budget">Choose a budget</string>
     <string name="widget_no_budgets">Create a budget in Monekin first</string>
+    <string name="widget_choose_budgets">Choose up to 3 budgets</string>
     <string name="widget_choose_account">Choose an account</string>
     <string name="widget_no_accounts">Create an account in Monekin first</string>
     <string name="widget_requires_plus">Requires Monekin Plus</string>

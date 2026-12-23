@@ -25,15 +25,12 @@ class AccountBalanceWidgetProvider : HomeWidgetProvider() {
     ) {
         val theme = WidgetTheme.from(context, widgetData)
 
-        // Plus is only known once the app has published it
-        val isPublished = widgetData.contains("plus_active")
-        val isPlusActive = widgetData.getBoolean("plus_active", false)
+        val isLocked = WidgetPlus.isLocked(widgetData)
 
         appWidgetIds.forEach { id ->
             val accountId = widgetData.getString(accountOfWidgetKey(id), null)
             val prefix = "account_${accountId}_"
             val name = accountId?.let { widgetData.getString(prefix + "name", null) }
-            val showsPlusState = isPublished && !isPlusActive
 
             val views = RemoteViews(context.packageName, R.layout.widget_account_balance)
             views.setOnClickPendingIntent(
@@ -41,27 +38,14 @@ class AccountBalanceWidgetProvider : HomeWidgetProvider() {
                 HomeWidgetLaunchIntent.getActivity(
                     context,
                     MainActivity::class.java,
-                    Uri.parse(if (showsPlusState) "monekin://plus" else "monekin://account/${accountId ?: ""}"),
+                    Uri.parse(if (isLocked) "monekin://plus" else "monekin://account/${accountId ?: ""}"),
                 ),
             )
             theme?.apply(views)
 
-            // The ribbon is only for the widget picker preview
-            views.setViewVisibility(R.id.widget_plus_ribbon, View.GONE)
-            views.setViewVisibility(R.id.widget_content, if (showsPlusState) View.GONE else View.VISIBLE)
-            views.setViewVisibility(R.id.widget_locked, if (showsPlusState) View.VISIBLE else View.GONE)
+            WidgetPlus.apply(context, views, widgetData, isLocked)
 
-            if (showsPlusState) {
-                views.setTextViewText(
-                    R.id.widget_locked_title,
-                    widgetData.getString("requires_plus_label", null)
-                        ?: context.getString(R.string.widget_requires_plus),
-                )
-                views.setTextViewText(
-                    R.id.widget_locked_cta,
-                    widgetData.getString("unlock_label", null) ?: context.getString(R.string.widget_unlock),
-                )
-            } else if (!isPublished || name == null) {
+            if (!isLocked && name == null) {
                 // The account has not been published yet or it has been deleted
                 views.setTextViewText(
                     R.id.widget_title,
@@ -72,7 +56,7 @@ class AccountBalanceWidgetProvider : HomeWidgetProvider() {
                     views.setTextViewText(it, "")
                 }
                 views.setViewVisibility(R.id.widget_account_dot, View.GONE)
-            } else {
+            } else if (!isLocked) {
                 views.setTextViewText(R.id.widget_title, name)
                 views.setTextViewText(R.id.widget_spent, widgetData.getString(prefix + "balance", ""))
                 views.setTextViewText(R.id.widget_period, widgetData.getString(prefix + "currency", ""))

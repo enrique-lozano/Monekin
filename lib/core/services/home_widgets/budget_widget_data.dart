@@ -12,6 +12,7 @@ class BudgetWidgetData {
     required this.limit,
     required this.period,
     required this.progress,
+    this.days = '',
   });
 
   final String id;
@@ -24,6 +25,9 @@ class BudgetWidgetData {
   /// not be shown (private mode)
   final int? progress;
 
+  /// Time left (or since the end, or to the start) of the period, already localized
+  final String days;
+
   static const privateText = '••••';
 
   factory BudgetWidgetData.from({
@@ -35,6 +39,7 @@ class BudgetWidgetData {
     required DateTime periodEnd,
     required CurrencyInDB currency,
     required bool isPrivateMode,
+    String days = '',
   }) {
     String format(double amount) => UINumberFormatter.currency(
       amountToConvert: amount,
@@ -54,6 +59,7 @@ class BudgetWidgetData {
       progress: isPrivateMode || limitAmount <= 0
           ? null
           : (spent / limitAmount * 100).round(),
+      days: days,
     );
   }
 
@@ -65,5 +71,6 @@ class BudgetWidgetData {
     'budget_${id}_limit': limit,
     'budget_${id}_period': period,
     'budget_${id}_progress': progress ?? -1,
+    'budget_${id}_days': days,
   };
 }
