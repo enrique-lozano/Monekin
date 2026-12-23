@@ -1758,7 +1758,11 @@
     "quick_add": "Nueva transacción",
     "open_app": "Abrir Monekin",
     "choose_budget": "Elige un presupuesto",
-    "no_budgets": "Primero crea un presupuesto en Monekin"
+    "no_budgets": "Primero crea un presupuesto en Monekin",
+    "choose_account": "Elige una cuenta",
+    "no_accounts": "Primero crea una cuenta en Monekin",
+    "requires_plus": "Requiere Monekin Plus",
+    "unlock": "Desbloquear"
   },
   "PLUS": {
     "title": "Monekin Plus",

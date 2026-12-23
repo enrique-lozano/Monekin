@@ -4,8 +4,14 @@
     <string name="widget_quick_add_description">Opens Monekin straight into the new transaction form</string>
     <string name="widget_this_month_name">This month</string>
     <string name="widget_this_month_description">Spending vs. budget of the current period</string>
+    <string name="widget_account_balance_name">Account balance</string>
+    <string name="widget_account_balance_description">Current balance of an account</string>
     <string name="widget_quick_add_label">New transaction</string>
     <string name="widget_open_app">Open Monekin</string>
     <string name="widget_choose_budget">Choose a budget</string>
     <string name="widget_no_budgets">Create a budget in Monekin first</string>
+    <string name="widget_choose_account">Choose an account</string>
+    <string name="widget_no_accounts">Create an account in Monekin first</string>
+    <string name="widget_requires_plus">Requires Monekin Plus</string>
+    <string name="widget_unlock">Unlock</string>
 </resources>

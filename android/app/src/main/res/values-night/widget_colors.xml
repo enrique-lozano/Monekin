@@ -5,4 +5,7 @@
     <color name="widget_secondary">#FFA9AEC0</color>
     <color name="widget_accent">#FFA9C3FF</color>
     <color name="widget_on_accent">#FF0B1F4A</color>
+    <color name="widget_plus_start">#FF3E6BD6</color>
+    <color name="widget_plus_end">#FF9A5CC0</color>
+    <color name="widget_on_plus">#FFFFFFFF</color>
 </resources>
