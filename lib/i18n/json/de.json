@@ -215,6 +215,16 @@
       "account-descr": "Konten enthalten dein Geld, z. B. ein Bankkonto oder deine Geldbörse. Du brauchst eines, um Transaktionen hinzuzufügen.",
       "account-action": "Konto erstellen"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "1 Änderung ohne Sicherung",
+        "other": "{{n}} Änderungen ohne Sicherung"
+      },
+      "title-never": "Du hast noch keine Sicherung",
+      "descr": "Verliere deine Daten nicht, falls deinem Gerät etwas passiert.",
+      "action": "Sicherung erstellen",
+      "dismiss": "Verwerfen"
+    },
     "filter-transactions": "Transaktionen filtern",
     "hello-day": "Guten Morgen,",
     "hello-night": "Gute Nacht,",
@@ -758,10 +768,10 @@
     "update-rates-manual-kept": "Von dir eingegebene Kurse werden nie überschrieben.",
     "update-rates-up-to-date": "Deine Wechselkurse sind bereits aktuell",
     "update-rates-supported-up-to-date": "Die unterstützten Wechselkurse sind bereits aktuell",
-    "remove-all-rates-warning": "Diese Aktion kann nicht rückgängig gemacht werden und löscht alle gespeicherten Wechselkurse für sämtliche Währungen. Währungen, Konten und Transaktionen werden nicht gelöscht. Umgerechnete Salden und Statistiken können sich ändern.",
-    "delete-rates-error": "Die Wechselkurse konnten nicht gelöscht werden. Versuche es erneut.",
     "update-rates-unavailable": "Automatische Wechselkurse für {{currencies}} sind nicht verfügbar. Gib diese Kurse manuell ein.",
     "update-rates-error": "Der Wechselkursdienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "auto-update": "Automatische Aktualisierung",
+    "auto-update-descr": "Einmal täglich, wenn du die App öffnest",
     "updated-today": "Heute aktualisiert",
     "updated-days-ago": {
       "one": "vor 1 Tag",
@@ -805,6 +815,8 @@
       "already-exists": "Eine Währung mit diesem Code existiert bereits. Möglicherweise möchten Sie es bearbeiten"
     },
     "delete-all-success": "Wechselkurse erfolgreich gelöscht",
+    "remove-all-rates-warning": "Diese Aktion kann nicht rückgängig gemacht werden und löscht alle gespeicherten Wechselkurse für sämtliche Währungen. Währungen, Konten und Transaktionen werden nicht gelöscht. Umgerechnete Salden und Statistiken können sich ändern.",
+    "delete-rates-error": "Die Wechselkurse konnten nicht gelöscht werden. Versuche es erneut.",
     "historical": "Historische Kurse",
     "historical-empty": "Für diese Währung wurden keine historischen Wechselkurse gefunden",
     "exchange-rate": "Wechselkurs",
@@ -1349,6 +1361,27 @@
   "BACKUP": {
     "no_file_selected": "Keine Datei ausgewählt",
     "no_directory_selected": "Kein Verzeichnis ausgewählt",
+    "AUTO": {
+      "title": "Automatische Sicherungen",
+      "descr": "Speichert eine Kopie deiner Daten im Ordner deiner Wahl.",
+      "enable": "Automatisch sichern",
+      "enable_descr": "Wird beim Öffnen oder Verlassen der App geprüft",
+      "frequency": "Häufigkeit",
+      "settings": "Einstellungen",
+      "folder": "Sicherungsordner",
+      "no_folder": "Kein Ordner ausgewählt",
+      "keep": "Aufzubewahrende Sicherungen",
+      "keep_descr": "Die ältesten werden gelöscht",
+      "status": "Status",
+      "last_backup": "Letzte Sicherung",
+      "never": "Nie",
+      "last_failed": "Die letzte Sicherung ist fehlgeschlagen: {{error}}",
+      "backup_now": "Jetzt sichern",
+      "success": "Sicherung gespeichert",
+      "active": "Aktiv",
+      "inactive": "Nicht aktiv",
+      "rename_warning": "Dateien namens \"monekin_autobackup_…\" in diesem Ordner werden von der App verwaltet. Benenne sie nicht um."
+    },
     "EXPORT": {
       "title": "Daten exportieren",
       "title.short": "Export",
@@ -1373,14 +1406,14 @@
       "title": "Daten importieren",
       "title.short": "Import",
       "restore-backup": "Sicherung wiederherstellen",
-      "restore-backup-descr": "Importiere eine zuvor gespeicherte Datenbank von Monekin. Diese Aktion ersetzt alle aktuellen Anwendungsdaten durch die neuen Daten",
+      "restore-backup-descr": "Ersetzt deine aktuellen Daten",
       "restore-backup-warn.description": "Beim Importieren einer neuen Datenbank gehen alle derzeit in der App gespeicherten Daten verloren. Es wird empfohlen, eine Sicherungskopie zu erstellen, bevor Du fortfährst. Lade hier keine Dateien hoch, deren Herkunft Du nicht kennst. Lade nur Dateien hoch, die Du zuvor von Monekin heruntergeladen hast.",
       "restore-backup-warn.title": "Alle Daten überschreiben",
       "select-other-file": "Andere Datei auswählen",
       "tap-to-select-file": "Tippe, um eine Datei auszuwählen",
       "MANUAL-IMPORT": {
         "title": "Aus CSV importieren",
-        "descr": "Hole deine Transaktionen aus einer anderen App oder aus einer beliebigen .csv-Datei",
+        "descr": "Aus einer anderen App oder einer .csv",
         "defaultAccount": "Standardkonto",
         "defaultCategory": "Standardkategorie",
         "defaultTags": "Standardtags",
@@ -1537,12 +1570,37 @@
     },
     "SECURITY": {
       "title": "Sicherheit",
+      "app_lock": {
+        "title": "App-Sperre",
+        "descr": "Fordere deinen Fingerabdruck, dein Gesicht, PIN, Muster oder Passwort an, um die App zu öffnen",
+        "unavailable": "Richte auf deinem Gerät eine Bildschirmsperre (PIN, Muster, Passwort oder Biometrie) ein, um diese Option zu nutzen",
+        "confirm_reason": "Bestätige deine Identität, um die App-Sperre zu ändern",
+        "unlock_reason": "Monekin entsperren",
+        "locked": "Monekin ist gesperrt",
+        "unlock": "Entsperren"
+      },
       "private_mode_at_launch": "Privatmodus beim Start",
       "private_mode_at_launch_descr": "Starte die App standardmäßig im privaten Modus",
       "private_mode": "Privatmodus",
       "private_mode_descr": "Alle Geldwerte ausblenden",
       "private_mode_activated": "Privatmodus aktiviert",
       "private_mode_deactivated": "Privatmodus deaktiviert"
+    },
+    "NOTIFICATIONS": {
+      "menu_title": "Benachrichtigungen",
+      "menu_descr": "Erinnerungen für ausstehende Transaktionen",
+      "permission_denied": "Benachrichtigungen sind deaktiviert",
+      "permission_denied_descr": "Tippe, um sie in den Systemeinstellungen zu erlauben und die Erinnerungen zu erhalten",
+      "reminders": "Erinnerungen",
+      "time": "Uhrzeit der Erinnerung",
+      "PENDING": {
+        "title": "Ausstehende Transaktionen",
+        "descr": "Erhalte eine Erinnerung, wenn eine Transaktion fällig ist"
+      },
+      "INACTIVITY": {
+        "title": "Inaktivität",
+        "descr": "Erhalte eine Erinnerung, wenn du einige Tage lang keine Transaktionen erfasst hast"
+      }
     },
     "TRANSACTIONS": {
       "menu_title": "Transaktionen",
@@ -1618,7 +1676,7 @@
         "confirm-descr": "Möchtest du wirklich fortfahren? Alle deine Daten werden unwiderruflich gelöscht.",
         "final-confirm-title": "Ein letzter Schritt ⚠️⚠️",
         "success": "Deine Daten wurden gelöscht",
-        "descr": "Setzt die App auf den Zustand einer Neuinstallation zurück: Sie entfernt deine Konten, Transaktionen, Budgets, Ziele, Schulden, Kategorien und dein Profil und führt dich zurück zum Onboarding. Nützlich, um die Beispieldaten loszuwerden.",
+        "descr": "Zurück zum Ausgangszustand",
         "final-confirm-descr": "Deine Konten, Transaktionen, Budgets, Ziele, Schulden, Kategorien, Währungen und dein Profil werden dauerhaft gelöscht und die App kehrt in ihren Ausgangszustand zurück. Das kann nicht rückgängig gemacht werden. Bist du einverstanden?",
         "reset-appearance": "Sprache und Darstellung ebenfalls zurücksetzen"
       }
@@ -1654,6 +1712,114 @@
       "donate.success": "Spende erfolgt. Herzlichen Dank für Deine Beitrag! ❤️",
       "donate.err": "Hoppla! Es scheint ein Fehler beim Empfang Deiner Zahlung aufgetreten zu sein",
       "report": "Melde Fehler, hinterlasse Vorschläge ..."
+    }
+  },
+  "WHATS_NEW": {
+    "title": "Neues Update",
+    "version": "Version {{version}}",
+    "and_more": "…und mehr",
+    "full_notes": "Vollständige Versionshinweise",
+    "got_it": "Verstanden",
+    "page_subtitle": "Was sich in jeder Version von Monekin geändert hat. Versionen mit nur Fehlerbehebungen oder kleinen Verbesserungen werden hier möglicherweise nicht aufgeführt. Alle Details findest du in den <a href='https://github.com/enrique-lozano/Monekin/releases'>vollständigen Versionshinweisen auf GitHub</a>.",
+    "load_error": "Die Versionshinweise konnten nicht geladen werden",
+    "view_on_github": "Auf GitHub ansehen",
+    "about_entry": "Neuigkeiten"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "Erinnerungen",
+    "channel_descr": "Erinnerungen zu ausstehenden Transaktionen, Budgets und Inaktivität",
+    "pending_title": "Ausstehende Transaktionen",
+    "pending_body": {
+      "one": "Eine Transaktion ist heute fällig und wartet auf deine Bestätigung",
+      "other": "{{n}} Transaktionen sind heute fällig und warten auf deine Bestätigung"
+    },
+    "inactivity_title": "Zeit, deine Transaktionen zu erfassen",
+    "inactivity_body": "Du hast seit {{days}} Tagen keine Transaktionen hinzugefügt",
+    "auto_backup_failed_title": "Automatische Sicherung fehlgeschlagen",
+    "auto_backup_failed_body": "Öffne Monekin und prüfe den Sicherungsordner"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "Neue Transaktion",
+    "open_app": "Monekin öffnen",
+    "choose_budget": "Budget auswählen",
+    "choose_budgets": "Wähle bis zu 3 Budgets",
+    "no_budgets": "Erstelle zuerst ein Budget in Monekin",
+    "choose_account": "Konto auswählen",
+    "no_accounts": "Erstelle zuerst ein Konto in Monekin",
+    "requires_plus": "Erfordert Monekin Plus",
+    "unlock": "Freischalten"
+  },
+  "PDF_REPORT": {
+    "title": "PDF-Bericht",
+    "descr": "Eine lesbare Übersicht eines Zeitraums zum Speichern, Teilen oder Drucken",
+    "document_title": "Finanzbericht",
+    "period": "Zeitraum",
+    "accounts": "Konten",
+    "all_accounts": "Alle Konten",
+    "sections_title": "Abschnitte",
+    "create": "Bericht erstellen",
+    "preview": "Vorschau",
+    "save": "Speichern",
+    "saved": "Bericht gespeichert in {{x}}",
+    "no_sections": "Wähle mindestens einen Abschnitt",
+    "font_error": "Deine Daten enthalten Zeichen, die eine zusätzliche Schriftart benötigen. Stelle einmal eine Internetverbindung her, um sie herunterzuladen.",
+    "filters_applied": "Gefiltert nach",
+    "filters_no_balances": "Salden werden nicht angezeigt, weil neben Konten weitere Filter aktiv sind.",
+    "filter_search": "Suche: {{x}}",
+    "filter_amount": "Betrag",
+    "filter_recurrent": "Wiederkehrend",
+    "filter_debt": "Schuld",
+    "filter_assets": "Vermögenswerte",
+    "generated_on": "Erstellt am {{date}}",
+    "page": "Seite {{page}} von {{total}}",
+    "rate_note": "Beträge in {{currency}}, umgerechnet mit den Wechselkursen vom {{date}}.",
+    "amounts_in": "Beträge in {{currency}}.",
+    "in_progress": "Dieser Zeitraum läuft noch.",
+    "no_transactions": "In diesem Zeitraum gibt es keine Transaktionen.",
+    "SECTIONS": {
+      "summary": "Zusammenfassung",
+      "summary_descr": "Einnahmen, Ausgaben, Ergebnis und Wichtiges",
+      "cash_flow": "Cashflow",
+      "cash_flow_descr": "Salden und Geldbewegungen",
+      "categories": "Einnahmen und Ausgaben nach Kategorie",
+      "categories_descr": "Summen nach Kategorie und Unterkategorie",
+      "ledger": "Kontobuch",
+      "ledger_descr": "Alle Transaktionen, nach Datum"
+    },
+    "SUMMARY": {
+      "result": "Ergebnis des Zeitraums",
+      "vs_previous": "{{percent}} ggü. vorherigem Zeitraum",
+      "saved": "Du hast {{amount}} gespart, {{percent}} deiner Einnahmen.",
+      "overspent": "Du hast {{amount}} mehr ausgegeben als eingenommen.",
+      "spent_more": "Du hast {{percent}} mehr ausgegeben als im vorherigen Zeitraum.",
+      "spent_less": "Du hast {{percent}} weniger ausgegeben als im vorherigen Zeitraum.",
+      "biggest_increase": "Der größte Anstieg war bei {{category}}: {{amount}} mehr.",
+      "top_category": "{{category}} war deine größte Ausgabe, {{percent}} der Gesamtsumme."
+    },
+    "CASH_FLOW": {
+      "starting_balance": "Anfangssaldo",
+      "ending_balance": "Endsaldo",
+      "income": "Einnahmen",
+      "expense": "Ausgaben",
+      "transfers": "Netto-Umbuchungen",
+      "other": "Sonstige Änderungen",
+      "other_note": "Sonstige Änderungen umfassen Anlagen, Marktwert, Wechselkursdifferenzen und den Eröffnungssaldo neuer Konten.",
+      "by_account": "Nach Konto",
+      "over_time": "Einnahmen und Ausgaben im Zeitverlauf",
+      "account": "Konto",
+      "starting_short": "Anfang",
+      "ending_short": "Ende"
+    },
+    "TABLE": {
+      "category": "Kategorie",
+      "count": "Anz.",
+      "amount": "Betrag",
+      "share": "Anteil",
+      "total": "Gesamt",
+      "others": "Sonstige",
+      "date": "Datum",
+      "concept": "Beschreibung",
+      "account": "Konto"
     }
   }
 }

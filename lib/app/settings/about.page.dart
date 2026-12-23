@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
+import 'package:monekin/app/settings/help_us_page.dart';
 import 'package:monekin/app/settings/widgets/display_app_icon.dart';
+import 'package:monekin/app/whats_new/whats_new.page.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
 import 'package:monekin/core/extensions/string.extension.dart';
 import 'package:monekin/core/presentation/app_colors.dart';
+import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/utils/open_external_url.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -96,6 +99,21 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             createListSeparator(context, t.more.about_us.project.display),
+            ListTile(
+              title: Text(
+                t.whats_new.about_entry,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
+              onTap: () => RouteUtils.pushRoute(const WhatsNewPage()),
+            ),
+            ListTile(
+              title: Text(
+                t.more.help_us.display,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
+              subtitle: Text(t.more.help_us.description),
+              onTap: () => RouteUtils.pushRoute(const HelpUsPage()),
+            ),
             buildLinkItem(
               t.more.about_us.project.contributors,
               subtitle: t.more.about_us.project.contributors_descr,

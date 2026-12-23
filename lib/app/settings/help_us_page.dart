@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/settings/purchases/donate_button.dart';
-import 'package:monekin/app/settings/purchases/in_app_purchase.dart';
 import 'package:monekin/app/settings/widgets/display_app_icon.dart';
 import 'package:monekin/app/settings/widgets/setting_card_item.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
@@ -20,7 +19,6 @@ class _HelpUsPageState extends State<HelpUsPage> {
   @override
   Widget build(BuildContext context) {
     final t = Translations.of(context);
-    final iapConnection = IAPConnection.instance;
 
     return PageFramework(
       title: t.more.help_us.display,
@@ -94,7 +92,7 @@ class _HelpUsPageState extends State<HelpUsPage> {
                 ],
               ),
             ),
-            DonateButton(iapConnection: iapConnection),
+            const DonateButton(),
           ],
         ),
       ),

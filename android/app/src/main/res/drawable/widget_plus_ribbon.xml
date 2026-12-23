@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diagonal band for the top-right corner of a widget (24dp rounded corner) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <group>
+        <clip-path android:pathData="M0,0H40A24,24 0 0 1 64,24V64H0Z" />
+        <path android:pathData="M10,0L30,0L64,34L64,54Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="64"
+                    android:endY="54"
+                    android:startX="10"
+                    android:startY="0"
+                    android:type="linear">
+                    <item
+                        android:color="@color/widget_plus_start"
+                        android:offset="0" />
+                    <item
+                        android:color="@color/widget_plus_end"
+                        android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

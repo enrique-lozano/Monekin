@@ -216,6 +216,16 @@
       "account-descr": "帳戶用於存放您的資金，例如銀行帳戶或錢包。新增交易前需要先有一個帳戶。",
       "account-action": "建立帳戶"
     },
+    "BACKUP-REMINDER": {
+      "title": {
+        "one": "有 1 項變更未備份",
+        "other": "有 {{n}} 項變更未備份"
+      },
+      "title-never": "您還沒有任何備份",
+      "descr": "別因裝置出問題而遺失資料。",
+      "action": "建立備份",
+      "dismiss": "忽略"
+    },
     "title": "儀表板",
     "filter-transactions": "篩選交易",
     "hello-day": "早安，",
@@ -781,11 +791,11 @@
     },
     "update-rates-manual-kept": "您手動輸入的匯率不會被覆寫。",
     "update-rates-up-to-date": "您的匯率已是最新",
-    "remove-all-rates-warning": "此操作無法復原，將刪除所有貨幣的全部已儲存匯率。貨幣、帳戶和交易不會被刪除。換算後的餘額和統計資料可能會改變。",
-    "delete-rates-error": "無法刪除匯率。請重試。",
     "update-rates-supported-up-to-date": "支援的匯率已是最新",
     "update-rates-unavailable": "{{currencies}} 的自動匯率無法使用。請手動輸入這些匯率。",
     "update-rates-error": "無法連線至匯率服務。請檢查網路連線後重試。",
+    "auto-update": "自動更新",
+    "auto-update-descr": "每天一次，在您開啟應用程式時",
     "updated-today": "今天已更新",
     "updated-days-ago": {
       "one": "1 天前",
@@ -829,6 +839,8 @@
       "already-exists": "具有此代碼的貨幣已存在。您可能想要編輯它"
     },
     "delete-all-success": "刪除匯率成功",
+    "remove-all-rates-warning": "此操作無法復原，將刪除所有貨幣的全部已儲存匯率。貨幣、帳戶和交易不會被刪除。換算後的餘額和統計資料可能會改變。",
+    "delete-rates-error": "無法刪除匯率。請重試。",
     "historical": "歷史利率",
     "historical-empty": "沒有找到該貨幣的歷史匯率",
     "exchange-rate": "匯率",
@@ -1375,6 +1387,27 @@
   "BACKUP": {
     "no_file_selected": "未選擇文件",
     "no_directory_selected": "未選擇目錄",
+    "AUTO": {
+      "title": "自動備份",
+      "descr": "將您的資料副本儲存到您選擇的資料夾中。",
+      "enable": "啟用自動備份",
+      "enable_descr": "在您開啟或離開應用程式時檢查",
+      "frequency": "頻率",
+      "settings": "設定",
+      "folder": "備份資料夾",
+      "no_folder": "未選擇資料夾",
+      "keep": "保留的備份數量",
+      "keep_descr": "最舊的備份將被刪除",
+      "status": "狀態",
+      "last_backup": "上次備份",
+      "never": "從未",
+      "last_failed": "上次備份失敗：{{error}}",
+      "backup_now": "立即備份",
+      "success": "備份已儲存",
+      "active": "已啟用",
+      "inactive": "未啟用",
+      "rename_warning": "此資料夾中名為「monekin_autobackup_…」的檔案由應用程式管理，請勿重新命名。"
+    },
     "EXPORT": {
       "title": "匯出您的資料",
       "title.short": "匯出",
@@ -1398,14 +1431,14 @@
       "title": "匯入您的資料",
       "title.short": "匯入",
       "restore-backup": "恢復備份",
-      "restore-backup-descr": "從 Monekin 匯入先前儲存的資料庫。此操作將用新資料取代任何當前應用程式資料",
+      "restore-backup-descr": "取代您目前的資料",
       "restore-backup-warn.description": "導入新資料庫時，您將丟失應用程式中當前保存的所有資料。建議在繼續之前進行備份。請勿在此處上傳任何來源不明的文件，僅上傳您之前從其下載的文件 Monekin",
       "restore-backup-warn.title": "覆蓋所有數據",
       "select-other-file": "選擇其他文件",
       "tap-to-select-file": "點選選擇檔案",
       "MANUAL-IMPORT": {
         "title": "從 CSV 匯入",
-        "descr": "從其他應用程式或任意 .csv 檔案匯入您的交易",
+        "descr": "來自其他應用程式或 .csv 檔案",
         "defaultAccount": "預設帳戶",
         "defaultCategory": "預設類別",
         "defaultTags": "預設標籤",
@@ -1561,12 +1594,37 @@
     },
     "SECURITY": {
       "title": "安全",
+      "app_lock": {
+        "title": "應用程式鎖定",
+        "descr": "開啟應用程式時需要指紋、臉部、PIN、圖形或密碼驗證",
+        "unavailable": "請先在裝置上設定螢幕鎖定（PIN、圖形、密碼或生物辨識）才能使用此選項",
+        "confirm_reason": "驗證身分以變更應用程式鎖定",
+        "unlock_reason": "解除鎖定 Monekin",
+        "locked": "Monekin 已鎖定",
+        "unlock": "解除鎖定"
+      },
       "private_mode_at_launch": "啟動時啟用的隱私模式",
       "private_mode_at_launch_descr": "默認以隱私模式啟動應用程序",
       "private_mode": "隱私模式",
       "private_mode_descr": "隱藏所有貨幣值",
       "private_mode_activated": "隱私模式已啟用",
       "private_mode_deactivated": "隱私模式已禁用"
+    },
+    "NOTIFICATIONS": {
+      "menu_title": "通知",
+      "menu_descr": "待處理交易的提醒",
+      "permission_denied": "通知已關閉",
+      "permission_denied_descr": "點按以在系統設定中允許通知並接收提醒",
+      "reminders": "提醒",
+      "time": "提醒時間",
+      "PENDING": {
+        "title": "待處理交易",
+        "descr": "交易到期時收到提醒"
+      },
+      "INACTIVITY": {
+        "title": "未活動",
+        "descr": "如果幾天沒有記錄任何交易，將收到提醒"
+      }
     },
     "TRANSACTIONS": {
       "menu_title": "交易",
@@ -1642,7 +1700,7 @@
         "confirm-descr": "確定要繼續嗎？所有資料都將永久刪除且無法復原。",
         "final-confirm-title": "最後一步 ⚠️⚠️",
         "success": "您的資料已刪除",
-        "descr": "將應用程式重設為全新安裝狀態：刪除您的帳戶、交易、預算、目標、債務、分類和個人資料，並帶您回到引導頁。適合用來清除範例資料。",
+        "descr": "恢復到初始狀態",
         "final-confirm-descr": "您的帳戶、交易、預算、目標、債務、分類、貨幣和個人資料將被永久刪除，應用程式將恢復到初始狀態，且無法復原。是否同意？",
         "reset-appearance": "同時重設語言和外觀"
       }
@@ -1678,6 +1736,114 @@
       "donate.success": "捐款已完成。非常感謝您的貢獻！❤️",
       "donate.err": "糟糕！接收您的付款時出現錯誤",
       "report": "報告錯誤、留下建議…"
+    }
+  },
+  "WHATS_NEW": {
+    "title": "新的更新",
+    "version": "版本 {{version}}",
+    "and_more": "……以及更多",
+    "full_notes": "完整發佈說明",
+    "got_it": "知道了",
+    "page_subtitle": "Monekin 每個版本的變化。僅包含錯誤修復或小改進的版本可能不會在此列出。請查看 <a href='https://github.com/enrique-lozano/Monekin/releases'>GitHub 上的完整發佈說明</a> 了解所有詳情。",
+    "load_error": "無法載入發佈說明",
+    "view_on_github": "在 GitHub 上查看",
+    "about_entry": "新功能"
+  },
+  "NOTIFICATIONS": {
+    "channel_name": "提醒",
+    "channel_descr": "關於待處理交易、預算和未活動的提醒",
+    "pending_title": "待處理交易",
+    "pending_body": {
+      "one": "有 1 筆交易今天到期，等待您確認",
+      "other": "有 {{n}} 筆交易今天到期，等待您確認"
+    },
+    "inactivity_title": "該記錄交易了",
+    "inactivity_body": "您已有 {{days}} 天沒有新增交易",
+    "auto_backup_failed_title": "自動備份失敗",
+    "auto_backup_failed_body": "開啟 Monekin 並檢查備份資料夾"
+  },
+  "HOME_WIDGETS": {
+    "quick_add": "新交易",
+    "open_app": "開啟 Monekin",
+    "choose_budget": "選擇預算",
+    "choose_budgets": "最多選擇 3 個預算",
+    "no_budgets": "請先在 Monekin 中建立預算",
+    "choose_account": "選擇帳戶",
+    "no_accounts": "請先在 Monekin 中建立帳戶",
+    "requires_plus": "需要 Monekin Plus",
+    "unlock": "解鎖"
+  },
+  "PDF_REPORT": {
+    "title": "PDF 報告",
+    "descr": "某段期間的清楚彙總，可儲存、分享或列印",
+    "document_title": "財務報告",
+    "period": "期間",
+    "accounts": "帳戶",
+    "all_accounts": "所有帳戶",
+    "sections_title": "內容",
+    "create": "產生報告",
+    "preview": "預覽",
+    "save": "儲存",
+    "saved": "報告已儲存至 {{x}}",
+    "no_sections": "請至少選擇一項內容",
+    "font_error": "您的資料包含需要額外字型的字元。請連上網路一次以下載該字型。",
+    "filters_applied": "篩選條件",
+    "filters_no_balances": "由於套用了帳戶以外的篩選條件，不顯示餘額。",
+    "filter_search": "搜尋：{{x}}",
+    "filter_amount": "金額",
+    "filter_recurrent": "週期性",
+    "filter_debt": "債務",
+    "filter_assets": "資產",
+    "generated_on": "產生於 {{date}}",
+    "page": "第 {{page}} 頁，共 {{total}} 頁",
+    "rate_note": "金額單位為 {{currency}}，依 {{date}} 的匯率換算。",
+    "amounts_in": "金額單位為 {{currency}}。",
+    "in_progress": "此期間尚未結束。",
+    "no_transactions": "此期間沒有交易。",
+    "SECTIONS": {
+      "summary": "摘要",
+      "summary_descr": "收入、支出、結餘和重點",
+      "cash_flow": "現金流",
+      "cash_flow_descr": "餘額及資金變動",
+      "categories": "依類別劃分的收支",
+      "categories_descr": "類別和子類別合計",
+      "ledger": "明細帳",
+      "ledger_descr": "依日期排列的所有交易"
+    },
+    "SUMMARY": {
+      "result": "本期結餘",
+      "vs_previous": "較上一期 {{percent}}",
+      "saved": "您省下了 {{amount}}，占收入的 {{percent}}。",
+      "overspent": "您的支出比收入多 {{amount}}。",
+      "spent_more": "您的支出比上一期多 {{percent}}。",
+      "spent_less": "您的支出比上一期少 {{percent}}。",
+      "biggest_increase": "增加最多的是 {{category}}：多了 {{amount}}。",
+      "top_category": "{{category}} 是您最大的支出，占總額的 {{percent}}。"
+    },
+    "CASH_FLOW": {
+      "starting_balance": "期初餘額",
+      "ending_balance": "期末餘額",
+      "income": "收入",
+      "expense": "支出",
+      "transfers": "轉帳淨額",
+      "other": "其他變動",
+      "other_note": "其他變動包括投資、市值、匯兌差額以及新帳戶的開戶餘額。",
+      "by_account": "依帳戶",
+      "over_time": "收支趨勢",
+      "account": "帳戶",
+      "starting_short": "期初",
+      "ending_short": "期末"
+    },
+    "TABLE": {
+      "category": "類別",
+      "count": "筆數",
+      "amount": "金額",
+      "share": "占比",
+      "total": "合計",
+      "others": "其他",
+      "date": "日期",
+      "concept": "摘要",
+      "account": "帳戶"
     }
   }
 }

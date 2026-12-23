@@ -49,6 +49,7 @@
         <li><a href="#support-the-project-">Support the project</a></li>
       </ul>
     </li>
+    <li><a href="#license">License</a></li>
   </ol>
 </details>
 
@@ -120,6 +121,10 @@ If you love Monekin and want to support its development, consider making a donat
 <a href="https://liberapay.com/enrique-lozano/donate" target="_blank">
   <img alt="Donate using Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"  height="60">
 </a>
+
+## License
+
+The source code of Monekin is licensed under the [AGPL-3.0](LICENSE). The Monekin name, logo and icons are not covered by that license: see the [Terms of Use](docs/TERMS_OF_USE.md).
 
 ---
 

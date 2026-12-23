@@ -10,6 +10,28 @@ enum AppDataKey {
   lastDashboardDatePeriod,
   dashboardBalanceScope,
   firstTransactionGuideDismissed,
+
+  /// Last app version whose "What's new" has been handled (shown or skipped)
+  lastVersionSeen,
+
+  /// ISO 8601 date of the last successful automatic backup
+  autoBackupLastDate,
+
+  /// Error of the last automatic backup attempt, `null` if it succeeded
+  autoBackupLastError,
+
+  /// Number of transactions when the last `.db` backup was made. Used to know
+  /// how many changes the user has done without a backup
+  lastBackupTransactionCount,
+
+  /// ISO 8601 date until which the backup reminder of the dashboard is hidden
+  backupReminderSnoozedUntil,
+
+  /// Anonymous ID that RevenueCat uses to know who owns Monekin Plus
+  plusId,
+
+  /// ISO 8601 date of the last automatic exchange rates update attempt
+  exchangeRatesAutoUpdateLastDate,
 }
 
 final Map<AppDataKey, String?> appStateData = {};
@@ -28,10 +50,14 @@ class AppDataService extends KeyValueService<AppDataKey, AppData, AppDataData> {
   static AppDataService get instance => _instance;
 
   /// Resets the app state to a fresh install (the onboarding will be shown
-  /// again), keeping only the database version.
+  /// again), keeping only the database version and the Plus ID.
   Future<void> resetAppData() async {
     for (final key in AppDataKey.values) {
-      if (key == AppDataKey.dbVersion || key == AppDataKey.introSeen) continue;
+      if (key == AppDataKey.dbVersion ||
+          key == AppDataKey.introSeen ||
+          key == AppDataKey.plusId) {
+        continue;
+      }
 
       await setItem(key, null);
     }

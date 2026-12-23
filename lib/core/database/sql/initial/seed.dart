@@ -28,6 +28,12 @@ const Map<SettingKey, String?> initialUserSettings = {
   SettingKey.showAllDecimals: '1',
   SettingKey.transactionTileShowTags: '1',
   SettingKey.transactionTileShowTime: '1',
+  SettingKey.pendingReminders: '1',
+  SettingKey.inactivityReminder: '1',
+  SettingKey.autoBackupEnabled: '0',
+  SettingKey.autoBackupFrequency: 'weekly',
+  SettingKey.autoBackupKeep: '5',
+  SettingKey.autoUpdateExchangeRates: '0',
 };
 
 // TODO: Pref currency missing, maybe we should initialise it too

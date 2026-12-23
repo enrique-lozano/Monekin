@@ -122,6 +122,7 @@ class EvolutionCard extends StatelessWidget {
     if (onValueLabelTap == null) return label;
 
     return Tappable(
+      bgColor: Colors.transparent,
       onTap: onValueLabelTap,
       borderRadius: BorderRadius.circular(6),
       child: Padding(

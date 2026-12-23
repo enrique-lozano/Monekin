@@ -3,6 +3,8 @@ import 'package:monekin/app/accounts/account_form.dart';
 import 'package:monekin/app/home/widgets/new_transaction_fl_button.dart';
 import 'package:monekin/core/database/services/app-data/app_data_service.dart';
 import 'package:monekin/core/database/services/transaction/transaction_service.dart';
+import 'package:monekin/core/presentation/widgets/dashboard_message_card.dart';
+import 'package:monekin/core/presentation/widgets/inline_info_card.dart';
 import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:rxdart/rxdart.dart';
@@ -54,60 +56,37 @@ class _FirstTransactionGuideCardState extends State<FirstTransactionGuideCard> {
 
         final hasAccount = state.$2;
 
-        final colors = Theme.of(context).colorScheme;
+        const mode = InlineInfoCardMode.info;
 
-        return Card(
-          color: colors.primaryContainer,
-          elevation: 0,
-          margin: const EdgeInsets.only(bottom: 16),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  hasAccount
-                      ? t.home.first_transaction.title
-                      : t.home.first_transaction.account_title,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: colors.onPrimaryContainer,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  hasAccount
-                      ? t.home.first_transaction.descr
-                      : t.home.first_transaction.account_descr,
-                  style: TextStyle(color: colors.onPrimaryContainer),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    FilledButton.icon(
-                      onPressed: hasAccount
-                          ? () => onNewTransactionButtonPressed(context)
-                          : () => RouteUtils.showResponsiveForm(
-                              const AccountFormPage(),
-                            ),
-                      icon: const Icon(Icons.add_rounded),
-                      label: Text(
-                        hasAccount
-                            ? t.home.first_transaction.action
-                            : t.home.first_transaction.account_action,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: _dismiss,
-                      child: Text(t.home.first_transaction.dismiss),
-                    ),
-                  ],
-                ),
-              ],
+        return DashboardMessageCard(
+          mode: mode,
+          icon: hasAccount ? Icons.waving_hand_rounded : Icons.add_card_rounded,
+          title: hasAccount
+              ? t.home.first_transaction.title
+              : t.home.first_transaction.account_title,
+          message: hasAccount
+              ? t.home.first_transaction.descr
+              : t.home.first_transaction.account_descr,
+          actions: [
+            FilledButton.icon(
+              style: DashboardMessageCard.primaryActionStyle(context, mode),
+              onPressed: hasAccount
+                  ? () => onNewTransactionButtonPressed(context)
+                  : () =>
+                        RouteUtils.showResponsiveForm(const AccountFormPage()),
+              icon: const Icon(Icons.add_rounded),
+              label: Text(
+                hasAccount
+                    ? t.home.first_transaction.action
+                    : t.home.first_transaction.account_action,
+              ),
             ),
-          ),
+            TextButton(
+              style: DashboardMessageCard.secondaryActionStyle(context, mode),
+              onPressed: _dismiss,
+              child: Text(t.home.first_transaction.dismiss),
+            ),
+          ],
         );
       },
     );

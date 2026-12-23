@@ -106,13 +106,13 @@ class DatePeriodState {
           return (dateRange.$1, dateRange.$2);
         }
 
-        final durationToAdd = Duration(
-          days: dateRange.$1!.dayDifference(dateRange.$2!) * periodModifier,
-        );
+        final (start, end) = (dateRange.$1!, dateRange.$2!);
+        final daysToAdd = end.dayDifference(start) * periodModifier;
 
+        // Calendar arithmetic, so the bounds keep their time of day across DST
         return (
-          dateRange.$1!.add(durationToAdd),
-          dateRange.$2!.add(durationToAdd),
+          start.copyWith(day: start.day + daysToAdd),
+          end.copyWith(day: end.day + daysToAdd),
         );
 
       case PeriodType.lastDays:

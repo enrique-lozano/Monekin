@@ -5,12 +5,14 @@ import 'package:monekin/app/layout/page_framework.dart';
 import 'package:monekin/app/settings/pages/appareance_settings.page.dart';
 import 'package:monekin/app/settings/pages/backup/backup_settings.page.dart';
 import 'package:monekin/app/settings/pages/general_settings.page.dart';
+import 'package:monekin/app/settings/pages/notifications_settings.page.dart';
 import 'package:monekin/app/settings/pages/transactions_settings.page.dart';
 import 'package:monekin/app/tags/tag_list.page.dart';
 import 'package:monekin/core/extensions/padding.extension.dart';
 import 'package:monekin/core/presentation/app_colors.dart';
 import 'package:monekin/core/presentation/widgets/transaction_filter/saved_filters_list_page.dart';
 import 'package:monekin/core/routes/route_utils.dart';
+import 'package:monekin/core/services/notifications/notification_service.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -45,6 +47,14 @@ class _SettingsPageState extends State<SettingsPage> {
               onTap: () =>
                   RouteUtils.pushRoute(const TransactionsSettingsPage()),
             ),
+            if (NotificationService.instance.isSupported)
+              _SettingRouteTile(
+                title: t.settings.notifications.menu_title,
+                subtitle: t.settings.notifications.menu_descr,
+                icon: Icons.notifications_rounded,
+                onTap: () =>
+                    RouteUtils.pushRoute(const NotificationsSettingsPage()),
+              ),
             _SettingRouteTile(
               title: t.settings.appearance.menu_title,
               subtitle: t.settings.appearance.menu_descr,
@@ -72,9 +82,8 @@ class _SettingsPageState extends State<SettingsPage> {
               //color: Theme.of(context).colorScheme.surfaceContainer,
               child: Text(
                 t.settings.app_structures.title,
-                style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                  color: AppColors.of(context).textBody,
-                ),
+                style: Theme.of(context).textTheme.titleSmall!
+                    .copyWith(color: AppColors.of(context).textBody),
               ),
             ),
             _SettingRouteTile(
