@@ -3,22 +3,28 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:monekin/app/accounts/details/account_details.dart';
 import 'package:monekin/app/budgets/budget_details_page.dart';
+import 'package:monekin/app/plus/plus.page.dart';
+import 'package:monekin/core/database/services/account/account_service.dart';
 import 'package:monekin/core/database/services/budget/budget_service.dart';
 import 'package:monekin/core/database/services/currency/currency_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/budget/budget.dart';
 import 'package:monekin/core/routes/route_utils.dart';
+import 'package:monekin/core/services/home_widgets/account_widget_data.dart';
 import 'package:monekin/core/services/home_widgets/budget_widget_data.dart';
 import 'package:monekin/core/services/home_widgets/widget_theme_data.dart';
+import 'package:monekin/core/services/plus/plus_service.dart';
 import 'package:monekin/core/utils/logger.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 import 'package:rxdart/rxdart.dart';
 
-/// Keeps the Android home screen widgets ("Quick add" and "This month") in sync
-/// with the app, and receives the actions that the widgets trigger.
+/// Keeps the Android home screen widgets ("Quick add", "This month" and
+/// "Account balance") in sync with the app, and receives the actions that the widgets trigger.
 ///
 /// The widgets are drawn natively, so the app publishes the already formatted
 /// data in the shared preferences of the `home_widget` plugin. The widgets
@@ -32,7 +38,10 @@ class HomeWidgetService {
   static const _providers = [
     'QuickAddWidgetProvider',
     'ThisMonthWidgetProvider',
+    'AccountBalanceWidgetProvider',
   ];
+
+  static const _channel = MethodChannel('com.monekin.app/widgets');
 
   static bool get isSupported => !kIsWeb && Platform.isAndroid;
 
@@ -41,6 +50,8 @@ class HomeWidgetService {
   StreamSubscription<void>? _publishSubscription;
   // ignore: cancel_subscriptions, unused_field
   StreamSubscription<void>? _themeSubscription;
+  // ignore: cancel_subscriptions, unused_field
+  StreamSubscription<void>? _accountsSubscription;
   StreamSubscription<Uri?>? _clicksSubscription;
   bool _initialLaunchHandled = false;
   DateTime? _lastActionAt;
@@ -80,6 +91,14 @@ class HomeWidgetService {
         .debounceTime(const Duration(milliseconds: 500))
         .asyncMap(_publish)
         .listen(null, onError: (Object e) => Logger.printDebug('Widgets: $e'));
+
+    _accountsSubscription = _getAccountsData()
+        .debounceTime(const Duration(milliseconds: 500))
+        .asyncMap(_publishAccounts)
+        .listen(
+          null,
+          onError: (Object e) => Logger.printDebug('Account widgets: $e'),
+        );
   }
 
   /// Handles the taps on the widgets, including the one that launched the app.
@@ -107,6 +126,20 @@ class HomeWidgetService {
         if (budget != null) {
           unawaited(RouteUtils.pushRoute(BudgetDetailsPage(budget: budget)));
         }
+      } else if (uri.host == 'account' && uri.pathSegments.isNotEmpty) {
+        final account = await AccountService.instance
+            .getAccountById(uri.pathSegments.first)
+            .first;
+
+        if (account != null) {
+          unawaited(
+            RouteUtils.pushRoute(
+              AccountDetailsPage(account: account, accountIconHeroTag: null),
+            ),
+          );
+        }
+      } else if (uri.host == 'plus') {
+        unawaited(PlusPage.open());
       }
     }
 
@@ -171,13 +204,95 @@ class HomeWidgetService {
     });
   }
 
+  Stream<(List<AccountWidgetData>, bool)> _getAccountsData() {
+    return Rx.combineLatest3(
+      AccountService.instance.getAccounts(),
+      PrivateModeService.instance.privateModeStream,
+      PlusService.instance.isPlusActiveStream,
+      (accounts, isPrivate, isPlus) => (accounts, isPrivate, isPlus),
+    ).switchMap((data) {
+      final (accounts, isPrivate, isPlus) = data;
+
+      if (accounts.isEmpty) {
+        return Stream.value((<AccountWidgetData>[], isPlus));
+      }
+
+      return Rx.combineLatestList(
+        accounts.map(
+          (a) => AccountService.instance.getAccountMoney(account: a),
+        ),
+      ).map((balances) {
+        return (
+          [
+            for (var i = 0; i < accounts.length; i++)
+              AccountWidgetData.from(
+                id: accounts[i].id,
+                name: accounts[i].name,
+                balance: balances[i],
+                currency: accounts[i].currency,
+                colorHex: accounts[i].color,
+                isPrivateMode: isPrivate,
+              ),
+          ],
+          isPlus,
+        );
+      });
+    });
+  }
+
+  Future<void> _publishAccounts((List<AccountWidgetData>, bool) data) async {
+    final (accounts, isPlus) = data;
+    final texts = t.home_widgets;
+
+    // Remove the data of the accounts that no longer exist
+    final previousIds = await HomeWidget.getWidgetData<String>('accounts_json');
+    for (final old in _decodeIds(previousIds)) {
+      if (accounts.any((a) => a.id == old)) continue;
+
+      for (final key in AccountWidgetData(
+        id: old,
+        name: '',
+        balance: '',
+        currencyCode: '',
+        color: null,
+      ).toPrefs().keys) {
+        await HomeWidget.saveWidgetData<String>(key, null);
+      }
+    }
+
+    final entries = <String, Object?>{
+      'plus_active': isPlus,
+      'requires_plus_label': texts.requires_plus,
+      'unlock_label': texts.unlock,
+      'choose_account_label': texts.choose_account,
+      'no_accounts_label': texts.no_accounts,
+      'accounts_json': jsonEncode([
+        for (final a in accounts) {'id': a.id, 'name': a.name},
+      ]),
+      for (final a in accounts) ...a.toPrefs(),
+    };
+
+    for (final entry in entries.entries) {
+      await HomeWidget.saveWidgetData<Object>(entry.key, entry.value);
+    }
+
+    await _updateWidgets();
+
+    try {
+      // Hides the "Plus" ribbon of the previews in the widget picker
+      await _channel.invokeMethod<void>('setPlusPreviews', {'isPlus': isPlus});
+    } on PlatformException catch (e) {
+      Logger.printDebug('Widget previews: $e');
+    }
+  }
+
   Future<void> _publish((List<BudgetWidgetData>, bool) data) async {
     final budgets = data.$1;
     final texts = t.home_widgets;
 
     // Remove the data of the budgets that no longer exist
     final previousIds = await HomeWidget.getWidgetData<String>('budgets_json');
-    for (final old in _decodeBudgetIds(previousIds)) {
+    for (final old in _decodeIds(previousIds)) {
       if (budgets.any((b) => b.id == old)) continue;
 
       for (final key in BudgetWidgetData(
@@ -218,7 +333,7 @@ class HomeWidgetService {
     }
   }
 
-  List<String> _decodeBudgetIds(String? json) {
+  List<String> _decodeIds(String? json) {
     if (json == null) return const [];
 
     return (jsonDecode(json) as List)

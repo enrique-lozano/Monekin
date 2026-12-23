@@ -24,7 +24,7 @@ class WidgetTheme(
     fun apply(views: RemoteViews) {
         views.setInt(R.id.widget_bg, "setColorFilter", background)
 
-        listOf(R.id.widget_title, R.id.widget_spent).forEach {
+        listOf(R.id.widget_title, R.id.widget_spent, R.id.widget_locked_title).forEach {
             views.setTextColor(it, foreground)
         }
         views.setTextColor(R.id.widget_percent, accent)
@@ -34,6 +34,7 @@ class WidgetTheme(
 
         views.setInt(R.id.widget_circle, "setColorFilter", accent)
         views.setInt(R.id.widget_plus, "setColorFilter", onAccent)
+        views.setInt(R.id.widget_lock, "setColorFilter", foreground)
 
         // Tinting the progress bar is only possible from Android 12
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
