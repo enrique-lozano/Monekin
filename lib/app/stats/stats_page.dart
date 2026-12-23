@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:monekin/app/layout/page_framework.dart';
+import 'package:monekin/app/reports/pdf_report.page.dart';
 import 'package:monekin/app/stats/widgets/balance_bar_chart.dart';
 import 'package:monekin/app/stats/widgets/finance_health_details.dart';
 import 'package:monekin/app/stats/widgets/fund_evolution_info.dart';
@@ -21,6 +22,7 @@ import 'package:monekin/core/presentation/widgets/persistent_footer_button.dart'
 import 'package:monekin/core/presentation/widgets/transaction_filter/filter_side_pane.dart';
 import 'package:monekin/core/presentation/widgets/transaction_filter/transaction_filter_set.dart';
 import 'package:monekin/core/presentation/widgets/transaction_filter/transaction_filter_sheet_modal.dart';
+import 'package:monekin/core/services/plus/plus_service.dart';
 import 'package:monekin/i18n/generated/translations.g.dart';
 
 import '../../core/models/transaction/transaction_type.enum.dart';
@@ -109,9 +111,8 @@ class _StatsPageState extends State<StatsPage>
   @override
   Widget build(BuildContext context) {
     final t = Translations.of(context);
-    final isDesktopLayout = BreakPoint.of(
-      context,
-    ).isLargerThan(BreakpointID.md);
+    final isDesktopLayout = BreakPoint.of(context)
+        .isLargerThan(BreakpointID.md);
 
     // On desktop the tabs live at the top of the body (fixed, below the app
     // bar) as a segmented control instead of a swipeable TabBar.
@@ -157,6 +158,21 @@ class _StatsPageState extends State<StatsPage>
     return PageFramework(
       title: t.stats.title,
       appBarActions: [
+        // Only offered with Plus
+        StreamBuilder(
+          stream: PlusService.instance.isPlusActiveStream,
+          initialData: PlusService.instance.isPlusActive,
+          builder: (context, snapshot) => !snapshot.data!
+              ? const SizedBox.shrink()
+              : IconButton(
+                  tooltip: t.pdf_report.title,
+                  onPressed: () => PdfReportPage.open(
+                    period: dateRangeService,
+                    filters: filters,
+                  ),
+                  icon: const Icon(Icons.picture_as_pdf_outlined),
+                ),
+        ),
         if (BreakPoint.of(context).isLargerOrEqualTo(BreakpointID.md)) ...[
           SizedBox(
             width: 300,
