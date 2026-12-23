@@ -227,6 +227,27 @@ abstract class RouteUtils {
 
     return navigatorKey.currentState!.pop(result);
   }
+
+  /// Tells the platform whether the app handles the back button, instead of
+  /// closing it. Flutter keeps the last [NavigationNotification] it gets, and
+  /// the root navigator (dialogs, drawers) only knows its own routes: after
+  /// one of them is closed it would report that it can't pop, even if the
+  /// pages of the nested navigator can.
+  static bool onNavigationNotification(NavigationNotification notification) {
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+
+    // As the default handler does, don't update the engine if it isn't ready
+    if (lifecycle == null || lifecycle == AppLifecycleState.detached) {
+      return true;
+    }
+
+    SystemNavigator.setFrameworkHandlesBack(
+      notification.canHandlePop ||
+          (navigatorKey.currentState?.canPop() ?? false),
+    );
+
+    return true;
+  }
 }
 
 /// A right-anchored overlay panel used to present forms on wide layouts.
