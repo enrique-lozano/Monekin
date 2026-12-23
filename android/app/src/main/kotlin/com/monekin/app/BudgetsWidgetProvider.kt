@@ -3,9 +3,15 @@ package com.monekin.app
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.SharedPreferences
-import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
+import android.util.SizeF
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.text.style.StyleSpan
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
@@ -30,33 +36,69 @@ class BudgetsWidgetProvider : HomeWidgetProvider() {
         val isLocked = WidgetPlus.isLocked(widgetData)
 
         appWidgetIds.forEach { id ->
-            val views = RemoteViews(context.packageName, R.layout.widget_budgets)
-            views.setOnClickPendingIntent(R.id.widget_root, launchIntent(context, if (isLocked) "plus" else "budgets"))
-            theme?.apply(views)
+            // Budgets that were deleted are skipped
+            val budgetIds = budgetsOfWidget(widgetData, id).filter {
+                widgetData.contains("budget_${it}_name")
+            }
 
-            WidgetPlus.apply(context, views, widgetData, isLocked)
-
-            if (!isLocked) {
-                // Budgets that were deleted are skipped
-                val budgetIds = budgetsOfWidget(widgetData, id).filter {
-                    widgetData.contains("budget_${it}_name")
-                }
-
-                WidgetTheme.budgetRows.forEachIndexed { index, row ->
-                    val budgetId = budgetIds.getOrNull(index)
-                    views.setViewVisibility(row.root, if (budgetId == null) View.GONE else View.VISIBLE)
-                    if (budgetId != null) bindRow(context, views, row, widgetData, budgetId)
-                }
-
-                views.setViewVisibility(R.id.widget_empty, if (budgetIds.isEmpty()) View.VISIBLE else View.GONE)
-                views.setTextViewText(
-                    R.id.widget_empty,
-                    widgetData.getString("open_app_label", null) ?: context.getString(R.string.widget_open_app),
+            // With one budget the widget looks like the "This month" widget
+            if (!isLocked && budgetIds.size == 1) {
+                appWidgetManager.updateAppWidget(
+                    id,
+                    BudgetCardViews.build(context, widgetData, theme, budgetIds.first(), isPlusCard = true),
                 )
+                return@forEach
+            }
+
+            // The widget uses the largest layout that fits its current size
+            val compact = buildRows(context, R.layout.widget_budgets, true, widgetData, theme, budgetIds, isLocked)
+            val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val roomy = buildRows(context, R.layout.widget_budgets_roomy, false, widgetData, theme, budgetIds, isLocked)
+                RemoteViews(mapOf(SizeF(0f, 0f) to compact, SizeF(180f, 175f) to roomy))
+            } else {
+                compact
             }
 
             appWidgetManager.updateAppWidget(id, views)
         }
+    }
+
+    /**
+     * @param inlineDays whether the days left go after the name (compact layout) or have
+     *   their own line (roomy layout)
+     */
+    private fun buildRows(
+        context: Context,
+        layout: Int,
+        inlineDays: Boolean,
+        prefs: SharedPreferences,
+        theme: WidgetTheme?,
+        budgetIds: List<String>,
+        isLocked: Boolean,
+    ): RemoteViews {
+        val views = RemoteViews(context.packageName, layout)
+        views.setOnClickPendingIntent(R.id.widget_root, launchIntent(context, if (isLocked) "plus" else "budgets"))
+        theme?.apply(views)
+
+        WidgetPlus.apply(context, views, prefs, isLocked)
+
+        if (!isLocked) {
+            val secondary = theme?.secondary ?: context.getColor(R.color.widget_secondary)
+
+            WidgetTheme.budgetRows.forEachIndexed { index, row ->
+                val budgetId = budgetIds.getOrNull(index)
+                views.setViewVisibility(row.root, if (budgetId == null) View.GONE else View.VISIBLE)
+                if (budgetId != null) bindRow(context, views, row, prefs, budgetId, inlineDays, secondary)
+            }
+
+            views.setViewVisibility(R.id.widget_empty, if (budgetIds.isEmpty()) View.VISIBLE else View.GONE)
+            views.setTextViewText(
+                R.id.widget_empty,
+                prefs.getString("open_app_label", null) ?: context.getString(R.string.widget_open_app),
+            )
+        }
+
+        return views
     }
 
     private fun bindRow(
@@ -65,12 +107,25 @@ class BudgetsWidgetProvider : HomeWidgetProvider() {
         row: WidgetTheme.BudgetRow,
         prefs: SharedPreferences,
         budgetId: String,
+        inlineDays: Boolean,
+        secondary: Int,
     ) {
         val prefix = "budget_${budgetId}_"
 
-        views.setTextViewText(row.name, prefs.getString(prefix + "name", ""))
+        // The days left go after the name, so they are the first thing cut when there is no room
+        val name = prefs.getString(prefix + "name", "") ?: ""
+        val days = prefs.getString(prefix + "days", "") ?: ""
+        val title = SpannableStringBuilder(name)
+        if (inlineDays && days.isNotEmpty()) {
+            val start = title.length
+            title.append("  ").append(days)
+            title.setSpan(ForegroundColorSpan(secondary), start, title.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            title.setSpan(StyleSpan(Typeface.NORMAL), start, title.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            title.setSpan(RelativeSizeSpan(0.85f), start, title.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        views.setTextViewText(row.name, title)
         views.setTextViewText(row.amounts, "${prefs.getString(prefix + "spent", "")} / ${prefs.getString(prefix + "limit", "")}")
-        views.setTextViewText(row.days, prefs.getString(prefix + "days", ""))
+        views.setTextViewText(row.days, days)
         views.setOnClickPendingIntent(row.root, launchIntent(context, "budget/$budgetId"))
 
         // The progress is not drawn in private mode, since it would reveal the amounts
@@ -83,15 +138,6 @@ class BudgetsWidgetProvider : HomeWidgetProvider() {
 
         views.setViewVisibility(row.progress, View.VISIBLE)
         views.setProgressBar(row.progress, 100, progress.coerceAtMost(100), false)
-
-        // Same colors as the status of the budget in the app (tinting is only possible from Android 12)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && prefs.contains(prefix + "status_color")) {
-            views.setColorStateList(
-                row.progress,
-                "setProgressTintList",
-                ColorStateList.valueOf(prefs.getInt(prefix + "status_color", 0)),
-            )
-        }
     }
 
     private fun launchIntent(context: Context, path: String) = HomeWidgetLaunchIntent.getActivity(

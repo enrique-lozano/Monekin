@@ -29,7 +29,7 @@ class MainActivity: FlutterFragmentActivity() {
     /** The Plus widgets and the layout of their previews, which have the ribbon */
     private val plusWidgets = listOf(
         AccountBalanceWidgetProvider::class.java to R.layout.widget_account_balance,
-        BudgetsWidgetProvider::class.java to R.layout.widget_budgets,
+        BudgetsWidgetProvider::class.java to R.layout.widget_budgets_roomy,
     )
 
     /**

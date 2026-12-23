@@ -16,7 +16,6 @@ import 'package:monekin/core/database/services/currency/currency_service.dart';
 import 'package:monekin/core/database/services/user-setting/private_mode_service.dart';
 import 'package:monekin/core/database/services/user-setting/user_setting_service.dart';
 import 'package:monekin/core/models/budget/budget.dart';
-import 'package:monekin/core/models/budget/target_progress_status.enum.dart';
 import 'package:monekin/core/models/budget/target_timeline_status.enum.dart';
 import 'package:monekin/core/routes/route_utils.dart';
 import 'package:monekin/core/services/home_widgets/account_widget_data.dart';
@@ -227,14 +226,6 @@ class HomeWidgetService {
               currency: currency,
               isPrivateMode: isPrivate,
               days: _daysLabel(budget),
-              status: TargetProgressStatus.fromPercentages(
-                budget.targetAmount == 0
-                    ? 0
-                    : spentValues[i] / budget.targetAmount,
-                budget.todayPercent / 100,
-                budget.timelineStatus,
-                isTargetLimit: true,
-              ),
             ),
           );
         }

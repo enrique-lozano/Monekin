@@ -1,6 +1,5 @@
 import 'package:intl/intl.dart';
 import 'package:monekin/core/database/app_db.dart';
-import 'package:monekin/core/models/budget/target_progress_status.enum.dart';
 import 'package:monekin/core/presentation/widgets/number_ui_formatters/ui_number_formatter.dart';
 
 /// What the "This month" Android widget shows for a budget. The values are
@@ -14,7 +13,6 @@ class BudgetWidgetData {
     required this.period,
     required this.progress,
     this.days = '',
-    this.statusColor,
   });
 
   final String id;
@@ -30,10 +28,6 @@ class BudgetWidgetData {
   /// Time left (or since the end, or to the start) of the period, already localized
   final String days;
 
-  /// Signed ARGB color of the progress status of the budget (the same one of
-  /// the budget screens), or `null` if it has none
-  final int? statusColor;
-
   static const privateText = '••••';
 
   factory BudgetWidgetData.from({
@@ -46,7 +40,6 @@ class BudgetWidgetData {
     required CurrencyInDB currency,
     required bool isPrivateMode,
     String days = '',
-    TargetProgressStatus? status,
   }) {
     String format(double amount) => UINumberFormatter.currency(
       amountToConvert: amount,
@@ -67,9 +60,6 @@ class BudgetWidgetData {
           ? null
           : (spent / limitAmount * 100).round(),
       days: days,
-      statusColor: isPrivateMode
-          ? null
-          : status?.color(true).toARGB32().toSigned(32),
     );
   }
 
@@ -82,6 +72,5 @@ class BudgetWidgetData {
     'budget_${id}_period': period,
     'budget_${id}_progress': progress ?? -1,
     'budget_${id}_days': days,
-    'budget_${id}_status_color': statusColor,
   };
 }
