@@ -74,4 +74,9 @@ const appSupportedLocales = [
     label: 'العربية',
     writingSystem: WritingSystem.arabic,
   ),
+  SupportedLocale(
+    locale: AppLocale.arEg,
+    label: 'العربية (مصر)',
+    writingSystem: WritingSystem.arabic,
+  ),
 ];
