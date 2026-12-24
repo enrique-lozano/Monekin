@@ -69,4 +69,14 @@ const appSupportedLocales = [
     label: '简体中文',
     writingSystem: WritingSystem.chinese,
   ),
+  SupportedLocale(
+    locale: AppLocale.ar,
+    label: 'العربية',
+    writingSystem: WritingSystem.arabic,
+  ),
+  SupportedLocale(
+    locale: AppLocale.arEg,
+    label: 'العربية (مصر)',
+    writingSystem: WritingSystem.arabic,
+  ),
 ];
