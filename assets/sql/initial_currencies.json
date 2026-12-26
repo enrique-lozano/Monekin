@@ -1525,6 +1525,14 @@
     "countryCodes": ["AG", "DM", "GD", "KN", "LC", "VC"]
   },
   {
+    "code": "XNO",
+    "names": { "en": "Nano" },
+    "symbol": "XNO",
+    "countryCodes": [],
+    "decimalPlaces": 6,
+    "type": 1
+  },
+  {
     "code": "XOF",
     "names": {
       "en": "CFA Franc",
